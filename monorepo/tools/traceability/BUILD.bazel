@@ -1,0 +1,51 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "traceability_00",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_01",
+    srcs = ["src/traceability.c"],
+)
+
+cc_test(
+    name = "traceability_02",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_03",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_04",
+    srcs = ["src/traceability.c"],
+)
+
+cc_test(
+    name = "traceability_05",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_06",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_07",
+    srcs = ["src/traceability.c"],
+)
+
+cc_test(
+    name = "traceability_08",
+    srcs = ["src/traceability.c"],
+)
+
+cc_library(
+    name = "traceability_09",
+    srcs = ["src/traceability.c"],
+)

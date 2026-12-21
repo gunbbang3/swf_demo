@@ -1,0 +1,186 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "bazel_rules_00",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_01",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_02",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_03",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_04",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_05",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_06",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_07",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_08",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_09",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_10",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_11",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_12",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_13",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_14",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_15",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_16",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_17",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_18",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_19",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_20",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_21",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_22",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_23",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_24",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_25",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_26",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_27",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_28",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_29",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_30",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_31",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_32",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_33",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_34",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_test(
+    name = "bazel_rules_35",
+    srcs = ["src/bazel_rules.c"],
+)
+
+cc_library(
+    name = "bazel_rules_36",
+    srcs = ["src/bazel_rules.c"],
+)

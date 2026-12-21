@@ -1,0 +1,263 @@
+{
+ "_note": "DORA·OKR 수치는 샘플입니다. Buildkite·Bazel BEP·Perforce trigger 로그 수집기가 생기면 이 파일을 자동 생성으로 바꿉니다.",
+ "dora": {
+  "freq": {
+   "label": "배포 빈도",
+   "unit": "회/주",
+   "s": [
+    2,
+    2,
+    3,
+    2,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+   ],
+   "better": "up",
+   "def": "주간 릴리스 후보(RC) 생성 횟수",
+   "kr": "O1 KR2"
+  },
+  "lead": {
+   "label": "변경 리드타임",
+   "unit": "시간 · p50",
+   "s": [
+    96,
+    90,
+    88,
+    80,
+    76,
+    70,
+    62,
+    58,
+    52,
+    49,
+    44,
+    40
+   ],
+   "better": "down",
+   "def": "CL submit → 릴리스 후보 포함까지",
+   "kr": "O1 KR1 · O2 KR2"
+  },
+  "cfr": {
+   "label": "변경 실패율",
+   "unit": "%",
+   "s": [
+    18,
+    17,
+    19,
+    16,
+    15,
+    15,
+    14,
+    13,
+    13,
+    12,
+    12,
+    11
+   ],
+   "better": "down",
+   "def": "릴리스 후보 중 back-out·핫픽스가 필요했던 비율",
+   "kr": "O1 KR3 · O4"
+  },
+  "mttr": {
+   "label": "복구 시간",
+   "unit": "시간 · 중앙값",
+   "s": [
+    9,
+    8,
+    7.5,
+    7,
+    6,
+    6.2,
+    5,
+    4.5,
+    4,
+    3.6,
+    3.2,
+    2.8
+   ],
+   "better": "down",
+   "def": "trunk red → 복구 또는 back-out까지",
+   "kr": "O1 KR3"
+  }
+ },
+ "objectives": [
+  {
+   "k": "O1",
+   "t": "빌드는 빠르고, 언제 다시 돌려도 같은 결과를 낸다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O2",
+   "t": "구성과 통합의 병목을 없앤다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O3",
+   "t": "모든 변경은 프로세스를 따르고, 끝까지 추적된다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O4",
+   "t": "결함은 HIL 이전에 잡힌다",
+   "ph": "건강 지표 → Phase 2 승격"
+  }
+ ],
+ "krs": [
+  {
+   "o": "O1",
+   "k": "KR1",
+   "t": "Buildkite pre-submit 결과 회신",
+   "unit": "분 · p90",
+   "dir": "le",
+   "target": 15,
+   "base": 41,
+   "cur": 22,
+   "src": "Buildkite 빌드 메타데이터"
+  },
+  {
+   "o": "O1",
+   "k": "KR2",
+   "t": "Nightly ECU 통합 + incremental smoke test",
+   "unit": "시간 · p90",
+   "dir": "le",
+   "target": 4,
+   "base": 7.5,
+   "cur": 4.6,
+   "src": "Buildkite 예약 빌드"
+  },
+  {
+   "o": "O1",
+   "k": "KR3",
+   "t": "trunk green 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 78,
+   "cur": 91,
+   "src": "Buildkite nightly 결과"
+  },
+  {
+   "o": "O1",
+   "k": "KR4",
+   "t": "동일 CL 재빌드 bit-identical 타깃 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 61,
+   "cur": 87,
+   "src": "주간 재현성 잡"
+  },
+  {
+   "o": "O2",
+   "k": "KR1",
+   "t": "구성 데이터의 as-code 관리 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 70,
+   "base": 30,
+   "cur": 52,
+   "src": "구성 산출물 인벤토리"
+  },
+  {
+   "o": "O2",
+   "k": "KR2",
+   "t": "인터페이스 변경 → 통합 반영 리드타임",
+   "unit": "일 · p90",
+   "dir": "le",
+   "target": 2,
+   "base": 9,
+   "cur": 3.5,
+   "src": "인터페이스 submit → 통합 빌드 green"
+  },
+  {
+   "o": "O2",
+   "k": "KR3",
+   "t": "릴리스 파이프라인 수동 단계",
+   "unit": "개",
+   "dir": "le",
+   "target": 0,
+   "base": 14,
+   "cur": 6,
+   "src": "릴리스 절차 인벤토리"
+  },
+  {
+   "o": "O3",
+   "k": "KR1",
+   "t": "추적 링크 누락 CL submit 차단",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 40,
+   "cur": 96,
+   "src": "submit trigger 로그 · trunk 스캔"
+  },
+  {
+   "o": "O3",
+   "k": "KR2",
+   "t": "릴리스별 CycloneDX SBOM · 매니페스트 첨부",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 20,
+   "cur": 100,
+   "src": "아티팩트 저장소 점검"
+  },
+  {
+   "o": "O3",
+   "k": "KR3",
+   "t": "안전 증거 도구 TCL 분류 · 자격 확보",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 10,
+   "cur": 68,
+   "src": "분기 안전 리뷰"
+  },
+  {
+   "o": "O4",
+   "k": "KR1",
+   "t": "MISRA 정적분석 + 유닛테스트 자동 실행 CL",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 55,
+   "cur": 93,
+   "src": "Buildkite · Perforce trigger 로그"
+  },
+  {
+   "o": "O4",
+   "k": "KR2",
+   "t": "신규 · 변경 코드 구조적 커버리지",
+   "unit": "%",
+   "dir": "ge",
+   "target": 90,
+   "base": 58,
+   "cur": 78,
+   "src": "커버리지 도구 리포트"
+  },
+  {
+   "o": "O4",
+   "k": "KR3",
+   "t": "bazel test로 CI에서 도는 테스트 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 45,
+   "cur": 81,
+   "src": "bazel query · 테스트 인벤토리"
+  }
+ ],
+ "throughput": {
+  "플랫폼": 7,
+  "IVI": 5,
+  "ADAS": 6,
+  "Body": 4,
+  "Connectivity": 2
+ }
+}

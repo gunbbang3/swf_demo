@@ -1,0 +1,276 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "navigation_00",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_01",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_02",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_03",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_04",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_05",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_06",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_07",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_08",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_09",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_10",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_11",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_12",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_13",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_14",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_15",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_16",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_17",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_18",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_19",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_20",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_21",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_22",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_23",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_24",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_25",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_26",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_27",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_28",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_29",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_30",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_31",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_32",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_33",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_34",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_35",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_36",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_37",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_38",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_39",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_40",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_41",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_42",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_43",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_44",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_45",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_46",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_47",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_48",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_49",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_50",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_51",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_52",
+    srcs = ["src/navigation.c"],
+)
+
+cc_test(
+    name = "navigation_53",
+    srcs = ["src/navigation.c"],
+)
+
+cc_library(
+    name = "navigation_54",
+    srcs = ["src/navigation.c"],
+)

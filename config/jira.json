@@ -1,0 +1,27 @@
+{
+  "_note": "Jira 데이터 규칙. 이슈 유형·링크 이름·라벨이 실제 설정과 다르면 여기만 바꿉니다.",
+  "project": "SWF",
+  "timezone_offset_hours": 9,
+  "jql": {
+    "release": "project = {project} AND labels = deployment-task AND statusCategory != Done",
+    "cr_epic": "project = {project} AND issuetype = Epic AND labels = cr",
+    "smoke_epic": "project = {project} AND issuetype = Epic AND labels = smoketest",
+    "dev_task": "project = {project} AND labels = sw-dev",
+    "itv_task": "project = {project} AND labels = integration-verification"
+  },
+  "contains_link": ["contains", "Contains"],
+  "points_field": "customfield_10016",
+  "stage_by_status": {
+    "Backlog": 0, "To Do": 0, "해야 할 일": 0,
+    "Analysis": 1, "분석": 1,
+    "In Progress": 2, "진행 중": 2, "개발": 2,
+    "In Review": 3, "리뷰": 3,
+    "Verification": 4, "검증": 4,
+    "Done": 5, "완료": 5
+  },
+  "label_prefix": {
+    "stage": "stage:", "team": "team:", "domain": "domain:", "asil": "asil:",
+    "ci": "ci:", "module": "mod:", "points": "pt:", "velocity": "vel:", "stage_since": "stage-since:"
+  },
+  "stages": ["backlog", "analysis", "dev", "review", "verify", "done"]
+}

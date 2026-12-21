@@ -1,0 +1,9 @@
+# //sil/vecu/OWNERS
+# DOMAIN: Platform
+# TEAM: 플랫폼
+# ASIL: QM
+# NAME: vECU SIL 환경
+
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent

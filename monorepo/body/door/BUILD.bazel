@@ -1,0 +1,81 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "door_00",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_01",
+    srcs = ["src/door.c"],
+)
+
+cc_test(
+    name = "door_02",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_03",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_04",
+    srcs = ["src/door.c"],
+)
+
+cc_test(
+    name = "door_05",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_06",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_07",
+    srcs = ["src/door.c"],
+)
+
+cc_test(
+    name = "door_08",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_09",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_10",
+    srcs = ["src/door.c"],
+)
+
+cc_test(
+    name = "door_11",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_12",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_13",
+    srcs = ["src/door.c"],
+)
+
+cc_test(
+    name = "door_14",
+    srcs = ["src/door.c"],
+)
+
+cc_library(
+    name = "door_15",
+    srcs = ["src/door.c"],
+)

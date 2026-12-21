@@ -1,0 +1,61 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "buildkite_00",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_01",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_test(
+    name = "buildkite_02",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_03",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_04",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_test(
+    name = "buildkite_05",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_06",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_07",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_test(
+    name = "buildkite_08",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_09",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_library(
+    name = "buildkite_10",
+    srcs = ["src/buildkite.c"],
+)
+
+cc_test(
+    name = "buildkite_11",
+    srcs = ["src/buildkite.c"],
+)

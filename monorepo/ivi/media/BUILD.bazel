@@ -1,0 +1,116 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "media_00",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_01",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_02",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_03",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_04",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_05",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_06",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_07",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_08",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_09",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_10",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_11",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_12",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_13",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_14",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_15",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_16",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_17",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_18",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_19",
+    srcs = ["src/media.c"],
+)
+
+cc_test(
+    name = "media_20",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_21",
+    srcs = ["src/media.c"],
+)
+
+cc_library(
+    name = "media_22",
+    srcs = ["src/media.c"],
+)

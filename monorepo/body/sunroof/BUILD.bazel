@@ -1,0 +1,41 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "sunroof_00",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_library(
+    name = "sunroof_01",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_test(
+    name = "sunroof_02",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_library(
+    name = "sunroof_03",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_library(
+    name = "sunroof_04",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_test(
+    name = "sunroof_05",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_library(
+    name = "sunroof_06",
+    srcs = ["src/sunroof.c"],
+)
+
+cc_library(
+    name = "sunroof_07",
+    srcs = ["src/sunroof.c"],
+)

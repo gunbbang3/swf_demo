@@ -1,0 +1,987 @@
+{
+ "asOf": "2026-12-21",
+ "dora": {
+  "freq": {
+   "label": "배포 빈도",
+   "unit": "회/주",
+   "s": [
+    2,
+    2,
+    3,
+    2,
+    3,
+    4,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6
+   ],
+   "better": "up",
+   "def": "주간 릴리스 후보(RC) 생성 횟수",
+   "kr": "O1 KR2"
+  },
+  "lead": {
+   "label": "변경 리드타임",
+   "unit": "시간 · p50",
+   "s": [
+    96,
+    90,
+    88,
+    80,
+    76,
+    70,
+    62,
+    58,
+    52,
+    49,
+    44,
+    40
+   ],
+   "better": "down",
+   "def": "CL submit → 릴리스 후보 포함까지",
+   "kr": "O1 KR1 · O2 KR2"
+  },
+  "cfr": {
+   "label": "변경 실패율",
+   "unit": "%",
+   "s": [
+    18,
+    17,
+    19,
+    16,
+    15,
+    15,
+    14,
+    13,
+    13,
+    12,
+    12,
+    11
+   ],
+   "better": "down",
+   "def": "릴리스 후보 중 back-out·핫픽스가 필요했던 비율",
+   "kr": "O1 KR3 · O4"
+  },
+  "mttr": {
+   "label": "복구 시간",
+   "unit": "시간 · 중앙값",
+   "s": [
+    9,
+    8,
+    7.5,
+    7,
+    6,
+    6.2,
+    5,
+    4.5,
+    4,
+    3.6,
+    3.2,
+    2.8
+   ],
+   "better": "down",
+   "def": "trunk red → 복구 또는 back-out까지",
+   "kr": "O1 KR3"
+  }
+ },
+ "objectives": [
+  {
+   "k": "O1",
+   "t": "빌드는 빠르고, 언제 다시 돌려도 같은 결과를 낸다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O2",
+   "t": "구성과 통합의 병목을 없앤다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O3",
+   "t": "모든 변경은 프로세스를 따르고, 끝까지 추적된다",
+   "ph": "Phase 0–1 집중"
+  },
+  {
+   "k": "O4",
+   "t": "결함은 HIL 이전에 잡힌다",
+   "ph": "건강 지표 → Phase 2 승격"
+  }
+ ],
+ "krs": [
+  {
+   "o": "O1",
+   "k": "KR1",
+   "t": "Buildkite pre-submit 결과 회신",
+   "unit": "분 · p90",
+   "dir": "le",
+   "target": 15,
+   "base": 41,
+   "cur": 22,
+   "src": "Buildkite 빌드 메타데이터"
+  },
+  {
+   "o": "O1",
+   "k": "KR2",
+   "t": "Nightly ECU 통합 + incremental smoke test",
+   "unit": "시간 · p90",
+   "dir": "le",
+   "target": 4,
+   "base": 7.5,
+   "cur": 4.6,
+   "src": "Buildkite 예약 빌드"
+  },
+  {
+   "o": "O1",
+   "k": "KR3",
+   "t": "trunk green 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 78,
+   "cur": 91,
+   "src": "Buildkite nightly 결과"
+  },
+  {
+   "o": "O1",
+   "k": "KR4",
+   "t": "동일 CL 재빌드 bit-identical 타깃 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 61,
+   "cur": 87,
+   "src": "주간 재현성 잡"
+  },
+  {
+   "o": "O2",
+   "k": "KR1",
+   "t": "구성 데이터의 as-code 관리 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 70,
+   "base": 30,
+   "cur": 52,
+   "src": "구성 산출물 인벤토리"
+  },
+  {
+   "o": "O2",
+   "k": "KR2",
+   "t": "인터페이스 변경 → 통합 반영 리드타임",
+   "unit": "일 · p90",
+   "dir": "le",
+   "target": 2,
+   "base": 9,
+   "cur": 3.5,
+   "src": "인터페이스 submit → 통합 빌드 green"
+  },
+  {
+   "o": "O2",
+   "k": "KR3",
+   "t": "릴리스 파이프라인 수동 단계",
+   "unit": "개",
+   "dir": "le",
+   "target": 0,
+   "base": 14,
+   "cur": 6,
+   "src": "릴리스 절차 인벤토리"
+  },
+  {
+   "o": "O3",
+   "k": "KR1",
+   "t": "추적 링크 누락 CL submit 차단",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 40,
+   "cur": 96,
+   "src": "submit trigger 로그 · trunk 스캔"
+  },
+  {
+   "o": "O3",
+   "k": "KR2",
+   "t": "릴리스별 CycloneDX SBOM · 매니페스트 첨부",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 20,
+   "cur": 100,
+   "src": "아티팩트 저장소 점검"
+  },
+  {
+   "o": "O3",
+   "k": "KR3",
+   "t": "안전 증거 도구 TCL 분류 · 자격 확보",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 10,
+   "cur": 68,
+   "src": "분기 안전 리뷰"
+  },
+  {
+   "o": "O4",
+   "k": "KR1",
+   "t": "MISRA 정적분석 + 유닛테스트 자동 실행 CL",
+   "unit": "%",
+   "dir": "ge",
+   "target": 100,
+   "base": 55,
+   "cur": 93,
+   "src": "Buildkite · Perforce trigger 로그"
+  },
+  {
+   "o": "O4",
+   "k": "KR2",
+   "t": "신규 · 변경 코드 구조적 커버리지",
+   "unit": "%",
+   "dir": "ge",
+   "target": 90,
+   "base": 58,
+   "cur": 78,
+   "src": "커버리지 도구 리포트"
+  },
+  {
+   "o": "O4",
+   "k": "KR3",
+   "t": "bazel test로 CI에서 도는 테스트 비율",
+   "unit": "%",
+   "dir": "ge",
+   "target": 95,
+   "base": 45,
+   "cur": 81,
+   "src": "bazel query · 테스트 인벤토리"
+  }
+ ],
+ "catalog": {
+  "source": "OWNERS",
+  "people": {
+   "park.jh": {
+    "n": "박지훈",
+    "team": "ADAS",
+    "last": 2
+   },
+   "lee.sy": {
+    "n": "이서연",
+    "team": "ADAS",
+    "last": 1
+   },
+   "choi.mk": {
+    "n": "최민규",
+    "team": "ADAS",
+    "last": 104
+   },
+   "han.yj": {
+    "n": "한유진",
+    "team": "ADAS",
+    "last": 3
+   },
+   "kim.dy": {
+    "n": "김도윤",
+    "team": "IVI",
+    "last": 1
+   },
+   "seo.hn": {
+    "n": "서하늘",
+    "team": "IVI",
+    "last": 4
+   },
+   "jung.wj": {
+    "n": "정우진",
+    "team": "Body",
+    "last": 2
+   },
+   "yoon.ar": {
+    "n": "윤아름",
+    "team": "Body",
+    "last": 6
+   },
+   "kang.mj": {
+    "n": "강민재",
+    "team": "Connectivity",
+    "last": 9
+   },
+   "oh.sb": {
+    "n": "오세빈",
+    "team": "Connectivity",
+    "last": 1
+   },
+   "lim.th": {
+    "n": "임태현",
+    "team": "플랫폼",
+    "last": 1
+   },
+   "bae.ys": {
+    "n": "배윤서",
+    "team": "플랫폼",
+    "last": 2
+   },
+   "song.ej": {
+    "n": "송은지",
+    "team": "플랫폼",
+    "last": 3
+   }
+  },
+  "modules": [
+   {
+    "p": "//adas/radar_fusion",
+    "n": "전방 레이더 융합",
+    "dom": "ADAS",
+    "team": "ADAS",
+    "o": [
+     "park.jh",
+     "lee.sy"
+    ],
+    "asil": "D",
+    "tg": 42,
+    "cl": 58
+   },
+   {
+    "p": "//adas/lane_keep",
+    "n": "차선 유지 보조",
+    "dom": "ADAS",
+    "team": "ADAS",
+    "o": [
+     "choi.mk"
+    ],
+    "asil": "D",
+    "tg": 31,
+    "cl": 22
+   },
+   {
+    "p": "//adas/dms",
+    "n": "운전자 모니터링",
+    "dom": "ADAS",
+    "team": "ADAS",
+    "o": [
+     "lee.sy",
+     "han.yj"
+    ],
+    "asil": "B",
+    "tg": 18,
+    "cl": 17
+   },
+   {
+    "p": "//adas/parking",
+    "n": "주차 보조",
+    "dom": "ADAS",
+    "team": "ADAS",
+    "o": [
+     "han.yj"
+    ],
+    "asil": "B",
+    "tg": 14,
+    "cl": 6
+   },
+   {
+    "p": "//ivi/navigation",
+    "n": "내비게이션",
+    "dom": "Cockpit",
+    "team": "IVI",
+    "o": [
+     "kim.dy",
+     "seo.hn"
+    ],
+    "asil": "QM",
+    "tg": 55,
+    "cl": 41
+   },
+   {
+    "p": "//ivi/voice",
+    "n": "음성 비서",
+    "dom": "Cockpit",
+    "team": "IVI",
+    "o": [
+     "seo.hn"
+    ],
+    "asil": "QM",
+    "tg": 27,
+    "cl": 33
+   },
+   {
+    "p": "//ivi/media",
+    "n": "미디어 · 블루투스",
+    "dom": "Cockpit",
+    "team": "IVI",
+    "o": [],
+    "asil": "QM",
+    "tg": 23,
+    "cl": 19
+   },
+   {
+    "p": "//ivi/cluster_theme",
+    "n": "클러스터 테마",
+    "dom": "Cockpit",
+    "team": "IVI",
+    "o": [
+     "kim.dy"
+    ],
+    "asil": "QM",
+    "tg": 9,
+    "cl": 4
+   },
+   {
+    "p": "//body/door",
+    "n": "도어 모듈",
+    "dom": "Body",
+    "team": "Body",
+    "o": [
+     "jung.wj",
+     "yoon.ar"
+    ],
+    "asil": "A",
+    "tg": 16,
+    "cl": 12
+   },
+   {
+    "p": "//body/sunroof",
+    "n": "선루프",
+    "dom": "Body",
+    "team": "Body",
+    "o": [
+     "jung.wj"
+    ],
+    "asil": "B",
+    "tg": 8,
+    "cl": 9
+   },
+   {
+    "p": "//body/seat",
+    "n": "시트 메모리",
+    "dom": "Body",
+    "team": "Body",
+    "o": [
+     "yoon.ar"
+    ],
+    "asil": "QM",
+    "tg": 7,
+    "cl": 1
+   },
+   {
+    "p": "//body/lighting",
+    "n": "실내 조명",
+    "dom": "Body",
+    "team": "Body",
+    "o": [],
+    "asil": "QM",
+    "tg": 6,
+    "cl": 2
+   },
+   {
+    "p": "//conn/ota_client",
+    "n": "OTA 클라이언트",
+    "dom": "Connectivity",
+    "team": "Connectivity",
+    "o": [
+     "kang.mj",
+     "oh.sb"
+    ],
+    "asil": "B",
+    "tg": 29,
+    "cl": 21
+   },
+   {
+    "p": "//conn/gateway_fw",
+    "n": "CAN 게이트웨이",
+    "dom": "Connectivity",
+    "team": "Connectivity",
+    "o": [
+     "oh.sb"
+    ],
+    "asil": "C",
+    "tg": 24,
+    "cl": 27
+   },
+   {
+    "p": "//conn/log_uploader",
+    "n": "차량 로그 업로드",
+    "dom": "Connectivity",
+    "team": "Connectivity",
+    "o": [
+     "kang.mj"
+    ],
+    "asil": "QM",
+    "tg": 5,
+    "cl": 3
+   },
+   {
+    "p": "//tools/bazel_rules",
+    "n": "Bazel 규칙 · 툴체인",
+    "dom": "Platform",
+    "team": "플랫폼",
+    "o": [
+     "lim.th",
+     "bae.ys"
+    ],
+    "asil": "TCL",
+    "tg": 37,
+    "cl": 44
+   },
+   {
+    "p": "//tools/buildkite",
+    "n": "Buildkite 파이프라인",
+    "dom": "Platform",
+    "team": "플랫폼",
+    "o": [
+     "bae.ys"
+    ],
+    "asil": "TCL",
+    "tg": 12,
+    "cl": 38
+   },
+   {
+    "p": "//tools/traceability",
+    "n": "추적성 검사",
+    "dom": "Platform",
+    "team": "플랫폼",
+    "o": [
+     "lim.th",
+     "song.ej"
+    ],
+    "asil": "TCL",
+    "tg": 10,
+    "cl": 15
+   },
+   {
+    "p": "//tools/sbom",
+    "n": "SBOM 생성",
+    "dom": "Platform",
+    "team": "플랫폼",
+    "o": [
+     "song.ej",
+     "bae.ys"
+    ],
+    "asil": "QM",
+    "tg": 4,
+    "cl": 7
+   },
+   {
+    "p": "//sil/vecu",
+    "n": "vECU SIL 환경",
+    "dom": "Platform",
+    "team": "플랫폼",
+    "o": [],
+    "asil": "QM",
+    "tg": 21,
+    "cl": 11
+   }
+  ],
+  "modcr": {
+   "CR-1063": "//adas/radar_fusion",
+   "CR-1060": "//adas/lane_keep",
+   "CR-1067": "//adas/dms",
+   "CR-1071": "//adas/parking",
+   "CR-1108": "//adas/radar_fusion",
+   "CR-1021": "//ivi/navigation",
+   "CR-1034": "//ivi/voice",
+   "CR-1040": "//ivi/media",
+   "CR-1052": "//ivi/cluster_theme",
+   "CR-1080": "//body/door",
+   "CR-1085": "//body/sunroof",
+   "CR-1088": "//body/seat",
+   "CR-1083": "//body/lighting",
+   "CR-1046": "//conn/ota_client",
+   "CR-1090": "//conn/gateway_fw",
+   "CR-1092": "//conn/gateway_fw",
+   "CR-1110": "//conn/log_uploader",
+   "CR-1095": "//tools/bazel_rules",
+   "CR-1097": "//tools/buildkite",
+   "CR-1099": "//tools/traceability",
+   "CR-1101": "//tools/sbom",
+   "CR-1104": "//sil/vecu",
+   "CR-1074": "//sil/vecu",
+   "CR-1113": "//tools/bazel_rules"
+  }
+ },
+ "throughput": {
+  "플랫폼": 7,
+  "IVI": 5,
+  "ADAS": 6,
+  "Body": 4,
+  "Connectivity": 2
+ },
+ "releases": [
+  {
+   "key": "DEP-412",
+   "name": "IVI 2027.02 OTA",
+   "domain": "Cockpit",
+   "target": "2027-02-06",
+   "vel": 6,
+   "smoke": {
+    "key": "SMK-412",
+    "pat": "PPFPPPPPPPPP",
+    "total": 126,
+    "causes": [
+     "HIL 벤치 예약 실패 (인프라)"
+    ]
+   }
+  },
+  {
+   "key": "DEP-415",
+   "name": "ADAS HPC R3.1",
+   "domain": "ADAS",
+   "target": "2027-01-23",
+   "vel": 9,
+   "smoke": {
+    "key": "SMK-415",
+    "pat": "PPPPFPPPPPFF",
+    "total": 184,
+    "causes": [
+     "CR-1067 졸음 임계값 시나리오 회귀",
+     "CR-1063 레이더 융합 타이밍 초과",
+     "CR-1063 레이더 융합 타이밍 초과"
+    ]
+   }
+  },
+  {
+   "key": "DEP-418",
+   "name": "Body ECU 2027.03",
+   "domain": "Body",
+   "target": "2027-03-13",
+   "vel": 4,
+   "smoke": null
+  },
+  {
+   "key": "DEP-420",
+   "name": "Gateway 보안 핫픽스",
+   "domain": "Connectivity",
+   "target": "2027-01-09",
+   "vel": 3,
+   "smoke": {
+    "key": "SMK-420",
+    "pat": "PPPPPP-",
+    "total": 64,
+    "causes": []
+   }
+  },
+  {
+   "key": "DEP-423",
+   "name": "SW Factory 툴체인 1.4",
+   "domain": "Platform",
+   "target": "2027-02-20",
+   "vel": 6,
+   "smoke": {
+    "key": "SMK-423",
+    "pat": "PPPPPPPPPP",
+    "total": 92,
+    "causes": []
+   }
+  }
+ ],
+ "epics": [
+  {
+   "key": "CR-1021",
+   "title": "내비게이션 경로 재탐색 지연 개선",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 5,
+   "done": 21,
+   "total": 21,
+   "age": 0,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1034",
+   "title": "음성 비서 웨이크워드 다국어",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 3,
+   "done": 18,
+   "total": 26,
+   "age": 6,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1040",
+   "title": "미디어 앱 블루투스 메타데이터",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 2,
+   "done": 9,
+   "total": 20,
+   "age": 19,
+   "idle": 9,
+   "ci": "fail",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1046",
+   "title": "OTA 차등 패키지 서명 검증",
+   "team": "Connectivity",
+   "rel": "DEP-412",
+   "st": 4,
+   "done": 14,
+   "total": 16,
+   "age": 4,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "B"
+  },
+  {
+   "key": "CR-1052",
+   "title": "클러스터 테마 동기화",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 1,
+   "done": 0,
+   "total": 13,
+   "age": 11,
+   "idle": 5,
+   "ci": "none",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1060",
+   "title": "차선 유지 보조 곡률 보정",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 4,
+   "done": 30,
+   "total": 34,
+   "age": 5,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "D"
+  },
+  {
+   "key": "CR-1063",
+   "title": "전방 레이더 융합 지연 감소",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 2,
+   "done": 22,
+   "total": 48,
+   "age": 24,
+   "idle": 3,
+   "ci": "fail",
+   "asil": "D",
+   "blk": "레이더 벤더 SDK 2.3 대기"
+  },
+  {
+   "key": "CR-1067",
+   "title": "운전자 모니터링 졸음 임계값",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 3,
+   "done": 17,
+   "total": 21,
+   "age": 8,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "B"
+  },
+  {
+   "key": "CR-1071",
+   "title": "주차 보조 초음파 필터",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 5,
+   "done": 13,
+   "total": 13,
+   "age": 0,
+   "idle": 6,
+   "ci": "pass",
+   "asil": "B"
+  },
+  {
+   "key": "CR-1074",
+   "title": "HPC 부팅 시간 단축",
+   "team": "플랫폼",
+   "rel": "DEP-415",
+   "st": 2,
+   "done": 8,
+   "total": 24,
+   "age": 16,
+   "idle": 4,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1080",
+   "title": "도어 모듈 저전력 모드",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 2,
+   "done": 6,
+   "total": 18,
+   "age": 9,
+   "idle": 3,
+   "ci": "pass",
+   "asil": "A"
+  },
+  {
+   "key": "CR-1083",
+   "title": "실내 조명 시나리오 확장",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 1,
+   "done": 0,
+   "total": 10,
+   "age": 5,
+   "idle": 5,
+   "ci": "none",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1085",
+   "title": "선루프 끼임 방지 로직 개선",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 3,
+   "done": 11,
+   "total": 14,
+   "age": 3,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "B"
+  },
+  {
+   "key": "CR-1088",
+   "title": "시트 메모리 프로필 연동",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 0,
+   "done": 0,
+   "total": 15,
+   "age": 12,
+   "idle": 12,
+   "ci": "none",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1090",
+   "title": "TLS 1.3 전환 및 인증서 교체",
+   "team": "Connectivity",
+   "rel": "DEP-420",
+   "st": 3,
+   "done": 10,
+   "total": 13,
+   "age": 2,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1092",
+   "title": "CAN 게이트웨이 필터 규칙 보완",
+   "team": "Connectivity",
+   "rel": "DEP-420",
+   "st": 2,
+   "done": 4,
+   "total": 11,
+   "age": 15,
+   "idle": 8,
+   "ci": "fail",
+   "asil": "C",
+   "blk": "보안팀 위협 분석 회신 대기"
+  },
+  {
+   "key": "CR-1095",
+   "title": "Bazel 원격 캐시 샤딩",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 4,
+   "done": 19,
+   "total": 21,
+   "age": 3,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1097",
+   "title": "Buildkite 동적 파이프라인 분할",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 3,
+   "done": 12,
+   "total": 16,
+   "age": 4,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1099",
+   "title": "Swarm 리뷰 추적성 체크 자동화",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 2,
+   "done": 7,
+   "total": 18,
+   "age": 7,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1101",
+   "title": "SBOM CycloneDX 자동 생성",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 5,
+   "done": 14,
+   "total": 14,
+   "age": 0,
+   "idle": 3,
+   "ci": "pass",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1104",
+   "title": "vECU 기반 SIL 회귀 세트",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 1,
+   "done": 2,
+   "total": 20,
+   "age": 10,
+   "idle": 6,
+   "ci": "none",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1108",
+   "title": "후측방 경고 오탐 감소",
+   "team": "ADAS",
+   "rel": null,
+   "st": 2,
+   "done": 5,
+   "total": 16,
+   "age": 6,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "B"
+  },
+  {
+   "key": "CR-1110",
+   "title": "차량 로그 업로드 압축",
+   "team": "Connectivity",
+   "rel": null,
+   "st": 1,
+   "done": 0,
+   "total": 8,
+   "age": 9,
+   "idle": 9,
+   "ci": "none",
+   "asil": "QM"
+  },
+  {
+   "key": "CR-1113",
+   "title": "Perforce 스트림 권한 정리",
+   "team": "플랫폼",
+   "rel": null,
+   "st": 3,
+   "done": 6,
+   "total": 8,
+   "age": 2,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "ota_client_00",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_01",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_02",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_03",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_04",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_05",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_06",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_07",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_08",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_09",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_10",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_11",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_12",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_13",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_14",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_15",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_16",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_17",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_18",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_19",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_20",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_21",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_22",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_23",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_24",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_25",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_test(
+    name = "ota_client_26",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_27",
+    srcs = ["src/ota_client.c"],
+)
+
+cc_library(
+    name = "ota_client_28",
+    srcs = ["src/ota_client.c"],
+)

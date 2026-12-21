@@ -1,0 +1,136 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "voice_00",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_01",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_02",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_03",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_04",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_05",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_06",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_07",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_08",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_09",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_10",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_11",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_12",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_13",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_14",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_15",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_16",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_17",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_18",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_19",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_20",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_21",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_22",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_23",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_24",
+    srcs = ["src/voice.c"],
+)
+
+cc_library(
+    name = "voice_25",
+    srcs = ["src/voice.c"],
+)
+
+cc_test(
+    name = "voice_26",
+    srcs = ["src/voice.c"],
+)

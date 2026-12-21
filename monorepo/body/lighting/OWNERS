@@ -1,0 +1,9 @@
+# //body/lighting/OWNERS
+# DOMAIN: Body
+# TEAM: Body
+# ASIL: QM
+# NAME: 실내 조명
+
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent

@@ -1,0 +1,71 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "parking_00",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_01",
+    srcs = ["src/parking.c"],
+)
+
+cc_test(
+    name = "parking_02",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_03",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_04",
+    srcs = ["src/parking.c"],
+)
+
+cc_test(
+    name = "parking_05",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_06",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_07",
+    srcs = ["src/parking.c"],
+)
+
+cc_test(
+    name = "parking_08",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_09",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_10",
+    srcs = ["src/parking.c"],
+)
+
+cc_test(
+    name = "parking_11",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_12",
+    srcs = ["src/parking.c"],
+)
+
+cc_library(
+    name = "parking_13",
+    srcs = ["src/parking.c"],
+)

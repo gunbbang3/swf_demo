@@ -1,0 +1,13 @@
+# //adas/radar_fusion/OWNERS
+# DOMAIN: ADAS
+# TEAM: ADAS
+# ASIL: D
+# NAME: 전방 레이더 융합
+
+park.jh
+lee.sy
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent
+
+per-file *.arxml=han.yj

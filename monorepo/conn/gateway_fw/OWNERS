@@ -1,0 +1,10 @@
+# //conn/gateway_fw/OWNERS
+# DOMAIN: Connectivity
+# TEAM: Connectivity
+# ASIL: C
+# NAME: CAN 게이트웨이
+
+oh.sb
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent

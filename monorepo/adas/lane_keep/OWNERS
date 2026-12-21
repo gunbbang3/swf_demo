@@ -1,0 +1,10 @@
+# //adas/lane_keep/OWNERS
+# DOMAIN: ADAS
+# TEAM: ADAS
+# ASIL: D
+# NAME: 차선 유지 보조
+
+choi.mk
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent

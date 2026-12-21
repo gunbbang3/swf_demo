@@ -1,0 +1,91 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "dms_00",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_01",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_02",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_03",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_04",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_05",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_06",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_07",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_08",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_09",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_10",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_11",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_12",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_13",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_14",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_15",
+    srcs = ["src/dms.c"],
+)
+
+cc_library(
+    name = "dms_16",
+    srcs = ["src/dms.c"],
+)
+
+cc_test(
+    name = "dms_17",
+    srcs = ["src/dms.c"],
+)

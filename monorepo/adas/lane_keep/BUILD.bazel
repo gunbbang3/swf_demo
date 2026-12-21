@@ -1,0 +1,156 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "lane_keep_00",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_01",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_02",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_03",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_04",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_05",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_06",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_07",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_08",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_09",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_10",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_11",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_12",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_13",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_14",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_15",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_16",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_17",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_18",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_19",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_20",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_21",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_22",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_23",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_24",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_25",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_26",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_27",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_28",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_test(
+    name = "lane_keep_29",
+    srcs = ["src/lane_keep.c"],
+)
+
+cc_library(
+    name = "lane_keep_30",
+    srcs = ["src/lane_keep.c"],
+)

@@ -1,0 +1,36 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "seat_00",
+    srcs = ["src/seat.c"],
+)
+
+cc_library(
+    name = "seat_01",
+    srcs = ["src/seat.c"],
+)
+
+cc_test(
+    name = "seat_02",
+    srcs = ["src/seat.c"],
+)
+
+cc_library(
+    name = "seat_03",
+    srcs = ["src/seat.c"],
+)
+
+cc_library(
+    name = "seat_04",
+    srcs = ["src/seat.c"],
+)
+
+cc_test(
+    name = "seat_05",
+    srcs = ["src/seat.c"],
+)
+
+cc_library(
+    name = "seat_06",
+    srcs = ["src/seat.c"],
+)

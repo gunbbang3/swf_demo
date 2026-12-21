@@ -1,0 +1,106 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "vecu_00",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_01",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_02",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_03",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_04",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_05",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_06",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_07",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_08",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_09",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_10",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_11",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_12",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_13",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_14",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_15",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_16",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_17",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_18",
+    srcs = ["src/vecu.c"],
+)
+
+cc_library(
+    name = "vecu_19",
+    srcs = ["src/vecu.c"],
+)
+
+cc_test(
+    name = "vecu_20",
+    srcs = ["src/vecu.c"],
+)

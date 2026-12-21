@@ -1,0 +1,9 @@
+# //ivi/media/OWNERS
+# DOMAIN: Cockpit
+# TEAM: IVI
+# ASIL: QM
+# NAME: 미디어 · 블루투스
+
+
+# 안전 등급 모듈 또는 owner 미지정: 상위 owner를 상속하지 않음
+set noparent

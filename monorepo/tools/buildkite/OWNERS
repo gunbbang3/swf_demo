@@ -1,0 +1,7 @@
+# //tools/buildkite/OWNERS
+# DOMAIN: Platform
+# TEAM: 플랫폼
+# ASIL: TCL
+# NAME: Buildkite 파이프라인
+
+bae.ys

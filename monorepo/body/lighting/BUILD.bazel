@@ -1,0 +1,31 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "lighting_00",
+    srcs = ["src/lighting.c"],
+)
+
+cc_library(
+    name = "lighting_01",
+    srcs = ["src/lighting.c"],
+)
+
+cc_test(
+    name = "lighting_02",
+    srcs = ["src/lighting.c"],
+)
+
+cc_library(
+    name = "lighting_03",
+    srcs = ["src/lighting.c"],
+)
+
+cc_library(
+    name = "lighting_04",
+    srcs = ["src/lighting.c"],
+)
+
+cc_test(
+    name = "lighting_05",
+    srcs = ["src/lighting.c"],
+)

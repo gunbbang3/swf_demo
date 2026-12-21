@@ -1,0 +1,211 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "radar_fusion_00",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_01",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_02",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_03",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_04",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_05",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_06",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_07",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_08",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_09",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_10",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_11",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_12",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_13",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_14",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_15",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_16",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_17",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_18",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_19",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_20",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_21",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_22",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_23",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_24",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_25",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_26",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_27",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_28",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_29",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_30",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_31",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_32",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_33",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_34",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_35",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_36",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_37",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_38",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_39",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_library(
+    name = "radar_fusion_40",
+    srcs = ["src/radar_fusion.c"],
+)
+
+cc_test(
+    name = "radar_fusion_41",
+    srcs = ["src/radar_fusion.c"],
+)

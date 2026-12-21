@@ -1,0 +1,83 @@
+{
+ "_note": "샘플 인물 디렉토리. 실제 환경에서는 사내 디렉토리(LDAP 등)와 p4 users로 대체합니다.",
+ "people": {
+  "park.jh": {
+   "name": "박지훈",
+   "team": "ADAS",
+   "email": "park.jh@example.com",
+   "sample_last_cl_days": 2
+  },
+  "lee.sy": {
+   "name": "이서연",
+   "team": "ADAS",
+   "email": "lee.sy@example.com",
+   "sample_last_cl_days": 1
+  },
+  "choi.mk": {
+   "name": "최민규",
+   "team": "ADAS",
+   "email": "choi.mk@example.com",
+   "sample_last_cl_days": 104
+  },
+  "han.yj": {
+   "name": "한유진",
+   "team": "ADAS",
+   "email": "han.yj@example.com",
+   "sample_last_cl_days": 3
+  },
+  "kim.dy": {
+   "name": "김도윤",
+   "team": "IVI",
+   "email": "kim.dy@example.com",
+   "sample_last_cl_days": 1
+  },
+  "seo.hn": {
+   "name": "서하늘",
+   "team": "IVI",
+   "email": "seo.hn@example.com",
+   "sample_last_cl_days": 4
+  },
+  "jung.wj": {
+   "name": "정우진",
+   "team": "Body",
+   "email": "jung.wj@example.com",
+   "sample_last_cl_days": 2
+  },
+  "yoon.ar": {
+   "name": "윤아름",
+   "team": "Body",
+   "email": "yoon.ar@example.com",
+   "sample_last_cl_days": 6
+  },
+  "kang.mj": {
+   "name": "강민재",
+   "team": "Connectivity",
+   "email": "kang.mj@example.com",
+   "sample_last_cl_days": 9
+  },
+  "oh.sb": {
+   "name": "오세빈",
+   "team": "Connectivity",
+   "email": "oh.sb@example.com",
+   "sample_last_cl_days": 1
+  },
+  "lim.th": {
+   "name": "임태현",
+   "team": "플랫폼",
+   "email": "lim.th@example.com",
+   "sample_last_cl_days": 1
+  },
+  "bae.ys": {
+   "name": "배윤서",
+   "team": "플랫폼",
+   "email": "bae.ys@example.com",
+   "sample_last_cl_days": 2
+  },
+  "song.ej": {
+   "name": "송은지",
+   "team": "플랫폼",
+   "email": "song.ej@example.com",
+   "sample_last_cl_days": 3
+  }
+ }
+}

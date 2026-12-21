@@ -1,0 +1,26 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "log_uploader_00",
+    srcs = ["src/log_uploader.c"],
+)
+
+cc_library(
+    name = "log_uploader_01",
+    srcs = ["src/log_uploader.c"],
+)
+
+cc_test(
+    name = "log_uploader_02",
+    srcs = ["src/log_uploader.c"],
+)
+
+cc_library(
+    name = "log_uploader_03",
+    srcs = ["src/log_uploader.c"],
+)
+
+cc_library(
+    name = "log_uploader_04",
+    srcs = ["src/log_uploader.c"],
+)

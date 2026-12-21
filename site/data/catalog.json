@@ -1,0 +1,416 @@
+{
+ "source": "OWNERS",
+ "generated": "2026-12-21T20:27:39+00:00",
+ "people": {
+  "park.jh": {
+   "n": "박지훈",
+   "team": "ADAS",
+   "last": 2,
+   "last_src": "sample"
+  },
+  "lee.sy": {
+   "n": "이서연",
+   "team": "ADAS",
+   "last": 1,
+   "last_src": "sample"
+  },
+  "choi.mk": {
+   "n": "최민규",
+   "team": "ADAS",
+   "last": 104,
+   "last_src": "sample"
+  },
+  "han.yj": {
+   "n": "한유진",
+   "team": "ADAS",
+   "last": 3,
+   "last_src": "sample"
+  },
+  "kim.dy": {
+   "n": "김도윤",
+   "team": "IVI",
+   "last": 1,
+   "last_src": "sample"
+  },
+  "seo.hn": {
+   "n": "서하늘",
+   "team": "IVI",
+   "last": 4,
+   "last_src": "sample"
+  },
+  "jung.wj": {
+   "n": "정우진",
+   "team": "Body",
+   "last": 2,
+   "last_src": "sample"
+  },
+  "yoon.ar": {
+   "n": "윤아름",
+   "team": "Body",
+   "last": 6,
+   "last_src": "sample"
+  },
+  "kang.mj": {
+   "n": "강민재",
+   "team": "Connectivity",
+   "last": 9,
+   "last_src": "sample"
+  },
+  "oh.sb": {
+   "n": "오세빈",
+   "team": "Connectivity",
+   "last": 1,
+   "last_src": "sample"
+  },
+  "lim.th": {
+   "n": "임태현",
+   "team": "플랫폼",
+   "last": 1,
+   "last_src": "sample"
+  },
+  "bae.ys": {
+   "n": "배윤서",
+   "team": "플랫폼",
+   "last": 2,
+   "last_src": "sample"
+  },
+  "song.ej": {
+   "n": "송은지",
+   "team": "플랫폼",
+   "last": 3,
+   "last_src": "sample"
+  }
+ },
+ "modules": [
+  {
+   "p": "//adas/dms",
+   "n": "운전자 모니터링",
+   "dom": "ADAS",
+   "team": "ADAS",
+   "asil": "B",
+   "o": [
+    "lee.sy",
+    "han.yj"
+   ],
+   "inh": [
+    "park.jh",
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 18,
+   "cl": 0
+  },
+  {
+   "p": "//adas/lane_keep",
+   "n": "차선 유지 보조",
+   "dom": "ADAS",
+   "team": "ADAS",
+   "asil": "D",
+   "o": [
+    "choi.mk"
+   ],
+   "inh": [],
+   "per_file": [],
+   "tg": 31,
+   "cl": 0
+  },
+  {
+   "p": "//adas/parking",
+   "n": "주차 보조",
+   "dom": "ADAS",
+   "team": "ADAS",
+   "asil": "B",
+   "o": [
+    "han.yj"
+   ],
+   "inh": [
+    "park.jh",
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 14,
+   "cl": 0
+  },
+  {
+   "p": "//adas/radar_fusion",
+   "n": "전방 레이더 융합",
+   "dom": "ADAS",
+   "team": "ADAS",
+   "asil": "D",
+   "o": [
+    "park.jh",
+    "lee.sy"
+   ],
+   "inh": [],
+   "per_file": [
+    {
+     "glob": "*.arxml",
+     "owners": [
+      "han.yj"
+     ]
+    }
+   ],
+   "tg": 42,
+   "cl": 0
+  },
+  {
+   "p": "//body/door",
+   "n": "도어 모듈",
+   "dom": "Body",
+   "team": "Body",
+   "asil": "A",
+   "o": [
+    "jung.wj",
+    "yoon.ar"
+   ],
+   "inh": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 16,
+   "cl": 0
+  },
+  {
+   "p": "//body/lighting",
+   "n": "실내 조명",
+   "dom": "Body",
+   "team": "Body",
+   "asil": "QM",
+   "o": [],
+   "inh": [],
+   "per_file": [],
+   "tg": 6,
+   "cl": 0
+  },
+  {
+   "p": "//body/seat",
+   "n": "시트 메모리",
+   "dom": "Body",
+   "team": "Body",
+   "asil": "QM",
+   "o": [
+    "yoon.ar"
+   ],
+   "inh": [
+    "jung.wj",
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 7,
+   "cl": 0
+  },
+  {
+   "p": "//body/sunroof",
+   "n": "선루프",
+   "dom": "Body",
+   "team": "Body",
+   "asil": "B",
+   "o": [
+    "jung.wj"
+   ],
+   "inh": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 8,
+   "cl": 0
+  },
+  {
+   "p": "//conn/gateway_fw",
+   "n": "CAN 게이트웨이",
+   "dom": "Connectivity",
+   "team": "Connectivity",
+   "asil": "C",
+   "o": [
+    "oh.sb"
+   ],
+   "inh": [],
+   "per_file": [],
+   "tg": 24,
+   "cl": 0
+  },
+  {
+   "p": "//conn/log_uploader",
+   "n": "차량 로그 업로드",
+   "dom": "Connectivity",
+   "team": "Connectivity",
+   "asil": "QM",
+   "o": [
+    "kang.mj"
+   ],
+   "inh": [
+    "oh.sb",
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 5,
+   "cl": 0
+  },
+  {
+   "p": "//conn/ota_client",
+   "n": "OTA 클라이언트",
+   "dom": "Connectivity",
+   "team": "Connectivity",
+   "asil": "B",
+   "o": [
+    "kang.mj",
+    "oh.sb"
+   ],
+   "inh": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 29,
+   "cl": 0
+  },
+  {
+   "p": "//ivi/cluster_theme",
+   "n": "클러스터 테마",
+   "dom": "Cockpit",
+   "team": "IVI",
+   "asil": "QM",
+   "o": [
+    "kim.dy"
+   ],
+   "inh": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 9,
+   "cl": 0
+  },
+  {
+   "p": "//ivi/media",
+   "n": "미디어 · 블루투스",
+   "dom": "Cockpit",
+   "team": "IVI",
+   "asil": "QM",
+   "o": [],
+   "inh": [],
+   "per_file": [],
+   "tg": 23,
+   "cl": 0
+  },
+  {
+   "p": "//ivi/navigation",
+   "n": "내비게이션",
+   "dom": "Cockpit",
+   "team": "IVI",
+   "asil": "QM",
+   "o": [
+    "kim.dy",
+    "seo.hn"
+   ],
+   "inh": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 55,
+   "cl": 0
+  },
+  {
+   "p": "//ivi/voice",
+   "n": "음성 비서",
+   "dom": "Cockpit",
+   "team": "IVI",
+   "asil": "QM",
+   "o": [
+    "seo.hn"
+   ],
+   "inh": [
+    "kim.dy",
+    "lim.th",
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 27,
+   "cl": 0
+  },
+  {
+   "p": "//sil/vecu",
+   "n": "vECU SIL 환경",
+   "dom": "Platform",
+   "team": "플랫폼",
+   "asil": "QM",
+   "o": [],
+   "inh": [],
+   "per_file": [],
+   "tg": 21,
+   "cl": 0
+  },
+  {
+   "p": "//tools/bazel_rules",
+   "n": "Bazel 규칙 · 툴체인",
+   "dom": "Platform",
+   "team": "플랫폼",
+   "asil": "TCL",
+   "o": [
+    "lim.th",
+    "bae.ys"
+   ],
+   "inh": [],
+   "per_file": [],
+   "tg": 37,
+   "cl": 0
+  },
+  {
+   "p": "//tools/buildkite",
+   "n": "Buildkite 파이프라인",
+   "dom": "Platform",
+   "team": "플랫폼",
+   "asil": "TCL",
+   "o": [
+    "bae.ys"
+   ],
+   "inh": [
+    "lim.th"
+   ],
+   "per_file": [],
+   "tg": 12,
+   "cl": 0
+  },
+  {
+   "p": "//tools/sbom",
+   "n": "SBOM 생성",
+   "dom": "Platform",
+   "team": "플랫폼",
+   "asil": "QM",
+   "o": [
+    "song.ej",
+    "bae.ys"
+   ],
+   "inh": [
+    "lim.th"
+   ],
+   "per_file": [],
+   "tg": 4,
+   "cl": 0
+  },
+  {
+   "p": "//tools/traceability",
+   "n": "추적성 검사",
+   "dom": "Platform",
+   "team": "플랫폼",
+   "asil": "TCL",
+   "o": [
+    "lim.th",
+    "song.ej"
+   ],
+   "inh": [
+    "bae.ys"
+   ],
+   "per_file": [],
+   "tg": 10,
+   "cl": 0
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "cluster_theme_00",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_library(
+    name = "cluster_theme_01",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_test(
+    name = "cluster_theme_02",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_library(
+    name = "cluster_theme_03",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_library(
+    name = "cluster_theme_04",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_test(
+    name = "cluster_theme_05",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_library(
+    name = "cluster_theme_06",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_library(
+    name = "cluster_theme_07",
+    srcs = ["src/cluster_theme.c"],
+)
+
+cc_test(
+    name = "cluster_theme_08",
+    srcs = ["src/cluster_theme.c"],
+)

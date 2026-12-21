@@ -1,0 +1,121 @@
+# 샘플 Bazel 패키지 (타깃 수만 의미 있음)
+
+cc_library(
+    name = "gateway_fw_00",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_01",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_02",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_03",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_04",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_05",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_06",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_07",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_08",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_09",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_10",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_11",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_12",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_13",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_14",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_15",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_16",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_17",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_18",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_19",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_20",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_21",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_library(
+    name = "gateway_fw_22",
+    srcs = ["src/gateway_fw.c"],
+)
+
+cc_test(
+    name = "gateway_fw_23",
+    srcs = ["src/gateway_fw.c"],
+)
