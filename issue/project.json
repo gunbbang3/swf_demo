@@ -1,5 +1,16 @@
 {
  "_note": "as_of는 샘플 티켓의 기준일입니다. 티켓을 실제로 갱신하며 쓸 때는 as_of를 지우면 오늘 날짜로 계산합니다.",
  "as_of": "2026-12-21",
- "timezone_offset_hours": 9
+ "timezone_offset_hours": 9,
+ "_lineups": "제품 라인업 이름은 임시입니다. name만 바꾸면 화면 전체에 반영됩니다. id는 티켓과 OWNERS 파일이 가리키는 값입니다.",
+ "lineups": [
+  {
+   "id": "lineup-a",
+   "name": "제품 라인업 A"
+  },
+  {
+   "id": "lineup-b",
+   "name": "제품 라인업 B"
+  }
+ ]
 }

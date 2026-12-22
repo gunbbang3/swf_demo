@@ -25,7 +25,8 @@ if (set && set < 3) {
   console.error("JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN을 모두 설정하세요");
   process.exit(1);
 }
-const load = set ? jiraSource({ base, email, token, config: JSON.parse(readFileSync(join(ROOT, "config/jira.json"), "utf8")) })
+const json = p => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+const load = set ? jiraSource({ base, email, token, config: json("config/jira.json"), lineups: json("issue/project.json").lineups })
   : async () => buildModel(readTickets(ROOT));
 
 let good = null, at = 0, failed = false, pending = null;

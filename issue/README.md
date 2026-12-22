@@ -18,8 +18,8 @@ Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 �
 
 | type | 필수 필드 | 선택 필드 |
 |---|---|---|
-| 배포 task | summary, status, due | contains, domain, velocity(주간 완료 포인트) |
-| CR epic | summary, status, status_since, updated, team | asil, module, ci(pass/fail), blocked(차단 사유), resolved |
+| 배포 task | summary, status, due | contains, lineup, domain, velocity(주간 완료 포인트) |
+| CR epic | summary, status, status_since, updated, team | lineup(배포 task에 연결되지 않았을 때만), asil, module, ci(pass/fail), blocked(차단 사유), resolved |
 | SW 개발 task | summary, status, parent, points | team, module, resolved |
 | Smoketest epic | summary, status | |
 | 통합검증 task | summary, status, parent, date, result(pass/fail), passed, total | included(반영된 CR epic), cl, duration_h, cause |
@@ -27,6 +27,13 @@ Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 �
 - CR epic의 status: `Backlog`, `분석`, `개발`, `리뷰`, `검증`, `완료`
 - 나머지 티켓의 status: `할 일`, `진행 중`, `완료`
 - 날짜는 `YYYY-MM-DD`, 목록은 `[CR-1021, CR-1034]` 형식입니다.
+
+## 제품 라인업
+
+- 라인업 목록과 화면에 나오는 이름은 `project.json`의 `lineups`에 있습니다. 이름을 바꾸려면 `name`만 고칩니다.
+- 배포 task의 `lineup`에 id를 적습니다. 두 라인업이 함께 쓰면 `[lineup-a, lineup-b]`로 적습니다.
+- CR epic과 하위 티켓은 배포 task의 라인업을 따릅니다. 모듈의 라인업은 `OWNERS` 파일의 `# LINEUP:`에 적습니다.
+- 라인업이 없는 배포 task는 모든 라인업에 나타나고, 모르는 id는 오류로 표시됩니다.
 
 ## 자주 하는 일
 

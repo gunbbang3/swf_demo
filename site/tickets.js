@@ -17,7 +17,7 @@ const REQUIRED = {
   [DEV]: ["summary", "status", "parent", "points"],
   [ITV]: ["summary", "status", "parent", "date", "result", "passed", "total"],
 };
-const LISTS = new Set(["contains", "included"]);
+const LISTS = new Set(["contains", "included", "lineup"]);
 const DATES = new Set(["due", "status_since", "updated", "created", "resolved", "date"]);
 const NUMBERS = new Set(["points", "velocity", "passed", "total", "duration_h"]);
 
@@ -95,8 +95,16 @@ export function buildModel(files, { urlBase = "" } = {}) {
     f.included = (f.included || []).filter(c => type(c) === CR || (errors.push(`${f.path}: included의 ${c}가 CR epic이 아닙니다`), false));
   }
 
+  // 제품 라인업. CR epic은 자신을 묶은 배포 task의 라인업을 따르고, 미연결 CR만 자기 lineup 필드를 쓴다
+  const lineups = conf.lineups || [], known = new Set(lineups.map(l => l.id));
+  const lineupsOf = f => (f.lineup || []).filter(id => known.has(id));
+  if (lineups.length) for (const f of issues.values()) {
+    for (const id of f.lineup || []) if (!known.has(id)) errors.push(`${f.path}: lineup의 ${id}가 project.json에 없습니다`);
+    if ((f.type === RELEASE || (f.type === CR && !owner[f.key])) && !lineupsOf(f).length) warnings.push(`${f.key}에 제품 라인업이 없어 모든 라인업에 표시합니다`);
+  }
+
   const of = t => [...issues.values()].filter(f => f.type === t);
-  const tasks = {}, runs = {}, throughput = {};
+  const tasks = {}, runs = {};
   for (const t of of(DEV)) {
     const st = TASK_STATE[t.status];
     (tasks[t.parent] ??= []).push({ key: t.key, title: t.summary, pt: t.points, st, done: st === "done" ? t.points : 0 });
@@ -108,19 +116,18 @@ export function buildModel(files, { urlBase = "" } = {}) {
   const releases = of(RELEASE).filter(r => r.status !== "완료").map(r => {
     const smoke = r.contains.filter(c => type(c) === SMOKE);
     if (smoke.length !== 1) warnings.push(`${r.key}의 smoketest epic이 ${smoke.length}개입니다 (1개여야 함)`);
-    return { key: r.key, name: r.summary, domain: r.domain ?? "", target: r.due, vel: r.velocity ?? null,
+    return { key: r.key, name: r.summary, domain: r.domain ?? "", target: r.due, vel: r.velocity ?? null, lu: lineupsOf(r),
       smoke: smoke.length ? { key: smoke[0], runs: runs[smoke[0]] || [] } : null };
   });
   const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
   const epics = of(CR).map(e => {
     const ts = tasks[e.key] || [], st = STAGES.indexOf(e.status);
-    throughput[e.team] ??= 0;
-    if (st === 5 && e.resolved && days(e.resolved) <= THROUGHPUT_DAYS) throughput[e.team]++;
-    return { key: e.key, title: e.summary, team: e.team, rel: owner[e.key] ?? null, st, done: sum(ts, "done"), total: sum(ts, "pt"),
+    return { key: e.key, title: e.summary, team: e.team, rel: owner[e.key] ?? null, lu: lineupsOf(issues.get(owner[e.key]) ?? e), st,
+      recent: st === 5 && !!e.resolved && days(e.resolved) <= THROUGHPUT_DAYS, done: sum(ts, "done"), total: sum(ts, "pt"),
       age: st < 5 ? days(e.status_since) : 0, idle: days(e.updated), ci: e.ci ?? "none", asil: e.asil ?? "QM", blk: e.blocked ?? null, tasks: ts };
   });
   const model = {
-    source: "issue", count: issues.size, asOf, releases, epics, throughput,
+    source: "issue", count: issues.size, asOf, lineups, releases, epics,
     modcr: Object.fromEntries(of(CR).filter(e => e.module).map(e => [e.key, e.module])),
     urls: urlBase ? Object.fromEntries([...issues.values()].map(f => [f.key, urlBase + f.path])) : {},
   };

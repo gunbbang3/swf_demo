@@ -2,6 +2,7 @@
 # DOMAIN: Platform
 # TEAM: 플랫폼
 # ASIL: TCL
+# LINEUP: lineup-a, lineup-b
 # NAME: Buildkite 파이프라인
 
 bae.ys

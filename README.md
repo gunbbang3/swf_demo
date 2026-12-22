@@ -33,6 +33,10 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 리포트를 �
 - 조회에 실패하면 마지막 데이터를 보여주고 화면에 그 사실을 표시합니다. 로그인 없는 GitHub 조회는 IP마다 시간당 60회까지입니다.
 - OWNERS, 품질 리포트, DORA·OKR은 이슈가 아니므로 배포할 때 갱신됩니다.
 
+## 제품 라인업
+
+상단 탭의 라인업 목록과 이름은 [issue/project.json](issue/project.json)의 `lineups`에서 정합니다. 배포 task는 `lineup` 필드, 모듈은 `OWNERS`의 `# LINEUP:`, DORA 수치는 `site/data/metrics.json`의 라인업 id로 구분합니다. Jira에서는 배포 task에 `lineup:<id>` 라벨을 붙입니다.
+
 ## 로컬 실행
 
 ```

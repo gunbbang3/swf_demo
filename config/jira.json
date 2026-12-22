@@ -20,7 +20,7 @@
     "Done": 5, "완료": 5
   },
   "label_prefix": {
-    "stage": "stage:", "team": "team:", "domain": "domain:", "asil": "asil:",
+    "stage": "stage:", "lineup": "lineup:", "team": "team:", "domain": "domain:", "asil": "asil:",
     "ci": "ci:", "module": "mod:", "points": "pt:", "velocity": "vel:", "stage_since": "stage-since:"
   },
   "stages": ["backlog", "analysis", "dev", "review", "verify", "done"]

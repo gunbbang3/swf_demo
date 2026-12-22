@@ -18,7 +18,7 @@
 --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .band.g{background:var(--band)}
@@ -30,12 +30,6 @@ h3{font-size:19px;font-weight:600}
 p{margin:0}
 .sub{color:var(--fg2);font-size:clamp(17px,1.8vw,21px);margin-top:10px;max-width:60ch}
 .note{color:var(--fg2);font-size:13px}
-nav.top{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,255,255,.78),rgba(22,22,23,.78));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
-nav.top .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);overflow-x:auto}
-nav.top b{font-size:15px;white-space:nowrap}
-nav.top b,nav.top a{flex:none}
-nav.top a{color:var(--fg2);text-decoration:none;font-size:13px;white-space:nowrap}
-nav.top a:hover{color:var(--fg)}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
 .kpi{background:var(--band);border-radius:18px;padding:18px 18px 16px}
 .kpi span{display:block;font-size:13px;color:var(--fg2);font-weight:500}
@@ -151,9 +145,6 @@ textarea{width:100%;min-height:220px;font:13px/1.5 var(--mono);border-radius:12p
 .sst.done{color:var(--ok)}.sst.doing{color:var(--blue)}.sst.todo{color:var(--fg2)}
 tr.orph td{background:var(--bad-bg)!important}
 
-.tabs{display:flex;gap:4px;margin-inline-start:auto;background:var(--fill);border-radius:980px;padding:3px}
-nav.top .tabs a{flex:none;padding:8px 16px;border-radius:980px;font-size:14px;color:var(--fg);min-height:36px;display:flex;align-items:center}
-nav.top .tabs a[aria-selected=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .dora{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
 .dm{background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
 .dm .lb{font-size:14px;font-weight:600}
@@ -186,7 +177,7 @@ nav.top .tabs a[aria-selected=true]{background:var(--card);font-weight:600;box-s
 .kr .c small{font-size:13px;color:var(--fg2);font-weight:500;display:block;letter-spacing:0}
 .kr svg{width:100%;height:44px;display:block}
 @media(max-width:900px){.dora,.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.kr{grid-template-columns:minmax(0,1fr) auto}.kr .c{text-align:end}.kr svg{grid-column:1/-1}}
-@media(max-width:560px){nav.top .tabs a{padding:8px 10px;font-size:13px}nav.top b{display:none}.tabs{margin-inline-start:0}.dora,.objs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.dora,.objs{grid-template-columns:minmax(0,1fr)}}
 .ty.v{background:light-dark(#e0f5f1,#0e2e29);color:light-dark(#0a7d70,#4fd6c4)}
 .ns{display:inline-flex;gap:2px;vertical-align:middle}
 .ns i{width:9px;height:9px;border-radius:2px;background:var(--fill)}
@@ -233,17 +224,39 @@ footer{color:var(--fg2);font-size:13px}
 .qr .track{height:14px}.qr .lb{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:900px){.qdg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.qt.stack tr.qd{display:block;padding:0}.qt.stack tr.qd>td{padding:14px 12px;display:block}.qt.stack tr.qd>td::before{content:none}}
-@media(max-width:560px){nav.top .in{padding-inline:12px}}
+.side{position:fixed;inset:0 auto 0 0;width:232px;z-index:8;background:var(--band);border-inline-end:1px solid var(--hair);padding:22px 14px;overflow-y:auto}
+.side b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.02em;padding:0 10px 18px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:var(--fg);text-decoration:none;font-size:15px}
+.side a:hover{background:var(--fill)}.side a[aria-current=page]{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.side svg,#menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:61px;padding:8px max(4vw,16px);background:light-dark(rgba(255,255,255,.78),rgba(22,22,23,.78));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+#menu{display:none;width:44px;padding:0;flex:none;place-items:center}
+.tabs{display:flex;gap:2px;background:var(--fill);border-radius:980px;padding:3px}.tabs[hidden]{display:none}
+.tabs a{padding:0 20px;border-radius:980px;font-size:15px;color:var(--fg);text-decoration:none;min-height:38px;display:flex;align-items:center;text-align:center;line-height:1.2}
+.tabs a[aria-current=true]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.shade{display:none}
+h1,h2,h3,.sub,.kpi span{word-break:keep-all}
+@media(min-width:601px){.qt td:nth-child(4){white-space:nowrap}.qt tr.qd td{white-space:normal}}
+.band{padding-inline:max(4vw,16px)}
+.cm{font-size:11px;font-weight:500;color:var(--fg2);border:1px solid var(--hair);border-radius:6px;padding:1px 6px;margin-inline-start:6px;white-space:nowrap;font-family:var(--f)}
+@media(min-width:1024px){body{padding-inline-start:232px}.band,.top{padding-inline:clamp(24px,3vw,56px)}}
+@media(max-width:1240px){.dora,.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1023px){#menu{display:grid}.side{transform:translateX(-100%);visibility:hidden;transition:transform .22s,visibility .22s;width:264px;background:var(--card)}.nav-open .side{transform:none;visibility:visible}.nav-open .shade{display:block;position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.4)}.nav-open{overflow:hidden}}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dora,.objs{grid-template-columns:minmax(0,1fr)}.tabs{flex:1}.tabs a{flex:1;justify-content:center;padding:0 8px;font-size:14px}}
 .live{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;margin-top:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.live[data-s=checking] i{background:var(--fg2)}.live[data-s=error] i{background:var(--warn)}.live button{min-height:36px;font-size:13px;padding:0 14px}.live button:disabled{opacity:.5}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="top"><div class="in"><b>SW Factory Dashboard</b><div class="tabs" role="tablist"><a href="#progress" role="tab" data-t="progress">프로젝트 진행</a><a href="#quality" role="tab" data-t="quality">SW 품질</a><a href="#insights" role="tab" data-t="insights">거시 인사이트</a><a href="#catalog" role="tab" data-t="catalog">SW 카탈로그</a><a href="#model" role="tab" data-t="model">데이터 모델</a></div></div></nav>
+<aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><a href="#model" data-t="model"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h6M5 7v6M7 15h6M3 3h4v4H3zM13 3h4v4h-4zM3 13h4v4H3zM13 13h4v4h-4z"/></svg>데이터 모델</a></nav></aside>
+<div class="shade" id="shade"></div>
+<header class="top"><button class="ghost" id="menu" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></svg></button><nav class="tabs" id="lus" aria-label="제품 라인업" hidden></nav></header>
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.10 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.11 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 이슈 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 id="headline" style="margin-top:8px">배포 진행 현황</h1>
@@ -299,7 +312,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.10 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.11 · <span id="qSrc"></span></p>
   <h1 id="qH" style="margin-top:8px">SW 품질</h1>
   <p class="sub" id="qL"></p>
   <div class="kpis" id="qK"></div>
@@ -358,7 +371,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.10 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.11 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 id="insH" style="margin-top:8px">거시 인사이트</h1>
   <p class="sub" id="insL"></p>
 </div></section>
@@ -370,7 +383,7 @@ footer{color:var(--fg2);font-size:13px}
 </div></section>
 <section class="band"><div class="in">
   <h2 id="okrH">OKR 진척</h2>
-  <p class="sub">SW Factory OKR v0.8.1의 4개 Objective와 13개 KR입니다. 진척률은 베이스라인에서 목표까지 이동한 비율입니다. O1~O3은 Phase 0–1 집중, O4는 건강 지표입니다.</p>
+  <p class="sub">SW Factory OKR v0.8.1의 4개 Objective와 13개 KR입니다. 진척률은 베이스라인에서 목표까지 이동한 비율입니다. O1~O3은 Phase 0–1 집중, O4는 건강 지표입니다. OKR은 SW Factory 전체 목표라 두 제품 라인업에 똑같이 표시합니다.</p>
   <div class="objs" id="objs"></div>
   <div id="krs"></div>
   <p class="note" style="margin-top:14px">수치는 샘플입니다. OKR 문서대로 첫 분기에 베이스라인을 측정한 뒤 목표를 확정합니다.</p>
@@ -378,7 +391,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.10 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.11 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 id="catH" style="margin-top:8px">SW 카탈로그</h1>
   <p class="sub" id="catL">trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다.</p>
   <div class="kpis" id="catK"></div>
@@ -427,7 +440,8 @@ per-file *.arxml=han.yj
 # 메타데이터 (대시보드용)
 # DOMAIN: ADAS
 # TEAM: ADAS
-# ASIL: D</pre>
+# ASIL: D
+# LINEUP: lineup-a</pre>
       <p class="note" style="margin-top:8px">실제 OWNERS 문법을 아직 확인하지 못해 Chromium식 문법을 가정했습니다. 파일 예시를 주시면 파서와 화면을 맞춥니다.</p>
     </div>
     <div class="card"><h3>수집 잡 개요</h3>
@@ -477,6 +491,7 @@ p4 changes -s submitted //depot/trunk/adas/radar_fusion/...@2026/11/21,@now</pre
         <p><b>진행률</b>: 배포 task에 포함된 모든 CR epic의 하위 SW 개발 task 완료 포인트 ÷ 전체 포인트</p>
         <p><b>예상 완료일</b>: 남은 포인트 ÷ 이 배포 task의 최근 4주 평균 주간 완료 포인트(vel)</p>
         <p><b>일정 상태</b>: 예상 완료일이 목표일을 넘으면 지연 예상, 3일 이내 여유이거나 차단된 CR 또는 trunk 빌드 실패가 있으면 위험</p>
+        <p><b>제품 라인업</b>: 배포 task의 lineup을 따르고, 그 안의 CR epic과 하위 티켓도 같은 라인업으로 봅니다. 모듈은 OWNERS의 LINEUP을 씁니다. 두 라인업이 함께 쓰는 항목은 공통으로 표시하고 양쪽에 모두 셉니다</p>
         <p><b>정체</b>: 현재 단계에 14일 넘게 머문 CR</p>
         <p><b>Nightly smoke</b>: smoketest epic이 없거나, 어젯밤 통합검증 task가 없거나, 최근 결과가 실패면 위험. 7일 green은 지난 7일 밤 중 통과한 밤의 비율(누락은 실패로 셈)</p>
       </div>
@@ -512,7 +527,7 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.10 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.11 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
@@ -520,7 +535,19 @@ import{connect}from"./live.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
-let D={asOf:"2000-01-01",releases:[],epics:[]},ORIG=null;
+// ALL은 전체 데이터, D는 지금 고른 제품 라인업만 남긴 데이터다. 화면은 모두 D를 그린다
+let ALL={asOf:"2000-01-01",releases:[],epics:[]},D=ALL,ORIG=null,LU=null;
+const common=x=>(x.lu||[]).length>1?'<span class="cm">공통</span>':"";
+function scope(){
+  const ls=ALL.lineups||[];
+  if(!ls.some(l=>l.id===LU))LU=ls[0]?.id??null;
+  if(!LU){D=ALL;return}
+  const on=x=>!x.lu?.length||x.lu.includes(LU),C=ALL.catalog,Q=ALL.quality,ms=(C?.modules||[]).filter(on),ps=new Set(ms.map(m=>m.p)),who=new Set(ms.flatMap(m=>[...m.o,...(m.inh||[])]));
+  D={...ALL,releases:ALL.releases.filter(on),epics:ALL.epics.filter(on),dora:ALL.dora?.[LU]??ALL.dora,
+    catalog:C&&{...C,modules:ms,people:Object.fromEntries(Object.entries(C.people||{}).filter(([id])=>who.has(id)))},
+    quality:Q&&{...Q,modules:Q.modules.filter(m=>ps.has(m.p)),trend:Q.trends?.[LU]??Q.trend}};
+}
+const thru=t=>D.throughput?.[t]??D.epics.filter(e=>e.team===t&&e.recent).length;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
@@ -615,10 +642,10 @@ function render(){
   const wip=teams.map(t=>({t,by:STAGES.slice(0,5).map((s,i)=>E.filter(e=>e.team===t&&e.st===i).length)}));
   const wm=Math.max(...wip.map(w=>w.by.reduce((a,b)=>a+b,0)),1);
   $("teamRows").innerHTML=wip.map(w=>{const s=w.by.reduce((a,b)=>a+b,0);return `<div class="row"><span class="lb">${esc(w.t)}</span><div style="width:${s/wm*100}%"><div class="stack2">${w.by.map((c,i)=>c?`<span style="flex:${c};background:${SC[i]}" data-tip="${esc(w.t)} · ${STAGES[i]} ${c}건"></span>`:"").join("")}</div></div><span class="v">${s}</span></div>`}).join("");
-  const th=teams.map(t=>({t,v:D.throughput?.[t]||0})),tm=Math.max(...th.map(x=>x.v),1);
+  const th=teams.map(t=>({t,v:thru(t)})),tm=Math.max(...th.map(x=>x.v),1);
   $("thruRows").innerHTML=th.map(x=>`<div class="row"><span class="lb">${esc(x.t)}</span><div class="track"><span style="width:${x.v/tm*100}%;background:var(--s3)" data-tip="${esc(x.t)} 4주 완료 ${x.v}건"></span></div><span class="v">${x.v}</span></div>`).join("");
-  const hot=wip.map(w=>({t:w.t,r:w.by.reduce((a,b)=>a+b,0)/Math.max(D.throughput?.[w.t]||1,1)})).sort((a,b)=>b.r-a.r)[0];
-  const idleT=wip.map(w=>({t:w.t,n:w.by.reduce((a,b)=>a+b,0)})).filter(w=>w.n&&!D.throughput?.[w.t]).sort((a,b)=>b.n-a.n);
+  const hot=wip.map(w=>({t:w.t,r:w.by.reduce((a,b)=>a+b,0)/Math.max(thru(w.t),1)})).sort((a,b)=>b.r-a.r)[0];
+  const idleT=wip.map(w=>({t:w.t,n:w.by.reduce((a,b)=>a+b,0)})).filter(w=>w.n&&!thru(w.t)).sort((a,b)=>b.n-a.n);
   $("teamH").textContent=idleT.length?`최근 4주 동안 CR을 완료하지 못한 팀이 ${idleT.length}곳입니다`:hot?`${hot.t} 팀의 WIP가 4주 처리량의 ${hot.r.toFixed(1)}배로 가장 높습니다`:"팀별 WIP와 처리량";
 
   const idle=D.epics.filter(e=>e.st<5&&e.idle>=7);
@@ -664,7 +691,7 @@ function renderTree(R){
     const es=r.es.filter(filt),hit=q&&`${r.key} ${r.name}`.toLowerCase().includes(q);
     if(!es.length&&!hit)return"";
     const list=es.length?es:r.es,open=EXP.has(r.key);
-    return `<tr class="l0"><td><div class="item">${tog(r.key,list.length)}<span class="ty d">배포</span>${kk(r.key)}<span class="sm">${esc(r.name)}</span><span class="note" style="font-weight:400">CR ${list.length}</span></div></td><td><span class="pill p-${r.risk}">${RL[r.risk]}</span></td><td>${esc(r.domain)}</td><td>${pg(r.dn,r.tot)}</td><td style="font-weight:400;font-size:13px;line-height:1.35">${fd(r.tg).slice(5)} (D${r.dday>=0?"-":"+"}${Math.abs(r.dday)})<br><span class="note">예상 ${fd(r.fc).slice(5)}</span></td><td>${strip(r.sm)}<span class="cisub">${r.es.some(e=>e.ci==="fail"&&e.st<5)?'<span class="ci-fail">빌드 실패 CR</span>':'<span class="ci-pass">빌드 통과</span>'}</span></td></tr>`+(open?smokeRows(r)+epicRows(list):"");
+    return `<tr class="l0"><td><div class="item">${tog(r.key,list.length)}<span class="ty d">배포</span>${kk(r.key)}<span class="sm">${esc(r.name)}</span>${common(r)}<span class="note" style="font-weight:400">CR ${list.length}</span></div></td><td><span class="pill p-${r.risk}">${RL[r.risk]}</span></td><td>${esc(r.domain)}</td><td>${pg(r.dn,r.tot)}</td><td style="font-weight:400;font-size:13px;line-height:1.35">${fd(r.tg).slice(5)} (D${r.dday>=0?"-":"+"}${Math.abs(r.dday)})<br><span class="note">예상 ${fd(r.fc).slice(5)}</span></td><td>${strip(r.sm)}<span class="cisub">${r.es.some(e=>e.ci==="fail"&&e.st<5)?'<span class="ci-fail">빌드 실패 CR</span>':'<span class="ci-pass">빌드 통과</span>'}</span></td></tr>`+(open?smokeRows(r)+epicRows(list):"");
   }).join("");
   const orph=D.epics.filter(e=>!e.rel&&filt(e));
   if(orph.length&&!risk){const o=orph.reduce((a,e)=>[a[0]+e.done,a[1]+e.total],[0,0]);
@@ -703,11 +730,28 @@ function renderInsights(){
     return `<div class="kr"><div class="d"><b>${esc(o.k)} · ${esc(k.k)}</b><p>${esc(k.t)}</p><small>출처 ${esc(k.src)}</small></div><div class="c">${fmt(k.cur)}<small>목표 ${sym} ${fmt(k.target)} ${esc(k.unit)} · 시작 ${fmt(k.base)}</small></div>${spark(k.s||trend(k.base,k.cur),k.target)}<span class="pill p-${st[0]}">${st[1]} ${Math.round(Math.min(k.p,1)*100)}%</span></div>`}).join("")}</div>`}).join("");
   $("okrH").textContent=`KR ${P.length}개 중 ${done}개 달성, ${near}개 근접`;
   const lag=[...P].sort((a,b)=>a.p-b.p)[0];
-  $("insH").textContent=`trunk에서 릴리스 후보까지 ${fmt(D.dora.lead?.s.at(-1))}시간, 12주 사이 절반 이하로 줄었습니다`;
-  $("insL").textContent=`DORA 지표는 ${hi}개가 High 이상입니다. OKR은 KR ${P.length}개 중 ${done}개 달성, ${near}개 근접이며, 가장 뒤처진 KR은 ${lag.o} ${lag.k} ${lag.t}(${Math.round(lag.p*100)}%)입니다.`;
+  const ld=D.dora.lead?.s||[1,1],ldp=Math.round((1-ld.at(-1)/ld[0])*100);
+  $("insH").textContent=`trunk에서 릴리스 후보까지 ${fmt(D.dora.lead?.s.at(-1))}시간, 12주 사이 ${ldp>=0?`${ldp}% 줄었습니다`:`${-ldp}% 늘었습니다`}`;
+  $("insL").textContent=`DORA 지표는 ${hi}개가 High 이상입니다. 두 제품 라인업이 함께 쓰는 OKR은 KR ${P.length}개 중 ${done}개 달성, ${near}개 근접이며, 가장 뒤처진 KR은 ${lag.o} ${lag.k} ${lag.t}(${Math.round(lag.p*100)}%)입니다.`;
 }
 const TABS=["progress","quality","insights","catalog","model"];
-function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:"progress";TABS.forEach(x=>{$("tab-"+x).hidden=x!==t;document.querySelector(`[data-t="${x}"]`).setAttribute("aria-selected",x===t)});if(TABS.includes(h))scrollTo(0,0);const s=document.querySelector(`[data-t="${t}"]`),b=s.closest(".in");b.scrollLeft=s.offsetLeft-(b.clientWidth-s.offsetWidth)/2;qCharts()}
+let VIEW="progress";
+function route(){   // 주소 형식: #메뉴 또는 #메뉴/라인업
+  const [h,l]=decodeURIComponent(location.hash.slice(1)).split("/"),v0=VIEW;
+  if(TABS.includes(h))VIEW=h;
+  if((ALL.lineups||[]).some(x=>x.id===l)&&l!==LU){LU=l;try{localStorage.setItem("swf-lineup",l)}catch{}scope();$("fTeam").value=$("qDom").value=$("cDom").value="";EXP=null;fillTeams();render()}
+  frame();if(VIEW!==v0)scrollTo(0,0);qCharts();menu(false);
+}
+function frame(){
+  const ls=ALL.lineups||[],to=(v,l)=>"#"+v+(l?"/"+encodeURIComponent(l):"");
+  TABS.forEach(x=>{$("tab-"+x).hidden=x!==VIEW;const a=document.querySelector(`[data-t="${x}"]`);a.href=to(x,LU);x===VIEW?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  $("lus").hidden=ls.length<2;
+  $("lus").innerHTML=ls.map(l=>`<a href="${esc(to(VIEW,l.id))}"${l.id===LU?' aria-current="true"':""}>${esc(l.name)}</a>`).join("");
+  document.title=[document.querySelector(`[data-t="${VIEW}"]`).textContent,ls.find(l=>l.id===LU)?.name,"SW Factory Dashboard"].filter(Boolean).join(" · ");
+}
+function menu(open){if(document.body.classList.contains("nav-open")===open)return;document.body.classList.toggle("nav-open",open);$("menu").setAttribute("aria-expanded",open);open?document.querySelector(".side [aria-current]")?.focus():$("menu").focus()}
+$("menu").addEventListener("click",()=>menu(true));$("shade").addEventListener("click",()=>menu(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 addEventListener("hashchange",route);
 
 const INACT=60;
@@ -721,7 +765,7 @@ function renderCatalog(){
   $("catL").textContent=`trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다. 사람 ${Object.keys(P).length}명이 owner로 등록돼 있습니다.`;
   $("catK").innerHTML=[["모듈",M.length,"개"],["owner 미지정",none.length,"개",none.length],["owner 1명",single.length,"개"],["ASIL C·D 단독 owner",crit.length,"개",crit.length],["비활성 owner 포함",ina.length,"개",ina.length]].map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
   const rows=M.filter(m=>(!dom||m.dom===dom)&&(!fl||(fl==="none"?!m.o.length:fl==="single"?m.o.length===1:m.o.some(inact)))&&(!q||`${m.p} ${m.n} ${m.team} ${m.o.join(" ")} ${m.o.map(nm).join(" ")}`.toLowerCase().includes(q)));
-  $("catB").innerHTML=rows.map(m=>{const cs=crs(m.p);return `<tr><td class="path"><b>${esc(m.p)}</b><span>${esc(m.n)} · 타깃 ${esc(m.tg)}개</span></td><td>${esc(m.dom)} · ${esc(m.team)}</td><td>${m.o.length?m.o.map((id,i)=>`<button class="chip${inact(id)?" in":""}" data-who="${esc(nm(id))}" data-tip="${esc(id)} · ${esc(P[id]?.team||"")} · 마지막 CL ${esc(P[id]?.last??"?")}일 전">${esc(nm(id))}${i===0?" <small>1차</small>":""}${inact(id)?" <small>비활성</small>":""}</button>`).join(""):'<span class="chip none">미지정</span>'}${(m.inh||[]).slice(0,2).map(id=>`<span class="chip" style="background:var(--fill);color:var(--fg2);cursor:default" data-tip="상위 디렉토리 OWNERS에서 상속">${esc(nm(id))} <small>상속</small></span>`).join("")}${(m.inh||[]).length>2?`<span class="note">+${m.inh.length-2}</span>`:""}</td><td>${esc(m.asil)}</td><td class="n">${esc(m.cl)}</td><td>${cs.map(e=>`<span class="crk" title="${esc(e.title)}">${esc(e.key)}</span>`).join("")||'<span class="note">없음</span>'}</td></tr>`}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
+  $("catB").innerHTML=rows.map(m=>{const cs=crs(m.p);return `<tr><td class="path"><b>${esc(m.p)}${common(m)}</b><span>${esc(m.n)} · 타깃 ${esc(m.tg)}개</span></td><td>${esc(m.dom)} · ${esc(m.team)}</td><td>${m.o.length?m.o.map((id,i)=>`<button class="chip${inact(id)?" in":""}" data-who="${esc(nm(id))}" data-tip="${esc(id)} · ${esc(P[id]?.team||"")} · 마지막 CL ${esc(P[id]?.last??"?")}일 전">${esc(nm(id))}${i===0?" <small>1차</small>":""}${inact(id)?" <small>비활성</small>":""}</button>`).join(""):'<span class="chip none">미지정</span>'}${(m.inh||[]).slice(0,2).map(id=>`<span class="chip" style="background:var(--fill);color:var(--fg2);cursor:default" data-tip="상위 디렉토리 OWNERS에서 상속">${esc(nm(id))} <small>상속</small></span>`).join("")}${(m.inh||[]).length>2?`<span class="note">+${m.inh.length-2}</span>`:""}</td><td>${esc(m.asil)}</td><td class="n">${esc(m.cl)}</td><td>${cs.map(e=>`<span class="crk" title="${esc(e.title)}">${esc(e.key)}</span>`).join("")||'<span class="note">없음</span>'}</td></tr>`}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
   const pp=Object.keys(P).map(id=>({id,ms:M.filter(m=>m.o.includes(id))})).sort((a,b)=>b.ms.length-a.ms.length),mx=Math.max(...pp.map(x=>x.ms.length),1);
   const top=pp[0];
   const tie=pp.filter(x=>x.ms.length===top?.ms.length).length;
@@ -762,7 +806,7 @@ function renderQuality(){
   $("qB").innerHTML=rows.map(m=>{
     const g=G[m.asil]||{},f=new Set(m.fails.map(x=>x.k)),X=k=>f.has(k)?' class="x"':"",open=QX.has(m.p),s=QS[m.status];
     const own=m.o.length?m.o.map(id=>esc(nm(id))).join(", "):'<span class="x">미지정</span>';
-    const head=`<tr class="m" data-q="${esc(m.p)}"><td><div class="path"><button class="tg" aria-expanded="${open}" aria-label="${esc(m.n)} 자세히"><i>▶</i></button><div><b style="font:600 13px var(--mono)">${esc(m.p)}</b><small>${esc(m.n)} · ${m.asil==="QM"||m.asil==="TCL"?"":"ASIL "}${esc(m.asil)}</small></div></div></td><td><span class="pill p-${s[0]}">${s[1]}</span>${m.fails.length&&m.status==="fail"?`<small style="margin-top:4px">${m.fails.length}개 항목</small>`:m.status==="stale"?`<small style="margin-top:4px">마지막 ${esc(m.measured.slice(5).replace("-","."))}, ${m.stale}일 전</small>`:""}</td>`;
+    const head=`<tr class="m" data-q="${esc(m.p)}"><td><div class="path"><button class="tg" aria-expanded="${open}" aria-label="${esc(m.n)} 자세히"><i>▶</i></button><div><b style="font:600 13px var(--mono)">${esc(m.p)}</b>${common(m)}<small>${esc(m.n)} · ${m.asil==="QM"||m.asil==="TCL"?"":"ASIL "}${esc(m.asil)}</small></div></div></td><td><span class="pill p-${s[0]}">${s[1]}</span>${m.fails.length&&m.status==="fail"?`<small style="margin-top:4px">${m.fails.length}개 항목</small>`:m.status==="stale"?`<small style="margin-top:4px">마지막 ${esc(m.measured.slice(5).replace("-","."))}, ${m.stale}일 전</small>`:""}</td>`;
     const body=m.measured?`<td><span${X("mandatory")}>Mandatory ${m.mandatory}</span> · <span${X("required")}>Required ${m.required}</span><small>${m.new?`<span${X("new")}>신규 ${m.new}</span> · `:""}Advisory ${m.advisory}${m.deviations?` · deviation ${m.deviations}`:""}</small></td><td><span${X("failed")}>${m.failed?`실패 ${m.failed}`:"모두 통과"}</span> / ${n0(m.tests)}<small>${m.skipped?`<span${X("skipped")}>건너뜀 ${m.skipped}</span> · `:""}${Math.round(m.time_s)}초</small></td><td>${CV.map(c=>{const v=cov(m,c);return v==null?"":`<div class="cv" data-tip="${c[1]} ${cut(v)}%${g[c[0]]!=null?`, 기준 ${g[c[0]]}%`:", 참고용"}"><span>${c[1]}</span><div class="bx"><i style="width:${v}%${f.has(c[0])?";background:var(--bad)":""}"></i>${g[c[0]]!=null?`<u style="left:${g[c[0]]}%"></u>`:""}</div><span${X(c[0])}>${cut(v)}%</span></div>`}).join("")}</td>`:`<td colspan="3" class="note">없는 파일: ${m.missing.map(esc).join(", ")}</td>`;
     return head+body+`<td>${own}<small>${esc(m.team)}</small></td></tr>`+(open?`<tr class="qd"><td colspan="6">${qDetail(m)}</td></tr>`:"")}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
 
@@ -835,9 +879,9 @@ $("fQ").addEventListener("input",render);
 const tip=$("tip");
 document.addEventListener("pointerover",e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1});
 document.addEventListener("pointermove",e=>{const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+12,innerWidth-w-8)+"px";tip.style.top=(e.clientY+16)+"px"});
-const setJson=()=>{$("json").value=JSON.stringify(D,null,2)};
-$("apply").addEventListener("click",()=>{try{const j=JSON.parse($("json").value);if(!Array.isArray(j.releases)||!Array.isArray(j.epics))throw new Error("releases와 epics 배열이 필요합니다");D=j;MANUAL=true;EXP=null;fillTeams();render();$("msg").textContent="적용했습니다. 원래 데이터로 되돌릴 때까지 실시간 반영을 멈춥니다"}catch(err){$("msg").textContent="오류: "+err.message}});
-$("reset").addEventListener("click",()=>{if(!ORIG)return;MANUAL=false;D=JSON.parse(JSON.stringify(ORIG));EXP=null;setJson();fillTeams();render();$("msg").textContent="원래 데이터로 되돌렸습니다"});
+const setJson=()=>{$("json").value=JSON.stringify(ALL,null,2)};
+$("apply").addEventListener("click",()=>{try{const j=JSON.parse($("json").value);if(!Array.isArray(j.releases)||!Array.isArray(j.epics))throw new Error("releases와 epics 배열이 필요합니다");ALL=j;scope();MANUAL=true;EXP=null;fillTeams();render();frame();$("msg").textContent="적용했습니다. 원래 데이터로 되돌릴 때까지 실시간 반영을 멈춥니다"}catch(err){$("msg").textContent="오류: "+err.message}});
+$("reset").addEventListener("click",()=>{if(!ORIG)return;MANUAL=false;ALL=JSON.parse(JSON.stringify(ORIG));scope();EXP=null;setJson();fillTeams();render();frame();$("msg").textContent="원래 데이터로 되돌렸습니다"});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("json").value);$("msg").textContent="복사했습니다"}catch{$("msg").textContent="복사할 수 없습니다. 직접 선택해 복사하세요"}});
 addEventListener("claude:export",e=>e.detail.setRows("#rels",D.epics.map(x=>({"CR":x.key,"제목":x.title,"팀":x.team,"배포 task":x.rel||"미연결","단계":STAGES[x.st],"진행":`${x.done}/${x.total} pt`,"CI":x.ci,"체류 일수":x.age,"ASIL":x.asil}))));
 const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
@@ -848,13 +892,13 @@ const SN=()=>LAST?.model.source==="jira"?"Jira 이슈":"issue 폴더의 샘플 �
 // 새 이슈 데이터를 화면에 반영한다. 펼친 행과 필터는 그대로 둔다
 function applyIssues(){
   const m=LAST.model;
-  D={...D,asOf:m.asOf,releases:m.releases,epics:m.epics,throughput:m.throughput,urls:m.urls,catalog:{...D.catalog,modcr:m.modcr}};
-  ORIG=JSON.parse(JSON.stringify(D));
-  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} ${m.count}개`);
+  const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
+  ORIG=JSON.parse(JSON.stringify(next));
+  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} 전체 ${m.count}개`);
   $("badT").hidden=!LAST.errors.length;
   $("badT").textContent=LAST.errors.length?`형식 오류 ${LAST.errors.length}건이 있어 해당 티켓이나 연결을 빼고 계산했습니다. ${LAST.errors.slice(0,3).join(" / ")}`:"";
   if(MANUAL)return;
-  fillTeams();if(document.activeElement!==$("json"))setJson();render();
+  ALL=next;scope();frame();fillTeams();if(document.activeElement!==$("json"))setJson();render();
 }
 function onData(r){LAST=r;applyIssues();
   if(r.changed?.length)$("chg").textContent=`${hm(Date.now())} 반영: ${r.changed.slice(0,4).join(", ")}${r.changed.length>4?` 외 ${r.changed.length-4}개`:""}`}
@@ -865,10 +909,11 @@ function onStatus(s){
 }
 $("rf").addEventListener("click",()=>LIVE?.refresh());
 Promise.all([getJ("data/catalog.json"),getJ("data/metrics.json"),getJ("data/quality.json")]).then(async([c,m,q])=>{
-  D={...D,catalog:c,quality:q,dora:m.dora,objectives:m.objectives,krs:m.krs};
+  ALL={...ALL,catalog:c,quality:q,dora:m.dora,objectives:m.objectives,krs:m.krs};
   document.querySelectorAll("[data-src=owners]").forEach(e=>e.textContent=`OWNERS 파일 ${c.modules.length}개 · ${kst(c.generated)} 수집`);
   route();
-  LIVE=await connect(r=>{onData(r);if(!LIVE)route()},onStatus);
+  try{LU=localStorage.getItem("swf-lineup")}catch{}
+  let first=true;LIVE=await connect(r=>{onData(r);if(first){first=false;route()}},onStatus);
 }).catch(err=>{$("headline").textContent="데이터를 불러오지 못했습니다";$("lede").textContent=`${err.message}. 로컬에서는 node server/server.mjs 로 띄워 주세요.`;onStatus({state:"error",error:err.message})});
 }
 </script>

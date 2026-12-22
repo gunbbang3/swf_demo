@@ -146,6 +146,23 @@ def read_history(path):
     return hist
 
 
+def trend_of(hist, catalog, gates, first, days):
+    """날짜별 합계. 그날 결과가 없는 모듈은 직전 값을 이어 써서 누락이 개선처럼 보이지 않게 한다."""
+    trend, current = [], {}
+    for (day, p), row in sorted(hist.items()):
+        if day < first.isoformat() and p in catalog:
+            current[p] = row
+    for i in range(days):
+        day = (first + dt.timedelta(days=i)).isoformat()
+        ran = [p for p in catalog if (day, p) in hist]
+        current.update({p: hist[(day, p)] for p in ran})
+        if current:
+            t = {k: round(sum(r[k] for r in current.values()), 1) for k in COLS}
+            t.update(date=day, ran=len(ran), gate_pass=sum(not check(hist[(day, p)], gates[catalog[p]["asil"]]) for p in ran))
+            trend.append(t)
+    return trend
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="quality")
@@ -204,20 +221,10 @@ def main():
     if errors:
         sys.exit("품질 리포트 오류:\n" + "\n".join("  " + e for e in errors))
 
-    # 추이: 그날 결과가 없는 모듈은 직전 값을 이어 써서 누락이 개선처럼 보이지 않게 한다
-    trend, current = [], {}
     first = last_night - dt.timedelta(days=a.days - 1)
-    for (day, p), row in sorted(hist.items()):
-        if day < first.isoformat() and p in catalog:
-            current[p] = row
-    for i in range(a.days):
-        day = (first + dt.timedelta(days=i)).isoformat()
-        ran = [p for p in catalog if (day, p) in hist]
-        current.update({p: hist[(day, p)] for p in ran})
-        if current:
-            t = {k: round(sum(r[k] for r in current.values()), 1) for k in COLS}
-            t.update(date=day, ran=len(ran), gate_pass=sum(not check(r, gates[catalog[p]["asil"]]) for p, r in current.items() if p in ran))
-            trend.append(t)
+    # 제품 라인업별 추이. 라인업을 지정하지 않은 모듈은 모든 라인업에 넣는다
+    trends = {l["id"]: trend_of(hist, {p: m for p, m in catalog.items() if not m.get("lu") or l["id"] in m["lu"]}, gates, first, a.days)
+              for l in project.get("lineups", [])}
 
     if a.record:
         with open(hist_path, "w", encoding="utf-8", newline="") as f:
@@ -226,7 +233,8 @@ def main():
             w.writerows([*k, *(r[c] for c in COLS)] for k, r in sorted(hist.items()))
 
     data = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "last_night": last_night.isoformat(), "gates": gates, "modules": modules, "trend": trend}
+            "last_night": last_night.isoformat(), "gates": gates, "modules": modules,
+            "trend": trend_of(hist, catalog, gates, first, a.days), "trends": trends}
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     json.dump(data, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     n = {s: sum(m["status"] == s for m in modules) for s in ("pass", "fail", "stale", "none")}

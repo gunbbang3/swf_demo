@@ -2,6 +2,7 @@
 # DOMAIN: ADAS
 # TEAM: ADAS
 # ASIL: D
+# LINEUP: lineup-a
 # NAME: 차선 유지 보조
 
 choi.mk

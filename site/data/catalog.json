@@ -1,6 +1,6 @@
 {
  "source": "OWNERS",
- "generated": "2026-12-22T14:13:05+00:00",
+ "generated": "2026-12-22T15:01:50+00:00",
  "people": {
   "park.jh": {
    "n": "박지훈",
@@ -88,6 +88,9 @@
    "dom": "ADAS",
    "team": "ADAS",
    "asil": "B",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "lee.sy",
     "han.yj"
@@ -107,6 +110,9 @@
    "dom": "ADAS",
    "team": "ADAS",
    "asil": "D",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "choi.mk"
    ],
@@ -121,6 +127,9 @@
    "dom": "ADAS",
    "team": "ADAS",
    "asil": "B",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "han.yj"
    ],
@@ -139,6 +148,9 @@
    "dom": "ADAS",
    "team": "ADAS",
    "asil": "D",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "park.jh",
     "lee.sy"
@@ -161,6 +173,9 @@
    "dom": "Body",
    "team": "Body",
    "asil": "A",
+   "lu": [
+    "lineup-b"
+   ],
    "o": [
     "jung.wj",
     "yoon.ar"
@@ -179,6 +194,9 @@
    "dom": "Body",
    "team": "Body",
    "asil": "QM",
+   "lu": [
+    "lineup-b"
+   ],
    "o": [],
    "inh": [],
    "per_file": [],
@@ -191,6 +209,9 @@
    "dom": "Body",
    "team": "Body",
    "asil": "QM",
+   "lu": [
+    "lineup-b"
+   ],
    "o": [
     "yoon.ar"
    ],
@@ -209,6 +230,9 @@
    "dom": "Body",
    "team": "Body",
    "asil": "B",
+   "lu": [
+    "lineup-b"
+   ],
    "o": [
     "jung.wj"
    ],
@@ -226,6 +250,9 @@
    "dom": "Connectivity",
    "team": "Connectivity",
    "asil": "C",
+   "lu": [
+    "lineup-b"
+   ],
    "o": [
     "oh.sb"
    ],
@@ -240,6 +267,10 @@
    "dom": "Connectivity",
    "team": "Connectivity",
    "asil": "QM",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "kang.mj"
    ],
@@ -258,6 +289,10 @@
    "dom": "Connectivity",
    "team": "Connectivity",
    "asil": "B",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "kang.mj",
     "oh.sb"
@@ -276,6 +311,9 @@
    "dom": "Cockpit",
    "team": "IVI",
    "asil": "QM",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "kim.dy"
    ],
@@ -293,6 +331,9 @@
    "dom": "Cockpit",
    "team": "IVI",
    "asil": "QM",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [],
    "inh": [],
    "per_file": [],
@@ -305,6 +346,9 @@
    "dom": "Cockpit",
    "team": "IVI",
    "asil": "QM",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "kim.dy",
     "seo.hn"
@@ -323,6 +367,9 @@
    "dom": "Cockpit",
    "team": "IVI",
    "asil": "QM",
+   "lu": [
+    "lineup-a"
+   ],
    "o": [
     "seo.hn"
    ],
@@ -341,6 +388,10 @@
    "dom": "Platform",
    "team": "플랫폼",
    "asil": "QM",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [],
    "inh": [],
    "per_file": [],
@@ -353,6 +404,10 @@
    "dom": "Platform",
    "team": "플랫폼",
    "asil": "TCL",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "lim.th",
     "bae.ys"
@@ -368,6 +423,10 @@
    "dom": "Platform",
    "team": "플랫폼",
    "asil": "TCL",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "bae.ys"
    ],
@@ -384,6 +443,10 @@
    "dom": "Platform",
    "team": "플랫폼",
    "asil": "QM",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "song.ej",
     "bae.ys"
@@ -401,6 +464,10 @@
    "dom": "Platform",
    "team": "플랫폼",
    "asil": "TCL",
+   "lu": [
+    "lineup-a",
+    "lineup-b"
+   ],
    "o": [
     "lim.th",
     "song.ej"
