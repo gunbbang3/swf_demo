@@ -283,8 +283,8 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.15 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
-  <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 이슈 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
+  <p class="note">v0.8.16 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 데이터 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
   <div id="gsec" hidden>
@@ -343,12 +343,13 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.15 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.16 · <span id="qSrc"></span></p>
+  <p class="note" id="badQ" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
   <div class="filters">
     <select id="qDom" aria-label="도메인"></select>
-    <select id="qSt" aria-label="게이트 상태"><option value="">모든 게이트 상태</option><option value="fail">기준 미달</option><option value="stale">최근 결과 없음</option><option value="none">리포트 없음</option><option value="pass">통과</option></select>
+    <select id="qSt" aria-label="게이트 상태"><option value="">모든 게이트 상태</option><option value="fail">기준 미달</option><option value="stale">최근 결과 없음</option><option value="none">품질 데이터 없음</option><option value="pass">통과</option></select>
     <input type="search" id="qQ" placeholder="모듈, 팀, 담당자 검색" aria-label="품질 검색">
   </div>
 </div></section>
@@ -386,21 +387,21 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div></section>
 <section class="band g"><div class="in">
   <h2>게이트 기준과 데이터 흐름</h2>
-  <p class="sub">기준은 저장소의 quality/gates.json 파일에서 고칩니다. ISO 26262는 ASIL마다 어떤 커버리지를 쓸지 권고하지만 목표 비율은 정하지 않으므로, 아래 숫자는 팀에서 합의해야 하는 샘플 기준입니다.</p>
+  <p class="sub">기준은 저장소의 quality/gates.md 파일에서 고칩니다. ISO 26262는 ASIL마다 어떤 커버리지를 쓸지 권고하지만 목표 비율은 정하지 않으므로, 아래 숫자는 팀에서 합의해야 하는 샘플 기준입니다.</p>
   <div class="card" style="margin-top:24px;padding:8px 20px"><div class="scroll"><table class="stack"><thead><tr><th>등급</th><th>Mandatory</th><th>Required</th><th>신규 위반</th><th>테스트 실패</th><th>건너뜀</th><th>구문</th><th>분기</th><th>MC/DC</th></tr></thead><tbody id="qG"></tbody></table></div></div>
   <div class="model">
     <div class="node"><em>Buildkite · Nightly</em><b>품질 잡</b><span>trunk에서 정적분석, bazel test, bazel coverage 실행</span></div>
-    <div class="arrow"><b>→</b>표준 형식</div>
-    <div class="node"><em>SARIF · JUnit · LCOV</em><b>모듈별 리포트</b><span>quality/reports 아래 모듈마다 파일 3개</span></div>
-    <div class="arrow"><b>→</b>검사 · 판정</div>
-    <div class="node"><em>quality.json</em><b>SW 품질</b><span>게이트 판정, 위반 목록, 28일 추이</span></div>
+    <div class="arrow"><b>→</b>변환 · submit</div>
+    <div class="node"><em>quality/modules/*.md</em><b>모듈별 Markdown</b><span>모듈마다 파일 하나. 위반, 테스트, 커버리지, 이력</span></div>
+    <div class="arrow"><b>→</b>실시간 조회</div>
+    <div class="node"><em>Dashboard</em><b>SW 품질</b><span>게이트 판정, 위반 목록, 28일 추이</span></div>
   </div>
-  <p class="note" style="margin-top:14px">표준 형식만 읽으므로 분석 도구를 바꿔도 화면은 그대로 씁니다.</p>
+  <p class="note" style="margin-top:14px">SARIF, JUnit, LCOV 리포트를 Markdown으로 바꾸는 스크립트가 있어 분석 도구를 바꿔도 화면은 그대로 씁니다.</p>
 </div></section>
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.15 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.16 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -419,7 +420,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.15 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.16 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -554,11 +555,12 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.15 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.16 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
 import{connect}from"./live.js";
+import{buildQuality}from"./quality.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
@@ -799,6 +801,7 @@ function frame(){
   const ls=ALL.lineups||[],to=(v,l)=>"#"+v+(l?"/"+encodeURIComponent(l):"");
   TABS.forEach(x=>{$("tab-"+x).hidden=x!==VIEW;const a=document.querySelector(`[data-t="${x}"]`);a.href=to(x,LU);x===VIEW?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
   if(VIEW==="model")$("info").open=true;
+  if(VIEW==="quality")$("qSrc").parentElement.after($("live"));else if(VIEW==="progress")$("asof").parentElement.after($("live"));
   $("lus").hidden=ls.length<2;
   $("lus").innerHTML=ls.map(l=>`<a href="${esc(to(VIEW,l.id))}"${l.id===LU?' aria-current="true"':""}>${esc(l.name)}</a>`).join("");
   document.title=[document.querySelector(`[data-t="${VIEW}"]`).textContent,ls.find(l=>l.id===LU)?.name,"SW Factory Dashboard"].filter(Boolean).join(" · ");
@@ -830,19 +833,20 @@ function fillDoms(){const w=$("qDom").value;$("qDom").innerHTML='<option value="
 $("cQ").addEventListener("input",renderCatalog);
 $("tab-catalog").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(!b)return;$("cQ").value=b.dataset.who;$("cDom").value="";$("cFlag").value="";renderCatalog();$("cQ").scrollIntoView({block:"center",behavior:"smooth"})});
 
-const QS={pass:["ok","통과"],fail:["bad","기준 미달"],stale:["warn","최근 결과 없음"],none:["none","리포트 없음"]};
+const QS={pass:["ok","통과"],fail:["bad","기준 미달"],stale:["warn","최근 결과 없음"],none:["none","품질 데이터 없음"]};
 const CV=[["statement","구문","lines","lines_hit","--c1"],["branch","분기","branches","branches_hit","--c2"],["mcdc","MC/DC","mcdc","mcdc_hit","--c3"]];
 const LV={mandatory:"Mandatory",required:"Required",advisory:"Advisory"};
 const cut=v=>(Math.floor(v*10+1e-6)/10).toFixed(1),n0=v=>Number(v).toLocaleString("ko-KR");
 const cov=(r,c)=>r[c[2]]?r[c[3]]/r[c[2]]*100:null;
 let QX=new Set();
+const qLink=m=>/^https:/.test(D.base||"")&&(m.measured||m.broken)?`<a href="${esc(D.base+m.path)}" style="color:var(--blue)">${esc(m.path)}</a>`:esc(m.path);
 function qMods(){const C=D.catalog,by=new Map((C?.modules||[]).map(m=>[m.p,m]));return(D.quality?.modules||[]).map(q=>({...(by.get(q.p)||{n:q.p,asil:"QM",dom:"",team:"",o:[]}),...q}))}
 function renderQuality(){
   const Q=D.quality;if(!Q){$("qB").innerHTML='<tr><td colspan="6">품질 데이터가 없습니다</td></tr>';return}
   const M=qMods(),G=Q.gates,T=Q.trend,P=D.catalog?.people||{},nm=id=>P[id]?.n||id;
   const has=M.filter(m=>m.measured),by=s=>M.filter(m=>m.status===s),sum=(a,k)=>a.reduce((s,m)=>s+m[k],0);
   const z=T.at(-1);
-  $("qSrc").textContent=`샘플 리포트 · 어젯밤 ${Q.last_night.replaceAll("-",".")} 기준 · ${kst(Q.generated)} 수집`;
+  $("qSrc").textContent=`어젯밤 ${Q.last_night.replaceAll("-",".")} 기준 · quality 폴더의 샘플 파일 전체 ${Q.count}개`;
   const viol=sum(has,"mandatory")+sum(has,"required"),tests=sum(has,"tests"),bad=sum(has,"failed"),st=cov(z,CV[0]);
   $("qK").innerHTML=[["게이트 통과 모듈",`${by("pass").length}/${M.length}`,"",by("pass").length<M.length],["미해결 위반",n0(viol),"건"],["신규 위반",sum(has,"new"),"건",sum(has,"new")],["실패한 단위테스트",bad,`/ ${n0(tests)}`,bad],["구문 커버리지",cut(st),"%"]].map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
 
@@ -853,7 +857,7 @@ function renderQuality(){
     const g=G[m.asil]||{},f=new Set(m.fails.map(x=>x.k)),X=k=>f.has(k)?' class="x"':"",open=QX.has(m.p),s=QS[m.status];
     const own=m.o.length?m.o.map(id=>esc(nm(id))).join(", "):'<span class="x">미지정</span>';
     const head=`<tr class="m" data-q="${esc(m.p)}"><td><div class="path"><button class="tg" aria-expanded="${open}" aria-label="${esc(m.n)} 자세히"><i>▶</i></button><div><b style="font:600 13px var(--mono)">${esc(m.p)}</b>${common(m)}<small>${esc(m.n)} · ${m.asil==="QM"||m.asil==="TCL"?"":"ASIL "}${esc(m.asil)}</small></div></div></td><td><span class="pill p-${s[0]}">${s[1]}</span>${m.fails.length&&m.status==="fail"?`<small style="margin-top:4px">${m.fails.length}개 항목</small>`:m.status==="stale"?`<small style="margin-top:4px">마지막 ${esc(m.measured.slice(5).replace("-","."))}, ${m.stale}일 전</small>`:""}</td>`;
-    const body=m.measured?`<td><span${X("mandatory")}>Mandatory ${m.mandatory}</span> · <span${X("required")}>Required ${m.required}</span><small>${m.new?`<span${X("new")}>신규 ${m.new}</span> · `:""}Advisory ${m.advisory}${m.deviations?` · deviation ${m.deviations}`:""}</small></td><td><span${X("failed")}>${m.failed?`실패 ${m.failed}`:"모두 통과"}</span> / ${n0(m.tests)}<small>${m.skipped?`<span${X("skipped")}>건너뜀 ${m.skipped}</span> · `:""}${Math.round(m.time_s)}초</small></td><td>${CV.map(c=>{const v=cov(m,c);return v==null?"":`<div class="cv" data-tip="${c[1]} ${cut(v)}%${g[c[0]]!=null?`, 기준 ${g[c[0]]}%`:", 참고용"}"><span>${c[1]}</span><div class="bx"><i style="width:${v}%${f.has(c[0])?";background:var(--bad)":""}"></i>${g[c[0]]!=null?`<u style="left:${g[c[0]]}%"></u>`:""}</div><span${X(c[0])}>${cut(v)}%</span></div>`}).join("")}</td>`:`<td colspan="3" class="note">없는 파일: ${m.missing.map(esc).join(", ")}</td>`;
+    const body=m.measured?`<td><span${X("mandatory")}>Mandatory ${m.mandatory}</span> · <span${X("required")}>Required ${m.required}</span><small>${m.new?`<span${X("new")}>신규 ${m.new}</span> · `:""}Advisory ${m.advisory}${m.deviations?` · deviation ${m.deviations}`:""}</small></td><td><span${X("failed")}>${m.failed?`실패 ${m.failed}`:"모두 통과"}</span> / ${n0(m.tests)}<small>${m.skipped?`<span${X("skipped")}>건너뜀 ${m.skipped}</span> · `:""}${Math.round(m.time_s)}초</small></td><td>${CV.map(c=>{const v=cov(m,c);return v==null?"":`<div class="cv" data-tip="${c[1]} ${cut(v)}%${g[c[0]]!=null?`, 기준 ${g[c[0]]}%`:", 참고용"}"><span>${c[1]}</span><div class="bx"><i style="width:${v}%${f.has(c[0])?";background:var(--bad)":""}"></i>${g[c[0]]!=null?`<u style="left:${g[c[0]]}%"></u>`:""}</div><span${X(c[0])}>${cut(v)}%</span></div>`}).join("")}</td>`:`<td colspan="3" class="note">${m.broken?"파일 형식이 잘못됐습니다":"파일이 없습니다"}: ${qLink(m)}</td>`;
     return head+body+`<td>${own}<small>${esc(m.team)}</small></td></tr>`+(open?`<tr class="qd"><td colspan="6">${qDetail(m)}</td></tr>`:"")}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
 
   const F=has.flatMap(m=>m.findings.filter(x=>x.level!=="advisory").map(x=>({...x,m})));
@@ -878,12 +882,12 @@ function renderQuality(){
 function qDetail(m){
   const crs=D.epics.filter(e=>D.catalog?.modcr?.[e.key]===m.p&&e.st<5),lr={mandatory:0,required:1,advisory:2};
   const cr=`<p class="note" style="margin-top:14px">진행 중 CR: ${crs.map(e=>`${esc(e.key)} ${esc(e.title)}`).join(", ")||"없음"}</p>`;
-  if(!m.measured)return `<p>이 모듈은 품질 잡이 리포트를 남기지 않습니다. nightly 품질 잡에 모듈이 들어 있는지 확인하세요.</p>${cr}`;
+  if(!m.measured)return `<p>${m.broken?"파일 형식이 잘못돼 읽지 못했습니다":"이 모듈의 품질 데이터가 없습니다. 파일을 추가하면 여기에 나옵니다"}: ${qLink(m)}</p>${cr}`;
   const why=m.fails.length?`<p style="margin-bottom:14px"><b>기준 미달:</b> ${m.fails.map(x=>{const p=CV.some(c=>c[0]===x.k);return `${esc(x.label)} ${x.value==null?"측정 안 됨":x.value+(p?"%":"건")} (기준 ${p?x.limit+"% 이상":x.limit?x.limit+"건 이하":"0건"})`}).join(", ")}</p>`:"";
   const fs=[...m.findings].sort((a,b)=>lr[a.level]-lr[b.level]||b.new-a.new),N=6;
-  return `${why}<div class="qdg"><div><h4>정적분석 위반</h4><ul class="ql">${fs.slice(0,N).map(x=>`<li>${esc(x.rule.replace("MISRA-C2012-","Rule "))} · ${LV[x.level]}${x.new?'<span class="flag">신규</span>':""}${x.pending?'<span class="flag" style="color:var(--warn)">deviation 검토 중</span>':""}<br>${esc(x.text)}<code>${esc(x.file.split("/").pop())}:${esc(x.line)}</code></li>`).join("")||"<li>위반이 없습니다</li>"}</ul>${fs.length>N?`<p class="note">외 ${fs.length-N}건은 SARIF 리포트에 있습니다</p>`:""}</div>
+  return `${why}<div class="qdg"><div><h4>정적분석 위반</h4><ul class="ql">${fs.slice(0,N).map(x=>`<li>${esc(x.rule.replace("MISRA-C2012-","Rule "))} · ${LV[x.level]}${x.new?'<span class="flag">신규</span>':""}${x.pending?'<span class="flag" style="color:var(--warn)">deviation 검토 중</span>':""}<br>${esc(x.text)}<code>${esc(x.file.split("/").pop())}:${esc(x.line)}</code></li>`).join("")||"<li>위반이 없습니다</li>"}</ul>${fs.length>N?`<p class="note">외 ${fs.length-N}건은 원본 파일에 있습니다</p>`:""}</div>
   <div><h4>실패한 테스트</h4><ul class="ql">${m.failures.map(x=>`<li>${esc(x.name)}<br>${esc(x.text)}<code>${esc(x.suite)}</code></li>`).join("")||"<li>실패가 없습니다</li>"}</ul></div>
-  <div><h4>파일별 커버리지</h4><div class="scroll"><table><thead><tr><th>파일</th>${CV.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${m.files.map(x=>`<tr><td>${esc(x.file.split("/").pop())}</td>${CV.map(c=>{const v=cov(x,c);return `<td>${v==null?"–":cut(v)+"%"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div></div></div>${cr}`;
+  <div><h4>파일별 커버리지</h4><div class="scroll"><table><thead><tr><th>파일</th>${CV.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${m.files.map(x=>`<tr><td>${esc(x.file.split("/").pop())}</td>${CV.map(c=>{const v=cov(x,c);return `<td>${v==null?"–":cut(v)+"%"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div></div></div>${cr}<p class="note">원본: ${qLink(m)}</p>`;
 }
 function qChart(id,series,o={}){
   const el=$(id),T=D.quality.trend,W=el.clientWidth,H=200,n=T.length;if(!W)return;
@@ -934,6 +938,8 @@ const SN=()=>LAST?.model.source==="jira"?"Jira 이슈":"issue 폴더의 샘플 �
 function applyIssues(){
   const m=LAST.model;
   const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,schedule:m.schedule,closed:m.closed,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
+  const q=buildQuality(LAST.quality||{},{modules:next.catalog.modules,lineups:m.lineups,asOf:m.asOf});next.quality=q.quality;next.base=m.base;
+  $("badQ").hidden=!q.errors.length;$("badQ").textContent=q.errors.length?`형식 오류 ${q.errors.length}건이 있어 해당 파일을 빼고 계산했습니다. ${q.errors.slice(0,3).join(" / ")}`:"";
   ORIG=JSON.parse(JSON.stringify(next));
   document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} 전체 ${m.count}개`);
   $("badT").hidden=!LAST.errors.length;
@@ -945,12 +951,12 @@ function onData(r){LAST=r;applyIssues();
   if(r.changed?.length)$("chg").textContent=`${hm(Date.now())} 반영: ${r.changed.slice(0,4).join(", ")}${r.changed.length>4?` 외 ${r.changed.length-4}개`:""}`}
 function onStatus(s){
   $("live").dataset.s=s.state;$("rf").disabled=s.state==="checking";
-  if(s.state==="checking"){$("liveT").textContent="최신 이슈 확인 중";return}
+  if(s.state==="checking"){$("liveT").textContent="최신 데이터 확인 중";return}
   $("liveT").textContent=s.state==="ok"?`실시간 · ${hm(s.at)} 확인`:`${s.error}. ${s.at?`${hm(s.at)}에 확인한`:"마지막으로 저장된"} 데이터를 보여줍니다${s.retryAt?`. ${hm(s.retryAt)} 이후 다시 확인합니다`:""}`;
 }
 $("rf").addEventListener("click",()=>LIVE?.refresh());
-Promise.all([getJ("data/catalog.json"),getJ("data/metrics.json"),getJ("data/quality.json")]).then(async([c,m,q])=>{
-  ALL={...ALL,catalog:c,quality:q,dora:m.dora,objectives:m.objectives,krs:m.krs};
+Promise.all([getJ("data/catalog.json"),getJ("data/metrics.json")]).then(async([c,m])=>{
+  ALL={...ALL,catalog:c,dora:m.dora,objectives:m.objectives,krs:m.krs};
   document.querySelectorAll("[data-src=owners]").forEach(e=>e.textContent=`OWNERS 파일 ${c.modules.length}개 · ${kst(c.generated)} 수집`);
   route();
   try{LU=localStorage.getItem("swf-lineup")}catch{}

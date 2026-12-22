@@ -129,7 +129,7 @@ export function buildModel(files, { urlBase = "" } = {}) {
       age: st < 5 ? days(e.status_since) : 0, idle: days(e.updated), ci: e.ci ?? "none", asil: e.asil ?? "QM", blk: e.blocked ?? null, tasks: ts };
   });
   const model = {
-    source: "issue", count: issues.size, asOf, lineups, releases, closed, epics,
+    source: "issue", count: issues.size, asOf, base: urlBase, lineups, releases, closed, epics,
     modcr: Object.fromEntries(of(CR).filter(e => e.module).map(e => [e.key, e.module])),
     urls: urlBase ? Object.fromEntries([...issues.values()].map(f => [f.key, urlBase + f.path])) : {},
   };

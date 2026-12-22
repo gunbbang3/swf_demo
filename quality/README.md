@@ -1,34 +1,41 @@
 # quality
 
-SW 품질 탭이 읽는 데이터입니다. 지금 들어 있는 리포트와 이력은 샘플입니다.
+SW 품질 화면이 읽는 데이터입니다. 화면이 이 폴더의 Markdown을 직접 읽어 계산합니다. 지금 들어 있는 내용은 샘플입니다.
 
 | 경로 | 내용 |
 |---|---|
-| `gates.json` | ASIL별 품질 게이트 기준. 팀에서 합의한 값으로 고칩니다 |
-| `reports/<모듈>/static-analysis.sarif` | 정적분석 결과 (SARIF 2.1.0) |
-| `reports/<모듈>/test.xml` | 단위테스트 결과 (JUnit XML. `bazel test`의 test.xml) |
-| `reports/<모듈>/coverage.dat` | 커버리지 (LCOV. `bazel coverage`의 coverage.dat) |
-| `history.csv` | 밤마다 모듈별 한 줄씩 쌓는 이력. 28일 추이에 씁니다 |
+| `gates.md` | ASIL 등급별 품질 게이트 기준 |
+| `modules/<모듈>.md` | 모듈 하나의 정적분석, 단위테스트, 커버리지 결과와 이력 |
 
-`<모듈>`은 `monorepo/` 아래 경로와 같습니다. 예: `reports/adas/radar_fusion/`
+`<모듈>`은 `monorepo/` 아래 경로와 같습니다. 예: `modules/adas/radar_fusion.md`
 
-## 읽는 규칙
+## 모듈 파일 형식
 
-- **위반 등급**: SARIF `level`의 error는 Mandatory, warning은 Required, note는 Advisory로 셉니다.
-- **신규 위반**: `baselineState`가 `new`인 Mandatory와 Required 위반입니다.
-- **deviation**: `suppressions`의 `status`가 `accepted`면 위반에서 빼고, `underReview`면 승인될 때까지 위반으로 셉니다.
-- **커버리지**: `LF/LH`는 구문, `BRF/BRH`는 분기, `MCF/MCH`는 MC/DC입니다. MC/DC 기록은 LCOV 2.x 형식입니다.
-- **게이트 상태**: 어젯밤 리포트가 없으면 이전 결과가 좋아도 통과로 보지 않습니다. 파일 3개 중 가장 오래된 시각을 기준으로 합니다.
+맨 위 `---` 사이에 `module`(예: `//adas/radar_fusion`)과 `measured`(측정한 날짜)를 적고, 아래 제목마다 표를 하나씩 둡니다.
 
-리포트가 깨졌거나 SW 카탈로그에 없는 모듈이면 수집이 오류로 멈추고 사이트를 배포하지 않습니다.
+| 제목 | 표의 열 | 설명 |
+|---|---|---|
+| 정적분석 | 등급, 규칙, 내용, 위치, 상태 | 위반 하나가 한 줄 |
+| 단위테스트 | 전체, 건너뜀, 시간(초) | |
+| 실패한 테스트 | 테스트, 타깃, 내용 | 실패 하나가 한 줄 |
+| 커버리지 | 파일, 구문, 분기, MC/DC | `실행된 수/전체 수`. 측정하지 않으면 `-` |
+| 이력 | 날짜와 그날의 합계 | 28일 추이에 씁니다 |
 
-## nightly 연결
+- 위반과 실패 개수는 표의 줄 수로 셉니다. 줄을 지우거나 더하면 개수도 바뀝니다.
+- **등급**: `Mandatory`, `Required`, `Advisory`
+- **상태**: `기존`, `신규`, `deviation 승인`(위반 수에서 뺌), `deviation 검토 중`(승인될 때까지 위반으로 셈)
+- 위반이나 실패가 없으면 표 대신 문장을 적어도 됩니다.
+- `measured`가 어젯밤보다 오래됐으면 이전 결과가 좋아도 통과로 보지 않습니다. 파일이 없는 모듈은 "품질 데이터 없음"으로 나옵니다.
 
-Buildkite nightly가 모듈별 리포트 3개를 이 폴더에 넣은 뒤 아래를 실행하고 `history.csv`를 submit합니다.
+형식이 잘못된 파일은 빼고 계산하며 화면에 이유를 표시합니다. GitHub Actions에서는 오류로 처리해 배포하지 않습니다.
+
+## 분석 도구 결과를 가져오기
+
+SARIF(정적분석), JUnit XML(단위테스트), LCOV(커버리지) 리포트가 있으면 직접 적지 않고 변환할 수 있습니다. 모듈마다 `static-analysis.sarif`, `test.xml`, `coverage.dat`를 `<리포트 폴더>/<모듈>/`에 넣고 실행합니다.
 
 ```
 python3 scripts/collect_owners.py
-python3 scripts/collect_quality.py --record
+python3 scripts/import_quality.py <리포트 폴더>
 ```
 
-기준일은 `issue/project.json`의 `as_of`를 따릅니다. 실제 리포트를 연결할 때는 `as_of`를 지웁니다.
+기존 이력은 남기고 그날 줄만 더합니다. Buildkite nightly에서 실행한 뒤 바뀐 Markdown을 submit하면 됩니다.

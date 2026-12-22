@@ -1,11 +1,12 @@
-// 이슈 데이터를 화면이 열려 있는 동안 원본에서 직접 읽는다. 어디서 읽을지는 data/source.json이 정한다.
-//   github  공개 저장소의 issue/ 폴더. 브라우저가 GitHub를 직접 조회한다.
+// 이슈, 일정, 품질 데이터를 화면이 열려 있는 동안 원본에서 직접 읽는다. 어디서 읽을지는 data/source.json이 정한다.
+//   github  공개 저장소의 issue/, schedule/, quality/ 폴더. 브라우저가 GitHub를 직접 조회한다.
 //   api     server/server.mjs의 /api/issues. 서버가 Jira를 조회한다.
 import { buildModel, isTicketPath } from "./tickets.js";
+import { isQualityPath } from "./quality.js";
 import { SCHEDULE_PATH, withSchedule } from "./schedule.js";
 
 const CACHE = "swf-tickets";
-const wanted = p => isTicketPath(p) || p === "issue/project.json" || p === SCHEDULE_PATH;
+const wanted = p => isTicketPath(p) || p === "issue/project.json" || p === SCHEDULE_PATH || isQualityPath(p);
 
 async function get(url, opt) {
   let r;
@@ -27,7 +28,8 @@ function github(src) {
   let current = null;        // { commit, files: { 경로: blob sha } }
   const result = () => {
     const files = Object.fromEntries(Object.entries(current.files).map(([p, sha]) => [p, texts.get(sha)]));
-    return { ...withSchedule(buildModel(files, { urlBase: `https://github.com/${src.repo}/blob/${src.branch}/` }), files[SCHEDULE_PATH]), version: current.commit.slice(0, 7) };
+    return { ...withSchedule(buildModel(files, { urlBase: `https://github.com/${src.repo}/blob/${src.branch}/` }), files[SCHEDULE_PATH]),
+      quality: Object.fromEntries(Object.entries(files).filter(([p]) => isQualityPath(p))), version: current.commit.slice(0, 7) };
   };
   const remember = (commit, files) => {
     for (const { sha, text } of Object.values(files)) texts.set(sha, text);

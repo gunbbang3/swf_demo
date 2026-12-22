@@ -1,6 +1,6 @@
 # SW Factory Dashboard
 
-issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 리포트를 읽어 프로젝트 진행 상황을 보여주는 대시보드입니다.
+issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 데이터를 읽어 프로젝트 진행 상황을 보여주는 대시보드입니다.
 샘플 구현이며, 이 GitHub 저장소가 Perforce trunk 역할을 대신합니다.
 
 ## 구성
@@ -10,12 +10,12 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 리포트를 �
 | `site/` | 대시보드 (정적 HTML). `site/data/*.json`을 읽어 그립니다 |
 | `issue/` | Jira를 대신하는 Markdown 티켓. 형식은 [issue/README.md](issue/README.md) |
 | `schedule/` | 제품 개발 단계와 SW 배포 계획. 간트 차트가 읽음. 형식은 [schedule/README.md](schedule/README.md) |
-| `site/live.js`, `site/tickets.js` | 화면이 티켓을 실시간으로 읽고 계산하는 코드 |
-| `scripts/build_tickets.mjs` | 배포 전 티켓 형식 검사, 첫 화면용 원문 묶음(`site/data/tickets.json`) 생성 |
+| `site/live.js`, `site/tickets.js`, `site/schedule.js`, `site/quality.js` | 화면이 티켓, 일정, 품질 데이터를 실시간으로 읽고 계산하는 코드 |
+| `scripts/build_tickets.mjs` | 배포 전 형식 검사, 첫 화면용 원문 묶음(`site/data/tickets.json`) 생성 |
 | `server/` | Jira를 실시간 조회하는 서버. 사내에 둘 때 사용 |
 | `scripts/collect_owners.py` | `monorepo/**/OWNERS` → `site/data/catalog.json` |
-| `quality/` | 모듈별 정적분석·단위테스트·커버리지 리포트(샘플)와 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
-| `scripts/collect_quality.py` | `quality/` 검사 → `site/data/quality.json` |
+| `quality/` | 모듈별 정적분석·단위테스트·커버리지 Markdown(샘플)과 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
+| `scripts/import_quality.py` | SARIF·JUnit·LCOV 리포트를 `quality/`의 Markdown으로 변환 |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |
 | `site/data/metrics.json` | DORA·OKR 수치 (샘플. Buildkite 연동 전) |
 | `config/jira.json` | Jira 이슈 유형, 링크 이름, 라벨 규칙 |
@@ -23,16 +23,17 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 리포트를 �
 
 ## 이슈 데이터가 반영되는 방식
 
-이슈 데이터는 빌드할 때 굳히지 않고, 화면이 열려 있는 동안 원본에서 읽습니다. 어디서 읽을지는 `site/data/source.json`이 정합니다.
+이슈, 일정, 품질 데이터는 빌드할 때 굳히지 않고, 화면이 열려 있는 동안 원본에서 읽습니다. 어디서 읽을지는 `site/data/source.json`이 정합니다.
 
 | 방식 | 원본 | 확인 주기 | 쓰는 곳 |
 |---|---|---|---|
-| `github` | 이 저장소 `main`의 `issue/` 폴더와 `schedule/schedule.json` | 열 때, 3분마다, 새로고침 버튼 | GitHub Pages (지금) |
+| `github` | 이 저장소 `main`의 `issue/`, `schedule/`, `quality/` 폴더 | 열 때, 3분마다, 새로고침 버튼 | GitHub Pages (지금) |
 | `api` | `server/server.mjs`가 조회한 Jira | 열 때, 30초마다, 새로고침 버튼 | 사내 서버 |
 
 - 화면은 먼저 배포 때 묶은 티켓으로 그린 뒤, 바뀐 티켓만 받아 다시 계산합니다.
 - 조회에 실패하면 마지막 데이터를 보여주고 화면에 그 사실을 표시합니다. 로그인 없는 GitHub 조회는 IP마다 시간당 60회까지입니다.
-- OWNERS, 품질 리포트, DORA·OKR은 이슈가 아니므로 배포할 때 갱신됩니다.
+- 일정과 품질 데이터는 Jira를 연결해도 저장소의 파일에서 읽습니다.
+- OWNERS와 DORA·OKR은 배포할 때 갱신됩니다.
 
 ## 제품 라인업
 
