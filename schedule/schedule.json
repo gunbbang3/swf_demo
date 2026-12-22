@@ -1,38 +1,44 @@
 {
- "_note": "제품 개발 일정입니다. 단계 이름은 정해진 것이고 날짜는 샘플입니다. 형식은 schedule/README.md에 있습니다.",
+ "_note": "제품 개발 일정입니다. 제품 이름(행성)과 날짜는 샘플입니다. 형식은 schedule/README.md에 있습니다.",
+ "stages": [
+  {"id": "a", "name": "A-Sample"},
+  {"id": "b", "name": "B-Sample"},
+  {"id": "c", "name": "C-Sample"},
+  {"id": "pre", "name": "Pre-Production"},
+  {"id": "prod", "name": "Production"}
+ ],
  "lineup-a": {
-  "stages": [
-   {"id": "a", "name": "A-Sample", "start": "2026-09-18"},
-   {"id": "b", "name": "B-Sample", "start": "2027-02-26"},
-   {"id": "c", "name": "C-Sample", "start": "2027-06-25"},
-   {"id": "pre", "name": "Pre-Production", "start": "2027-09-24"},
-   {"id": "prod", "name": "Production", "start": "2027-12-17"}
+  "products": [
+   {"id": "mercury", "name": "수성", "stages": {"a": "2026-04-20", "b": "2026-09-14", "c": "2027-02-26", "pre": "2027-06-18", "prod": "2027-09-24"}},
+   {"id": "venus", "name": "금성", "stages": {"a": "2026-09-18", "b": "2027-02-26", "c": "2027-06-25", "pre": "2027-09-24", "prod": "2027-12-17"}},
+   {"id": "earth", "name": "지구", "stages": {"a": "2026-11-16", "b": "2027-04-16", "c": "2027-08-13", "pre": "2027-11-12", "prod": "2028-02-11"}},
+   {"id": "mars", "name": "화성", "stages": {"a": "2027-02-15", "b": "2027-06-11", "c": "2027-09-17", "pre": "2027-12-03", "prod": "2028-02-18"}}
   ],
   "sw_releases": [
-   {"name": "A-Sample SW 1.0", "stage": "a", "start": "2026-07-20", "end": "2026-09-04", "done": true},
-   {"task": "DEP-415", "stage": "b"},
-   {"task": "DEP-412", "stage": "b"},
-   {"task": "DEP-423", "stage": "b"},
-   {"name": "C-Sample SW 1.0", "stage": "c", "start": "2027-03-01", "end": "2027-06-11"},
-   {"name": "Pre-Production SW 1.0", "stage": "pre", "start": "2027-06-28", "end": "2027-09-10"},
-   {"name": "Production SW 1.0", "stage": "prod", "start": "2027-09-27", "end": "2027-12-03"}
+   {"name": "통합 SW 1.0", "start": "2026-07-20", "end": "2026-09-04", "done": true, "targets": [{"product": "mercury", "stage": "b"}, {"product": "venus", "stage": "a"}]},
+   {"task": "DEP-415", "targets": [{"product": "mercury", "stage": "c"}, {"product": "venus", "stage": "b"}]},
+   {"task": "DEP-412", "targets": [{"product": "mercury", "stage": "c"}]},
+   {"task": "DEP-423", "targets": [{"product": "venus", "stage": "b"}, {"product": "earth", "stage": "b"}]},
+   {"name": "통합 SW 2.0", "start": "2027-03-01", "end": "2027-06-04", "targets": [{"product": "mars", "stage": "b"}, {"product": "mercury", "stage": "pre"}, {"product": "venus", "stage": "c"}]},
+   {"name": "통합 SW 3.0", "start": "2027-06-28", "end": "2027-09-10", "targets": [{"product": "mars", "stage": "c"}, {"product": "venus", "stage": "pre"}]},
+   {"name": "양산 SW 1.0", "start": "2027-09-27", "end": "2027-12-03", "targets": [{"product": "venus", "stage": "prod"}, {"product": "earth", "stage": "prod"}]}
   ]
  },
  "lineup-b": {
-  "stages": [
-   {"id": "a", "name": "A-Sample", "start": "2026-10-16"},
-   {"id": "b", "name": "B-Sample", "start": "2027-01-15"},
-   {"id": "c", "name": "C-Sample", "start": "2027-04-16"},
-   {"id": "pre", "name": "Pre-Production", "start": "2027-08-20"},
-   {"id": "prod", "name": "Production", "start": "2027-11-19"}
+  "products": [
+   {"id": "jupiter", "name": "목성", "stages": {"a": "2026-10-16", "b": "2027-01-15", "c": "2027-04-16", "pre": "2027-08-20", "prod": "2027-11-19"}},
+   {"id": "saturn", "name": "토성", "stages": {"a": "2026-06-15", "b": "2026-10-30", "c": "2027-03-19", "pre": "2027-06-25", "prod": "2027-09-17"}},
+   {"id": "uranus", "name": "천왕성", "stages": {"a": "2026-12-07", "b": "2027-04-30", "c": "2027-08-27", "pre": "2027-11-26", "prod": "2028-02-25"}},
+   {"id": "neptune", "name": "해왕성", "stages": {"a": "2027-03-08", "b": "2027-07-09", "c": "2027-10-15", "pre": "2027-12-17", "prod": "2028-03-03"}}
   ],
   "sw_releases": [
-   {"name": "A-Sample SW 1.0", "stage": "a", "start": "2026-08-24", "end": "2026-10-02", "done": true},
-   {"task": "DEP-420", "stage": "b"},
-   {"task": "DEP-423", "stage": "c"},
-   {"task": "DEP-418", "stage": "c"},
-   {"name": "Pre-Production SW 1.0", "stage": "pre", "start": "2027-04-19", "end": "2027-08-06"},
-   {"name": "Production SW 1.0", "stage": "prod", "start": "2027-08-23", "end": "2027-11-05"}
+   {"name": "통합 SW 1.0", "start": "2026-08-24", "end": "2026-10-02", "done": true, "targets": [{"product": "jupiter", "stage": "a"}, {"product": "saturn", "stage": "b"}]},
+   {"task": "DEP-420", "targets": [{"product": "jupiter", "stage": "b"}]},
+   {"task": "DEP-423", "targets": [{"product": "saturn", "stage": "c"}, {"product": "jupiter", "stage": "c"}]},
+   {"task": "DEP-418", "targets": [{"product": "saturn", "stage": "c"}, {"product": "jupiter", "stage": "c"}]},
+   {"name": "통합 SW 2.0", "start": "2027-04-19", "end": "2027-06-11", "targets": [{"product": "saturn", "stage": "pre"}, {"product": "neptune", "stage": "b"}]},
+   {"name": "통합 SW 3.0", "start": "2027-06-28", "end": "2027-08-06", "targets": [{"product": "jupiter", "stage": "pre"}, {"product": "uranus", "stage": "c"}]},
+   {"name": "양산 SW 1.0", "start": "2027-08-23", "end": "2027-11-05", "targets": [{"product": "jupiter", "stage": "prod"}, {"product": "uranus", "stage": "pre"}]}
   ]
  }
 }
