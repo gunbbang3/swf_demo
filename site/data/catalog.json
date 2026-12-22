@@ -1,6 +1,6 @@
 {
  "source": "OWNERS",
- "generated": "2026-12-21T20:27:39+00:00",
+ "generated": "2026-12-22T14:13:05+00:00",
  "people": {
   "park.jh": {
    "n": "박지훈",
@@ -99,7 +99,7 @@
    ],
    "per_file": [],
    "tg": 18,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//adas/lane_keep",
@@ -113,7 +113,7 @@
    "inh": [],
    "per_file": [],
    "tg": 31,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//adas/parking",
@@ -131,7 +131,7 @@
    ],
    "per_file": [],
    "tg": 14,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//adas/radar_fusion",
@@ -153,7 +153,7 @@
     }
    ],
    "tg": 42,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//body/door",
@@ -171,7 +171,7 @@
    ],
    "per_file": [],
    "tg": 16,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//body/lighting",
@@ -183,7 +183,7 @@
    "inh": [],
    "per_file": [],
    "tg": 6,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//body/seat",
@@ -201,7 +201,7 @@
    ],
    "per_file": [],
    "tg": 7,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//body/sunroof",
@@ -218,7 +218,7 @@
    ],
    "per_file": [],
    "tg": 8,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//conn/gateway_fw",
@@ -232,7 +232,7 @@
    "inh": [],
    "per_file": [],
    "tg": 24,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//conn/log_uploader",
@@ -250,7 +250,7 @@
    ],
    "per_file": [],
    "tg": 5,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//conn/ota_client",
@@ -268,7 +268,7 @@
    ],
    "per_file": [],
    "tg": 29,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//ivi/cluster_theme",
@@ -285,7 +285,7 @@
    ],
    "per_file": [],
    "tg": 9,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//ivi/media",
@@ -297,7 +297,7 @@
    "inh": [],
    "per_file": [],
    "tg": 23,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//ivi/navigation",
@@ -315,7 +315,7 @@
    ],
    "per_file": [],
    "tg": 55,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//ivi/voice",
@@ -333,7 +333,7 @@
    ],
    "per_file": [],
    "tg": 27,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//sil/vecu",
@@ -345,7 +345,7 @@
    "inh": [],
    "per_file": [],
    "tg": 21,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//tools/bazel_rules",
@@ -360,7 +360,7 @@
    "inh": [],
    "per_file": [],
    "tg": 37,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//tools/buildkite",
@@ -376,7 +376,7 @@
    ],
    "per_file": [],
    "tg": 12,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//tools/sbom",
@@ -393,7 +393,7 @@
    ],
    "per_file": [],
    "tg": 4,
-   "cl": 0
+   "cl": 1
   },
   {
    "p": "//tools/traceability",
@@ -410,7 +410,7 @@
    ],
    "per_file": [],
    "tg": 10,
-   "cl": 0
+   "cl": 1
   }
  ]
 }

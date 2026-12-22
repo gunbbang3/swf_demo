@@ -1,0 +1,40 @@
+# issue
+
+Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 하나입니다.
+
+```
+배포 task (deployment/)
+ ├─ contains → Smoketest epic (smoketest/)   배포 task마다 반드시 1개
+ │              └─ 통합검증 task (integration/)  nightly 1회 = 1개
+ └─ contains → CR epic (cr/)
+                └─ SW 개발 task (sw-dev/)
+```
+
+위에서 아래로는 배포 task의 `contains`가, 아래에서 위로는 SW 개발 task와 통합검증 task의 `parent`가 연결을 정합니다.
+
+## 티켓 형식
+
+파일 맨 위 `---` 사이의 필드만 대시보드에 반영됩니다. 그 아래 본문은 사람이 읽는 설명입니다. 파일 이름은 `key`와 같아야 합니다.
+
+| type | 필수 필드 | 선택 필드 |
+|---|---|---|
+| 배포 task | summary, status, due | contains, domain, velocity(주간 완료 포인트) |
+| CR epic | summary, status, status_since, updated, team | asil, module, ci(pass/fail), blocked(차단 사유), resolved |
+| SW 개발 task | summary, status, parent, points | team, module, resolved |
+| Smoketest epic | summary, status | |
+| 통합검증 task | summary, status, parent, date, result(pass/fail), passed, total | included(반영된 CR epic), cl, duration_h, cause |
+
+- CR epic의 status: `Backlog`, `분석`, `개발`, `리뷰`, `검증`, `완료`
+- 나머지 티켓의 status: `할 일`, `진행 중`, `완료`
+- 날짜는 `YYYY-MM-DD`, 목록은 `[CR-1021, CR-1034]` 형식입니다.
+
+## 자주 하는 일
+
+- **작업 완료**: SW 개발 task의 `status`를 `완료`로 바꿉니다. 진행률이 다시 계산됩니다.
+- **CR 단계 이동**: CR epic의 `status`와 함께 `status_since`, `updated`를 그날 날짜로 바꿉니다.
+- **배포에 CR 추가**: 배포 task의 `contains`에 CR 키를 넣습니다.
+- **nightly 결과 추가**: `integration/`에 티켓을 새로 만들고 `parent`에 smoketest epic 키를 넣습니다.
+
+`main`에 반영하면 GitHub Actions가 티켓을 검사하고 사이트를 다시 배포합니다. 없는 티켓을 가리키거나 필수 필드가 빠지면 배포하지 않고 오류를 보여줍니다.
+
+`project.json`의 `as_of`는 샘플의 기준일입니다. 지우면 오늘 날짜로 계산합니다.

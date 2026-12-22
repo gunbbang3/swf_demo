@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SW Factory Dashboard</title>
-<meta name="claude:search" content="SW Factory 프로젝트 진행 관측 대시보드입니다. Jira 배포 task가 contains 관계로 묶은 CR epic, SW 개발 task, 그리고 smoketest epic과 nightly 통합검증 task를 Jira Structure처럼 펼쳐 보는 계층 트리와 진행 상태, 그리고 DORA 4대 지표와 OKR KR 진척을 담은 거시 인사이트 탭, 디렉토리별 OWNERS 파일로 모듈별 code owner와 사람별 담당을 보여주는 SW 카탈로그 탭, 일정 위험, 단계별 흐름, 정체된 CR, 팀별 WIP, 연결 누락 같은 데이터 위생 문제를 한 화면에서 봅니다. 애플 스타일의 밝은 카드와 가로 막대 차트로 구성된 릴리스 트래커이자 observability 대시보드입니다.">
+<meta name="claude:search" content="SW Factory 프로젝트 진행 관측 대시보드입니다. 배포 task가 contains 관계로 묶은 CR epic, SW 개발 task, 그리고 smoketest epic과 nightly 통합검증 task를 Jira Structure처럼 펼쳐 보는 계층 트리와 진행 상태, 그리고 DORA 4대 지표와 OKR KR 진척을 담은 거시 인사이트 탭, 디렉토리별 OWNERS 파일로 모듈별 code owner와 사람별 담당을 보여주는 SW 카탈로그 탭, 일정 위험, 단계별 흐름, 정체된 CR, 팀별 WIP, 연결 누락 같은 데이터 위생 문제를 한 화면에서 봅니다. 애플 스타일의 밝은 카드와 가로 막대 차트로 구성된 릴리스 트래커이자 observability 대시보드입니다.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--band:light-dark(#f5f5f7,#111113);--card:light-dark(#ffffff,#1c1c1e);
@@ -143,6 +143,7 @@ textarea{width:100%;min-height:220px;font:13px/1.5 var(--mono);border-radius:12p
 .tree .kk{font:600 13px var(--mono);color:var(--fg2);flex:none}
 .tree .sm{overflow:hidden;text-overflow:ellipsis;max-width:24ch}
 .tree tr.l2 .sm{max-width:20ch}
+.tree a.kk{color:var(--blue);text-decoration:none}.tree a.kk:hover{text-decoration:underline}
 .lk{font-size:11px;color:var(--fg2);border:1px solid var(--hair);border-radius:6px;padding:1px 6px;flex:none}
 .tree .pg{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:13px}
 .tree .pg .mini{width:90px;margin:0}
@@ -220,9 +221,9 @@ footer{color:var(--fg2);font-size:13px}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.7 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.8 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <h1 id="headline" style="margin-top:8px">배포 진행 현황</h1>
-  <p class="sub" id="lede">Jira 배포 task가 contains 관계로 묶은 CR epic의 진행 상태를 한곳에서 봅니다.</p>
+  <p class="sub" id="lede">배포 task가 contains 관계로 묶은 CR epic의 진행 상태를 한곳에서 봅니다.</p>
   <div class="kpis" id="kpis"></div>
   <div class="filters">
     <select id="fTeam" aria-label="팀"></select>
@@ -274,7 +275,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.7 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.8 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 id="insH" style="margin-top:8px">거시 인사이트</h1>
   <p class="sub" id="insL"></p>
 </div></section>
@@ -294,7 +295,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.7 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.8 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 id="catH" style="margin-top:8px">SW 카탈로그</h1>
   <p class="sub" id="catL">trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다.</p>
   <div class="kpis" id="catK"></div>
@@ -397,7 +398,7 @@ p4 changes -s submitted //depot/trunk/adas/radar_fusion/...@2026/11/21,@now</pre
         <p><b>Nightly smoke</b>: smoketest epic이 없거나, 어젯밤 통합검증 task가 없거나, 최근 결과가 실패면 위험. 7일 green은 지난 7일 밤 중 통과한 밤의 비율(누락은 실패로 셈)</p>
       </div>
     </div>
-    <div class="card"><h3>Jira에서 가져오기 (JQL 예시)</h3>
+    <div class="card"><h3>Jira를 연결할 때 (JQL 예시)</h3><p class="note">지금은 저장소의 issue 폴더에 있는 Markdown 티켓이 Jira를 대신합니다. 아래는 Jira로 바꿀 때 쓸 쿼리입니다.</p>
 <pre>-- 진행 중 배포 task
 issuetype = "Deployment Task" AND statusCategory != Done
 
@@ -428,7 +429,7 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.7 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.8 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script>
@@ -501,7 +502,7 @@ function render(){
   const open=E.filter(e=>e.st<5),stale=open.filter(e=>e.age>14);
   const tot=linked.reduce((s,e)=>s+e.total,0),dn=linked.reduce((s,e)=>s+e.done,0);
   $("headline").textContent=nBad||nWarn?`배포 ${R.length}건 중 ${nBad+nWarn}건에 일정 위험이 있습니다`:`배포 ${R.length}건 모두 일정대로 진행 중입니다`;
-  $("lede").textContent=`${nBad?`${R.filter(r=>r.risk==="bad").map(r=>r.name).join(", ")}은(는) 목표일을 넘길 것으로 예상됩니다. `:""}Jira 배포 task가 contains 관계로 묶은 CR epic ${linked.length}건의 진행을 추적합니다.`;
+  $("lede").textContent=`${nBad?`${R.filter(r=>r.risk==="bad").map(r=>r.name).join(", ")}은(는) 목표일을 넘길 것으로 예상됩니다. `:""}배포 task가 contains 관계로 묶은 CR epic ${linked.length}건의 진행을 추적합니다.`;
   const gl=R.filter(r=>r.sm&&!r.sm.missLast&&r.sm.runs[0].res==="pass").length;
   const K=[["어젯밤 smoke 통과 배포",`${gl}/${R.length}`,"",gl<R.length],["포함된 CR epic",linked.length,"건"],["전체 진행률",Math.round(dn/Math.max(tot,1)*100),"%"],["지연·위험 배포",nBad+nWarn,"건",nBad+nWarn>0],["미연결 CR epic",orphans.length,"건",orphans.length>0]];
   $("kpis").innerHTML=K.map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
@@ -534,7 +535,8 @@ function render(){
   const th=teams.map(t=>({t,v:D.throughput?.[t]||0})),tm=Math.max(...th.map(x=>x.v),1);
   $("thruRows").innerHTML=th.map(x=>`<div class="row"><span class="lb">${esc(x.t)}</span><div class="track"><span style="width:${x.v/tm*100}%;background:var(--s3)" data-tip="${esc(x.t)} 4주 완료 ${x.v}건"></span></div><span class="v">${x.v}</span></div>`).join("");
   const hot=wip.map(w=>({t:w.t,r:w.by.reduce((a,b)=>a+b,0)/Math.max(D.throughput?.[w.t]||1,1)})).sort((a,b)=>b.r-a.r)[0];
-  $("teamH").textContent=hot?`${hot.t} 팀의 WIP가 4주 처리량의 ${hot.r.toFixed(1)}배로 가장 높습니다`:"팀별 WIP와 처리량";
+  const idleT=wip.map(w=>({t:w.t,n:w.by.reduce((a,b)=>a+b,0)})).filter(w=>w.n&&!D.throughput?.[w.t]).sort((a,b)=>b.n-a.n);
+  $("teamH").textContent=idleT.length?`최근 4주 동안 CR을 완료하지 못한 팀이 ${idleT.length}곳입니다`:hot?`${hot.t} 팀의 WIP가 4주 처리량의 ${hot.r.toFixed(1)}배로 가장 높습니다`:"팀별 WIP와 처리량";
 
   const idle=D.epics.filter(e=>e.st<5&&e.idle>=7);
   const mism=R.flatMap(r=>r.dday<=21?r.es.filter(e=>e.st<=1).map(e=>({e,r})):[]);
@@ -558,6 +560,7 @@ function stories(e){
     return{key:`SWD-${num*10+i+1}`,title:STT[Math.round(i*(STT.length-1)/Math.max(n-1,1))],pt,st,done:st==="done"?pt:0}});
 }
 const SL={done:"완료",doing:"진행 중",todo:"할 일"};
+const kk=k=>/^https:/.test(D.urls?.[k]||"")?`<a class="kk" href="${esc(D.urls[k])}">${esc(k)}</a>`:`<span class="kk">${esc(k)}</span>`;
 let EXP=null;
 function renderTree(R){
   const risk=$("fRisk").value,q=$("fQ").value.trim().toLowerCase();
@@ -566,19 +569,19 @@ function renderTree(R){
   const tog=(k,has)=>has?`<button class="tg" data-x="${esc(k)}" aria-expanded="${EXP.has(k)}" aria-label="펼치기">▶</button>`:'<span class="sp"></span>';
   const ci=e=>`<span class="ci-${esc(e.ci)}">${e.ci==="pass"?"통과":e.ci==="fail"?"실패":"없음"}</span>`;
   const epicRows=(es,orph)=>es.map(e=>{const ss=stories(e),open=EXP.has(e.key);
-    let h=`<tr class="l1${orph?" orph":""}"><td><div class="item" style="padding-inline-start:30px">${tog(e.key,ss.length)}<span class="ty e">CR</span><span class="kk">${esc(e.key)}</span><span class="sm" title="${esc(e.title)}">${esc(e.title)}</span>${e.blk?'<span class="flag">차단</span>':""}${e.st<5&&e.age>14?'<span class="flag">정체</span>':""}${orph?'<span class="flag">미연결</span>':''}</div></td><td><span class="st"><i style="background:${SC[e.st]}"></i>${STAGES[e.st]}${e.st<5?` <span class="note">${e.age}일</span>`:""}</span></td><td>${esc(e.team)} · ${esc(e.asil)}</td><td>${pg(e.done,e.total)}</td><td></td><td>${ci(e)}</td></tr>`;
-    if(open)h+=ss.map(s=>`<tr class="l2"><td><div class="item" style="padding-inline-start:62px"><span class="sp"></span><span class="ty s">SW 개발</span><span class="kk">${esc(s.key)}</span><span class="sm">${esc(s.title)}</span></div></td><td><span class="sst ${esc(s.st)}">${SL[s.st]||esc(s.st)}</span></td><td></td><td class="n" style="text-align:start">${s.pt} pt</td><td></td><td></td></tr>`).join("");
+    let h=`<tr class="l1${orph?" orph":""}"><td><div class="item" style="padding-inline-start:30px">${tog(e.key,ss.length)}<span class="ty e">CR</span>${kk(e.key)}<span class="sm" title="${esc(e.title)}">${esc(e.title)}</span>${e.blk?'<span class="flag">차단</span>':""}${e.st<5&&e.age>14?'<span class="flag">정체</span>':""}${orph?'<span class="flag">미연결</span>':''}</div></td><td><span class="st"><i style="background:${SC[e.st]}"></i>${STAGES[e.st]}${e.st<5?` <span class="note">${e.age}일</span>`:""}</span></td><td>${esc(e.team)} · ${esc(e.asil)}</td><td>${pg(e.done,e.total)}</td><td></td><td>${ci(e)}</td></tr>`;
+    if(open)h+=ss.map(s=>`<tr class="l2"><td><div class="item" style="padding-inline-start:62px"><span class="sp"></span><span class="ty s">SW 개발</span>${kk(s.key)}<span class="sm">${esc(s.title)}</span></div></td><td><span class="sst ${esc(s.st)}">${SL[s.st]||esc(s.st)}</span></td><td></td><td class="n" style="text-align:start">${s.pt} pt</td><td></td><td></td></tr>`).join("");
     return h}).join("");
   const smokeRows=r=>{const sm=r.sm;if(!sm)return `<tr class="l1 miss"><td><div class="item" style="padding-inline-start:30px"><span class="sp"></span><span class="ty v">Smoke</span><span class="sm" style="max-width:none">smoketest epic이 연결되지 않았습니다</span><span class="flag">규칙 위반</span></div></td><td></td><td></td><td></td><td></td><td></td></tr>`;
     const l=sm.runs[0],open=EXP.has(sm.key);
-    let h=`<tr class="l1 smk"><td><div class="item" style="padding-inline-start:30px">${tog(sm.key,sm.runs.length)}<span class="ty v">Smoke</span><span class="kk">${esc(sm.key)}</span><span class="sm">Incremental smoketest</span>${sm.missLast?'<span class="flag">어젯밤 누락</span>':""}${sm.streak?`<span class="flag">${sm.streak}일 연속 실패</span>`:""}</div></td><td>${l?`<span class="sst ${esc(l.res)}">최근 ${l.res==="pass"?"통과":"실패"}</span>`:"–"}</td><td>통합검증 task ${sm.runs.length}건</td><td>${l?pg(l.passed,l.total):""}</td><td style="font-size:13px">7일 green ${sm.green}%</td><td>${strip(sm)}</td></tr>`;
-    if(open)h+=sm.runs.map(x=>`<tr class="l2"><td><div class="item" style="padding-inline-start:62px"><span class="sp"></span><span class="ty v">통합검증</span><span class="kk">${esc(x.key)}</span><span class="sm" title="${esc(x.cause||"")}">Nightly ${fd(pd(x.date)).slice(5)}${x.cause?" · "+esc(x.cause):""}</span></div></td><td><span class="sst ${esc(x.res)}">${x.res==="pass"?"통과":"실패"}</span></td><td>CR ${esc(x.crs)}건 · @${esc(x.cl)}</td><td>${pg(x.passed,x.total)}</td><td style="font-size:13px">${esc(x.dur)}시간</td><td></td></tr>`).join("");
+    let h=`<tr class="l1 smk"><td><div class="item" style="padding-inline-start:30px">${tog(sm.key,sm.runs.length)}<span class="ty v">Smoke</span>${kk(sm.key)}<span class="sm">Incremental smoketest</span>${sm.missLast?'<span class="flag">어젯밤 누락</span>':""}${sm.streak?`<span class="flag">${sm.streak}일 연속 실패</span>`:""}</div></td><td>${l?`<span class="sst ${esc(l.res)}">최근 ${l.res==="pass"?"통과":"실패"}</span>`:"–"}</td><td>통합검증 task ${sm.runs.length}건</td><td>${l?pg(l.passed,l.total):""}</td><td style="font-size:13px">7일 green ${sm.green}%</td><td>${strip(sm)}</td></tr>`;
+    if(open)h+=sm.runs.map(x=>`<tr class="l2"><td><div class="item" style="padding-inline-start:62px"><span class="sp"></span><span class="ty v">통합검증</span>${kk(x.key)}<span class="sm" title="${esc(x.cause||"")}">Nightly ${fd(pd(x.date)).slice(5)}${x.cause?" · "+esc(x.cause):""}</span></div></td><td><span class="sst ${esc(x.res)}">${x.res==="pass"?"통과":"실패"}</span></td><td>CR ${esc(x.crs)}건 · @${esc(x.cl)}</td><td>${pg(x.passed,x.total)}</td><td style="font-size:13px">${esc(x.dur)}시간</td><td></td></tr>`).join("");
     return h};
   let h=R.filter(r=>!risk||r.risk===risk).map(r=>{
     const es=r.es.filter(filt),hit=q&&`${r.key} ${r.name}`.toLowerCase().includes(q);
     if(!es.length&&!hit)return"";
     const list=es.length?es:r.es,open=EXP.has(r.key);
-    return `<tr class="l0"><td><div class="item">${tog(r.key,list.length)}<span class="ty d">배포</span><span class="kk">${esc(r.key)}</span><span class="sm">${esc(r.name)}</span><span class="note" style="font-weight:400">CR ${list.length}</span></div></td><td><span class="pill p-${r.risk}">${RL[r.risk]}</span></td><td>${esc(r.domain)}</td><td>${pg(r.dn,r.tot)}</td><td style="font-weight:400;font-size:13px;line-height:1.35">${fd(r.tg).slice(5)} (D${r.dday>=0?"-":"+"}${Math.abs(r.dday)})<br><span class="note">예상 ${fd(r.fc).slice(5)}</span></td><td>${strip(r.sm)}<span class="cisub">${r.es.some(e=>e.ci==="fail"&&e.st<5)?'<span class="ci-fail">빌드 실패 CR</span>':'<span class="ci-pass">빌드 통과</span>'}</span></td></tr>`+(open?smokeRows(r)+epicRows(list):"");
+    return `<tr class="l0"><td><div class="item">${tog(r.key,list.length)}<span class="ty d">배포</span>${kk(r.key)}<span class="sm">${esc(r.name)}</span><span class="note" style="font-weight:400">CR ${list.length}</span></div></td><td><span class="pill p-${r.risk}">${RL[r.risk]}</span></td><td>${esc(r.domain)}</td><td>${pg(r.dn,r.tot)}</td><td style="font-weight:400;font-size:13px;line-height:1.35">${fd(r.tg).slice(5)} (D${r.dday>=0?"-":"+"}${Math.abs(r.dday)})<br><span class="note">예상 ${fd(r.fc).slice(5)}</span></td><td>${strip(r.sm)}<span class="cisub">${r.es.some(e=>e.ci==="fail"&&e.st<5)?'<span class="ci-fail">빌드 실패 CR</span>':'<span class="ci-pass">빌드 통과</span>'}</span></td></tr>`+(open?smokeRows(r)+epicRows(list):"");
   }).join("");
   const orph=D.epics.filter(e=>!e.rel&&filt(e));
   if(orph.length&&!risk){const o=orph.reduce((a,e)=>[a[0]+e.done,a[1]+e.total],[0,0]);
@@ -670,12 +673,12 @@ $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.write
 addEventListener("claude:export",e=>e.detail.setRows("#rels",D.epics.map(x=>({"CR":x.key,"제목":x.title,"팀":x.team,"배포 task":x.rel||"미연결","단계":STAGES[x.st],"진행":`${x.done}/${x.total} pt`,"CI":x.ci,"체류 일수":x.age,"ASIL":x.asil}))));
 const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 const kst=iso=>{try{return new Date(iso).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",dateStyle:"medium",timeStyle:"short"})}catch{return iso}};
-Promise.all([getJ("data/jira.json"),getJ("data/catalog.json"),getJ("data/metrics.json")]).then(([j,c,m])=>{
+Promise.all([getJ("data/issues.json"),getJ("data/catalog.json"),getJ("data/metrics.json")]).then(([j,c,m])=>{
   SRC={jira:j.source,site:j.site,jgen:j.generated,cgen:c.generated};
-  D={asOf:j.asOf,releases:j.releases,epics:j.epics,catalog:{...c,modcr:j.modcr||{}},dora:m.dora,objectives:m.objectives,krs:m.krs,throughput:m.throughput};
+  D={asOf:j.asOf,releases:j.releases,epics:j.epics,catalog:{...c,modcr:j.modcr||{}},dora:m.dora,objectives:m.objectives,krs:m.krs,throughput:j.throughput||m.throughput,urls:j.urls||{}};
   ORIG=JSON.parse(JSON.stringify(D));
   const live=j.source==="jira";
-  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=live?`Jira 실데이터 · ${kst(j.generated)} 수집`:"Jira 미연결 · 샘플 데이터");
+  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=live?`Jira 실데이터 · ${kst(j.generated)} 수집`:`issue 폴더의 샘플 티켓 ${j.count}개 · ${kst(j.generated)} 수집`);
   document.querySelectorAll("[data-src=owners]").forEach(e=>e.textContent=`OWNERS 파일 ${c.modules.length}개 · ${kst(c.generated)} 수집`);
   fillTeams();setJson();render();route();
 }).catch(err=>{$("headline").textContent="데이터를 불러오지 못했습니다";$("lede").textContent=`${err.message}. 로컬에서는 site 폴더에서 python3 -m http.server 로 띄워 주세요.`});

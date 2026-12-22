@@ -28,12 +28,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Jira 수집 (시크릿이 없으면 샘플)
-        env:
-          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
-          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
-          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
-        run: python3 scripts/collect_jira.py
+      - name: issue 티켓 검사와 수집
+        run: python3 scripts/collect_issues.py
 
       - name: OWNERS 수집
         run: python3 scripts/collect_owners.py

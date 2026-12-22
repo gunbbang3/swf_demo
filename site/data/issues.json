@@ -1,0 +1,1679 @@
+{
+ "source": "issue",
+ "count": 158,
+ "fixed_as_of": true,
+ "generated": "2026-12-22T14:13:03+00:00",
+ "asOf": "2026-12-21",
+ "releases": [
+  {
+   "key": "DEP-412",
+   "name": "IVI 2027.02 OTA",
+   "domain": "Cockpit",
+   "target": "2027-02-06",
+   "vel": 6,
+   "smoke": {
+    "key": "SMK-412",
+    "runs": [
+     {
+      "key": "ITV-41201",
+      "date": "2026-12-09",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 1,
+      "cl": "50884",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41202",
+      "date": "2026-12-10",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 1,
+      "cl": "50925",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41203",
+      "date": "2026-12-11",
+      "res": "fail",
+      "passed": 122,
+      "total": 126,
+      "crs": 1,
+      "cl": "50966",
+      "dur": 3.7,
+      "cause": "HIL 벤치 예약 실패 (인프라)"
+     },
+     {
+      "key": "ITV-41204",
+      "date": "2026-12-12",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 2,
+      "cl": "51007",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41205",
+      "date": "2026-12-13",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 2,
+      "cl": "51048",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41206",
+      "date": "2026-12-14",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 2,
+      "cl": "51089",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41207",
+      "date": "2026-12-15",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 3,
+      "cl": "51130",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41208",
+      "date": "2026-12-16",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 3,
+      "cl": "51171",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41209",
+      "date": "2026-12-17",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 3,
+      "cl": "51212",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41210",
+      "date": "2026-12-18",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 4,
+      "cl": "51253",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41211",
+      "date": "2026-12-19",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 4,
+      "cl": "51294",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41212",
+      "date": "2026-12-20",
+      "res": "pass",
+      "passed": 126,
+      "total": 126,
+      "crs": 4,
+      "cl": "51335",
+      "dur": 3.7,
+      "cause": ""
+     }
+    ]
+   }
+  },
+  {
+   "key": "DEP-415",
+   "name": "ADAS HPC R3.1",
+   "domain": "ADAS",
+   "target": "2027-01-23",
+   "vel": 9,
+   "smoke": {
+    "key": "SMK-415",
+    "runs": [
+     {
+      "key": "ITV-41501",
+      "date": "2026-12-09",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 1,
+      "cl": "50905",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41502",
+      "date": "2026-12-10",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 1,
+      "cl": "50946",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41503",
+      "date": "2026-12-11",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 1,
+      "cl": "50987",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41504",
+      "date": "2026-12-12",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 2,
+      "cl": "51028",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41505",
+      "date": "2026-12-13",
+      "res": "fail",
+      "passed": 181,
+      "total": 184,
+      "crs": 3,
+      "cl": "51069",
+      "dur": 3.4,
+      "cause": "CR-1067 졸음 임계값 시나리오 회귀"
+     },
+     {
+      "key": "ITV-41506",
+      "date": "2026-12-14",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 2,
+      "cl": "51110",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41507",
+      "date": "2026-12-15",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 3,
+      "cl": "51151",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41508",
+      "date": "2026-12-16",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 3,
+      "cl": "51192",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41509",
+      "date": "2026-12-17",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 3,
+      "cl": "51233",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41510",
+      "date": "2026-12-18",
+      "res": "pass",
+      "passed": 184,
+      "total": 184,
+      "crs": 4,
+      "cl": "51274",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-41511",
+      "date": "2026-12-19",
+      "res": "fail",
+      "passed": 181,
+      "total": 184,
+      "crs": 4,
+      "cl": "51315",
+      "dur": 3.4,
+      "cause": "CR-1063 레이더 융합 타이밍 초과"
+     },
+     {
+      "key": "ITV-41512",
+      "date": "2026-12-20",
+      "res": "fail",
+      "passed": 180,
+      "total": 184,
+      "crs": 4,
+      "cl": "51356",
+      "dur": 3.7,
+      "cause": "CR-1063 레이더 융합 타이밍 초과"
+     }
+    ]
+   }
+  },
+  {
+   "key": "DEP-418",
+   "name": "Body ECU 2027.03",
+   "domain": "Body",
+   "target": "2027-03-13",
+   "vel": 4,
+   "smoke": null
+  },
+  {
+   "key": "DEP-420",
+   "name": "Gateway 보안 핫픽스",
+   "domain": "Connectivity",
+   "target": "2027-01-09",
+   "vel": 3,
+   "smoke": {
+    "key": "SMK-420",
+    "runs": [
+     {
+      "key": "ITV-42001",
+      "date": "2026-12-14",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 1,
+      "cl": "50940",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42002",
+      "date": "2026-12-15",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 1,
+      "cl": "50981",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42003",
+      "date": "2026-12-16",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 1,
+      "cl": "51022",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42004",
+      "date": "2026-12-17",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 2,
+      "cl": "51063",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42005",
+      "date": "2026-12-18",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 2,
+      "cl": "51104",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42006",
+      "date": "2026-12-19",
+      "res": "pass",
+      "passed": 64,
+      "total": 64,
+      "crs": 2,
+      "cl": "51145",
+      "dur": 3.7,
+      "cause": ""
+     }
+    ]
+   }
+  },
+  {
+   "key": "DEP-423",
+   "name": "SW Factory 툴체인 1.4",
+   "domain": "Platform",
+   "target": "2027-02-20",
+   "vel": 6,
+   "smoke": {
+    "key": "SMK-423",
+    "runs": [
+     {
+      "key": "ITV-42301",
+      "date": "2026-12-11",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 1,
+      "cl": "50961",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42302",
+      "date": "2026-12-12",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 1,
+      "cl": "51002",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42303",
+      "date": "2026-12-13",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 1,
+      "cl": "51043",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42304",
+      "date": "2026-12-14",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 2,
+      "cl": "51084",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42305",
+      "date": "2026-12-15",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 2,
+      "cl": "51125",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42306",
+      "date": "2026-12-16",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 2,
+      "cl": "51166",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42307",
+      "date": "2026-12-17",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 3,
+      "cl": "51207",
+      "dur": 3.1,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42308",
+      "date": "2026-12-18",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 3,
+      "cl": "51248",
+      "dur": 3.4,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42309",
+      "date": "2026-12-19",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 3,
+      "cl": "51289",
+      "dur": 3.7,
+      "cause": ""
+     },
+     {
+      "key": "ITV-42310",
+      "date": "2026-12-20",
+      "res": "pass",
+      "passed": 92,
+      "total": 92,
+      "crs": 4,
+      "cl": "51330",
+      "dur": 3.1,
+      "cause": ""
+     }
+    ]
+   }
+  }
+ ],
+ "epics": [
+  {
+   "key": "CR-1021",
+   "title": "내비게이션 경로 재탐색 지연 개선",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 5,
+   "done": 21,
+   "total": 21,
+   "age": 0,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10211",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10212",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10213",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10214",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    }
+   ]
+  },
+  {
+   "key": "CR-1034",
+   "title": "음성 비서 웨이크워드 다국어",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 3,
+   "done": 18,
+   "total": 26,
+   "age": 6,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10341",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10342",
+     "title": "아키텍처·인터페이스 설계 (SWE.2)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10343",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10344",
+     "title": "통합 테스트 (SWE.5)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10345",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1040",
+   "title": "미디어 앱 블루투스 메타데이터",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 2,
+   "done": 9,
+   "total": 20,
+   "age": 19,
+   "idle": 9,
+   "ci": "fail",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10401",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10402",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10403",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 6,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10404",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1046",
+   "title": "OTA 차등 패키지 서명 검증",
+   "team": "Connectivity",
+   "rel": "DEP-412",
+   "st": 4,
+   "done": 14,
+   "total": 16,
+   "age": 4,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "B",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10461",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 7,
+     "st": "done",
+     "done": 7
+    },
+    {
+     "key": "SWD-10462",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 7,
+     "st": "done",
+     "done": 7
+    },
+    {
+     "key": "SWD-10463",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 2,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1052",
+   "title": "클러스터 테마 동기화",
+   "team": "IVI",
+   "rel": "DEP-412",
+   "st": 1,
+   "done": 0,
+   "total": 13,
+   "age": 11,
+   "idle": 5,
+   "ci": "none",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10521",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10522",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10523",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1060",
+   "title": "차선 유지 보조 곡률 보정",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 4,
+   "done": 30,
+   "total": 34,
+   "age": 5,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "D",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10601",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10602",
+     "title": "아키텍처·인터페이스 설계 (SWE.2)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10603",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10604",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10605",
+     "title": "통합 테스트 (SWE.5)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10606",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1063",
+   "title": "전방 레이더 융합 지연 감소",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 2,
+   "done": 22,
+   "total": 48,
+   "age": 24,
+   "idle": 3,
+   "ci": "fail",
+   "asil": "D",
+   "blk": "레이더 벤더 SDK 2.3 대기",
+   "tasks": [
+    {
+     "key": "SWD-10631",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 8,
+     "st": "done",
+     "done": 8
+    },
+    {
+     "key": "SWD-10632",
+     "title": "아키텍처·인터페이스 설계 (SWE.2)",
+     "pt": 7,
+     "st": "done",
+     "done": 7
+    },
+    {
+     "key": "SWD-10633",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 7,
+     "st": "done",
+     "done": 7
+    },
+    {
+     "key": "SWD-10634",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 9,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10635",
+     "title": "통합 테스트 (SWE.5)",
+     "pt": 9,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10636",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 8,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1067",
+   "title": "운전자 모니터링 졸음 임계값",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 3,
+   "done": 17,
+   "total": 21,
+   "age": 8,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "B",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10671",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10672",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10673",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10674",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1071",
+   "title": "주차 보조 초음파 필터",
+   "team": "ADAS",
+   "rel": "DEP-415",
+   "st": 5,
+   "done": 13,
+   "total": 13,
+   "age": 0,
+   "idle": 6,
+   "ci": "pass",
+   "asil": "B",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10711",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10712",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10713",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    }
+   ]
+  },
+  {
+   "key": "CR-1074",
+   "title": "HPC 부팅 시간 단축",
+   "team": "플랫폼",
+   "rel": "DEP-415",
+   "st": 2,
+   "done": 8,
+   "total": 24,
+   "age": 16,
+   "idle": 4,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10741",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10742",
+     "title": "아키텍처·인터페이스 설계 (SWE.2)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10743",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10744",
+     "title": "통합 테스트 (SWE.5)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10745",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1080",
+   "title": "도어 모듈 저전력 모드",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 2,
+   "done": 6,
+   "total": 18,
+   "age": 9,
+   "idle": 3,
+   "ci": "pass",
+   "asil": "A",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10801",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10802",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10803",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10804",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1083",
+   "title": "실내 조명 시나리오 확장",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 1,
+   "done": 0,
+   "total": 10,
+   "age": 5,
+   "idle": 5,
+   "ci": "none",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10831",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10832",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1085",
+   "title": "선루프 끼임 방지 로직 개선",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 3,
+   "done": 11,
+   "total": 14,
+   "age": 3,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "B",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10851",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10852",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10853",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 3,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1088",
+   "title": "시트 메모리 프로필 연동",
+   "team": "Body",
+   "rel": "DEP-418",
+   "st": 0,
+   "done": 0,
+   "total": 15,
+   "age": 12,
+   "idle": 12,
+   "ci": "none",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10881",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10882",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-10883",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1090",
+   "title": "TLS 1.3 전환 및 인증서 교체",
+   "team": "Connectivity",
+   "rel": "DEP-420",
+   "st": 3,
+   "done": 10,
+   "total": 13,
+   "age": 2,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10901",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10902",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-10903",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 3,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1092",
+   "title": "CAN 게이트웨이 필터 규칙 보완",
+   "team": "Connectivity",
+   "rel": "DEP-420",
+   "st": 2,
+   "done": 4,
+   "total": 11,
+   "age": 15,
+   "idle": 8,
+   "ci": "fail",
+   "asil": "C",
+   "blk": "보안팀 위협 분석 회신 대기",
+   "tasks": [
+    {
+     "key": "SWD-10921",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10922",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 7,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1095",
+   "title": "Bazel 원격 캐시 샤딩",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 4,
+   "done": 19,
+   "total": 21,
+   "age": 3,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10951",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 7,
+     "st": "done",
+     "done": 7
+    },
+    {
+     "key": "SWD-10952",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10953",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10954",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 2,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1097",
+   "title": "Buildkite 동적 파이프라인 분할",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 3,
+   "done": 12,
+   "total": 16,
+   "age": 4,
+   "idle": 0,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10971",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10972",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-10973",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1099",
+   "title": "Swarm 리뷰 추적성 체크 자동화",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 2,
+   "done": 7,
+   "total": 18,
+   "age": 7,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-10991",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    },
+    {
+     "key": "SWD-10992",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 3,
+     "st": "done",
+     "done": 3
+    },
+    {
+     "key": "SWD-10993",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 6,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-10994",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1101",
+   "title": "SBOM CycloneDX 자동 생성",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 5,
+   "done": 14,
+   "total": 14,
+   "age": 0,
+   "idle": 3,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-11011",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-11012",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-11013",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "done",
+     "done": 4
+    }
+   ]
+  },
+  {
+   "key": "CR-1104",
+   "title": "vECU 기반 SIL 회귀 세트",
+   "team": "플랫폼",
+   "rel": "DEP-423",
+   "st": 1,
+   "done": 2,
+   "total": 20,
+   "age": 10,
+   "idle": 6,
+   "ci": "none",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-11041",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 2,
+     "st": "done",
+     "done": 2
+    },
+    {
+     "key": "SWD-11042",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-11043",
+     "title": "단위 검증 (SWE.4)",
+     "pt": 6,
+     "st": "todo",
+     "done": 0
+    },
+    {
+     "key": "SWD-11044",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 6,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1108",
+   "title": "후측방 경고 오탐 감소",
+   "team": "ADAS",
+   "rel": null,
+   "st": 2,
+   "done": 5,
+   "total": 16,
+   "age": 6,
+   "idle": 2,
+   "ci": "pass",
+   "asil": "B",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-11081",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 5,
+     "st": "done",
+     "done": 5
+    },
+    {
+     "key": "SWD-11082",
+     "title": "상세 설계 및 구현 (SWE.3)",
+     "pt": 6,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-11083",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 5,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1110",
+   "title": "차량 로그 업로드 압축",
+   "team": "Connectivity",
+   "rel": null,
+   "st": 1,
+   "done": 0,
+   "total": 8,
+   "age": 9,
+   "idle": 9,
+   "ci": "none",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-11101",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 4,
+     "st": "doing",
+     "done": 0
+    },
+    {
+     "key": "SWD-11102",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 4,
+     "st": "todo",
+     "done": 0
+    }
+   ]
+  },
+  {
+   "key": "CR-1113",
+   "title": "Perforce 스트림 권한 정리",
+   "team": "플랫폼",
+   "rel": null,
+   "st": 3,
+   "done": 6,
+   "total": 8,
+   "age": 2,
+   "idle": 1,
+   "ci": "pass",
+   "asil": "QM",
+   "blk": null,
+   "tasks": [
+    {
+     "key": "SWD-11131",
+     "title": "요구사항 분석 (SWE.1)",
+     "pt": 6,
+     "st": "done",
+     "done": 6
+    },
+    {
+     "key": "SWD-11132",
+     "title": "적격성 검증·추적성 갱신 (SWE.6)",
+     "pt": 2,
+     "st": "doing",
+     "done": 0
+    }
+   ]
+  }
+ ],
+ "throughput": {
+  "IVI": 1,
+  "Connectivity": 0,
+  "ADAS": 1,
+  "플랫폼": 1,
+  "Body": 0
+ },
+ "modcr": {
+  "CR-1021": "//ivi/navigation",
+  "CR-1034": "//ivi/voice",
+  "CR-1040": "//ivi/media",
+  "CR-1046": "//conn/ota_client",
+  "CR-1052": "//ivi/cluster_theme",
+  "CR-1060": "//adas/lane_keep",
+  "CR-1063": "//adas/radar_fusion",
+  "CR-1067": "//adas/dms",
+  "CR-1071": "//adas/parking",
+  "CR-1074": "//sil/vecu",
+  "CR-1080": "//body/door",
+  "CR-1083": "//body/lighting",
+  "CR-1085": "//body/sunroof",
+  "CR-1088": "//body/seat",
+  "CR-1090": "//conn/gateway_fw",
+  "CR-1092": "//conn/gateway_fw",
+  "CR-1095": "//tools/bazel_rules",
+  "CR-1097": "//tools/buildkite",
+  "CR-1099": "//tools/traceability",
+  "CR-1101": "//tools/sbom",
+  "CR-1104": "//sil/vecu",
+  "CR-1108": "//adas/radar_fusion",
+  "CR-1110": "//conn/log_uploader",
+  "CR-1113": "//tools/bazel_rules"
+ },
+ "urls": {
+  "CR-1021": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1021.md",
+  "CR-1034": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1034.md",
+  "CR-1040": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1040.md",
+  "CR-1046": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1046.md",
+  "CR-1052": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1052.md",
+  "CR-1060": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1060.md",
+  "CR-1063": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1063.md",
+  "CR-1067": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1067.md",
+  "CR-1071": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1071.md",
+  "CR-1074": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1074.md",
+  "CR-1080": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1080.md",
+  "CR-1083": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1083.md",
+  "CR-1085": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1085.md",
+  "CR-1088": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1088.md",
+  "CR-1090": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1090.md",
+  "CR-1092": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1092.md",
+  "CR-1095": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1095.md",
+  "CR-1097": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1097.md",
+  "CR-1099": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1099.md",
+  "CR-1101": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1101.md",
+  "CR-1104": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1104.md",
+  "CR-1108": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1108.md",
+  "CR-1110": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1110.md",
+  "CR-1113": "https://github.com/gunbbang3/swf_demo/blob/main/issue/cr/CR-1113.md",
+  "DEP-412": "https://github.com/gunbbang3/swf_demo/blob/main/issue/deployment/DEP-412.md",
+  "DEP-415": "https://github.com/gunbbang3/swf_demo/blob/main/issue/deployment/DEP-415.md",
+  "DEP-418": "https://github.com/gunbbang3/swf_demo/blob/main/issue/deployment/DEP-418.md",
+  "DEP-420": "https://github.com/gunbbang3/swf_demo/blob/main/issue/deployment/DEP-420.md",
+  "DEP-423": "https://github.com/gunbbang3/swf_demo/blob/main/issue/deployment/DEP-423.md",
+  "ITV-41201": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41201.md",
+  "ITV-41202": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41202.md",
+  "ITV-41203": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41203.md",
+  "ITV-41204": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41204.md",
+  "ITV-41205": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41205.md",
+  "ITV-41206": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41206.md",
+  "ITV-41207": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41207.md",
+  "ITV-41208": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41208.md",
+  "ITV-41209": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41209.md",
+  "ITV-41210": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41210.md",
+  "ITV-41211": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41211.md",
+  "ITV-41212": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41212.md",
+  "ITV-41501": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41501.md",
+  "ITV-41502": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41502.md",
+  "ITV-41503": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41503.md",
+  "ITV-41504": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41504.md",
+  "ITV-41505": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41505.md",
+  "ITV-41506": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41506.md",
+  "ITV-41507": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41507.md",
+  "ITV-41508": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41508.md",
+  "ITV-41509": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41509.md",
+  "ITV-41510": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41510.md",
+  "ITV-41511": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41511.md",
+  "ITV-41512": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-41512.md",
+  "ITV-42001": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42001.md",
+  "ITV-42002": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42002.md",
+  "ITV-42003": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42003.md",
+  "ITV-42004": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42004.md",
+  "ITV-42005": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42005.md",
+  "ITV-42006": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42006.md",
+  "ITV-42301": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42301.md",
+  "ITV-42302": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42302.md",
+  "ITV-42303": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42303.md",
+  "ITV-42304": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42304.md",
+  "ITV-42305": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42305.md",
+  "ITV-42306": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42306.md",
+  "ITV-42307": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42307.md",
+  "ITV-42308": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42308.md",
+  "ITV-42309": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42309.md",
+  "ITV-42310": "https://github.com/gunbbang3/swf_demo/blob/main/issue/integration/ITV-42310.md",
+  "SMK-412": "https://github.com/gunbbang3/swf_demo/blob/main/issue/smoketest/SMK-412.md",
+  "SMK-415": "https://github.com/gunbbang3/swf_demo/blob/main/issue/smoketest/SMK-415.md",
+  "SMK-420": "https://github.com/gunbbang3/swf_demo/blob/main/issue/smoketest/SMK-420.md",
+  "SMK-423": "https://github.com/gunbbang3/swf_demo/blob/main/issue/smoketest/SMK-423.md",
+  "SWD-10211": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10211.md",
+  "SWD-10212": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10212.md",
+  "SWD-10213": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10213.md",
+  "SWD-10214": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10214.md",
+  "SWD-10341": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10341.md",
+  "SWD-10342": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10342.md",
+  "SWD-10343": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10343.md",
+  "SWD-10344": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10344.md",
+  "SWD-10345": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10345.md",
+  "SWD-10401": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10401.md",
+  "SWD-10402": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10402.md",
+  "SWD-10403": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10403.md",
+  "SWD-10404": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10404.md",
+  "SWD-10461": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10461.md",
+  "SWD-10462": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10462.md",
+  "SWD-10463": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10463.md",
+  "SWD-10521": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10521.md",
+  "SWD-10522": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10522.md",
+  "SWD-10523": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10523.md",
+  "SWD-10601": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10601.md",
+  "SWD-10602": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10602.md",
+  "SWD-10603": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10603.md",
+  "SWD-10604": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10604.md",
+  "SWD-10605": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10605.md",
+  "SWD-10606": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10606.md",
+  "SWD-10631": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10631.md",
+  "SWD-10632": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10632.md",
+  "SWD-10633": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10633.md",
+  "SWD-10634": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10634.md",
+  "SWD-10635": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10635.md",
+  "SWD-10636": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10636.md",
+  "SWD-10671": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10671.md",
+  "SWD-10672": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10672.md",
+  "SWD-10673": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10673.md",
+  "SWD-10674": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10674.md",
+  "SWD-10711": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10711.md",
+  "SWD-10712": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10712.md",
+  "SWD-10713": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10713.md",
+  "SWD-10741": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10741.md",
+  "SWD-10742": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10742.md",
+  "SWD-10743": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10743.md",
+  "SWD-10744": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10744.md",
+  "SWD-10745": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10745.md",
+  "SWD-10801": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10801.md",
+  "SWD-10802": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10802.md",
+  "SWD-10803": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10803.md",
+  "SWD-10804": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10804.md",
+  "SWD-10831": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10831.md",
+  "SWD-10832": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10832.md",
+  "SWD-10851": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10851.md",
+  "SWD-10852": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10852.md",
+  "SWD-10853": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10853.md",
+  "SWD-10881": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10881.md",
+  "SWD-10882": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10882.md",
+  "SWD-10883": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10883.md",
+  "SWD-10901": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10901.md",
+  "SWD-10902": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10902.md",
+  "SWD-10903": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10903.md",
+  "SWD-10921": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10921.md",
+  "SWD-10922": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10922.md",
+  "SWD-10951": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10951.md",
+  "SWD-10952": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10952.md",
+  "SWD-10953": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10953.md",
+  "SWD-10954": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10954.md",
+  "SWD-10971": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10971.md",
+  "SWD-10972": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10972.md",
+  "SWD-10973": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10973.md",
+  "SWD-10991": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10991.md",
+  "SWD-10992": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10992.md",
+  "SWD-10993": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10993.md",
+  "SWD-10994": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-10994.md",
+  "SWD-11011": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11011.md",
+  "SWD-11012": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11012.md",
+  "SWD-11013": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11013.md",
+  "SWD-11041": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11041.md",
+  "SWD-11042": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11042.md",
+  "SWD-11043": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11043.md",
+  "SWD-11044": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11044.md",
+  "SWD-11081": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11081.md",
+  "SWD-11082": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11082.md",
+  "SWD-11083": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11083.md",
+  "SWD-11101": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11101.md",
+  "SWD-11102": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11102.md",
+  "SWD-11131": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11131.md",
+  "SWD-11132": "https://github.com/gunbbang3/swf_demo/blob/main/issue/sw-dev/SWD-11132.md"
+ }
+}

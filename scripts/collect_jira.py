@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Jira Cloud에서 배포 task 계층을 읽어 대시보드용 jira.json을 만든다.
+"""Jira Cloud에서 배포 task 계층을 읽어 대시보드용 issues.json을 만든다.
+
+지금은 쓰지 않는다. issue/ 폴더가 Jira를 대신하며(scripts/collect_issues.py),
+Jira를 연결할 때 워크플로에서 이 스크립트로 바꾼다. 출력 형식은 같다.
 
 계층:
   배포 task --contains--> CR epic      --parent--> SW 개발 task
@@ -9,7 +12,6 @@
   JIRA_BASE_URL   예: https://your-site.atlassian.net
   JIRA_EMAIL      API 토큰 소유자 이메일
   JIRA_API_TOKEN  https://id.atlassian.com/manage-profile/security/api-tokens
-환경 변수가 없으면 --sample 로 seed/sample.json을 그대로 내보낸다.
 """
 import argparse, base64, datetime as dt, json, os, re, sys, urllib.request, urllib.error
 
@@ -82,18 +84,13 @@ def pdate(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config/jira.json")
-    ap.add_argument("--out", default="site/data/jira.json")
-    ap.add_argument("--sample", action="store_true", help="Jira 없이 seed/sample.json을 내보냄")
+    ap.add_argument("--out", default="site/data/issues.json")
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     env = {k: os.environ.get(k) for k in ("JIRA_BASE_URL", "JIRA_EMAIL", "JIRA_API_TOKEN")}
-    if a.sample or not all(env.values()):
-        s = json.load(open("seed/sample.json", encoding="utf-8"))
-        out = {"source": "sample", "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-               "asOf": s["asOf"], "releases": s["releases"], "epics": s["epics"], "modcr": s["catalog"]["modcr"]}
-        json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("jira: JIRA_* 환경 변수가 없어 샘플 데이터를 썼습니다", file=sys.stderr)
-        return
+    missing = [k for k, v in env.items() if not v]
+    if missing:
+        sys.exit("환경 변수가 없습니다: " + ", ".join(missing))
 
     C = json.load(open(a.config, encoding="utf-8"))
     P, SBS = C["label_prefix"], C["stage_by_status"]
