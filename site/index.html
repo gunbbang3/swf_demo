@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--f);lette
 .band.g{background:var(--band)}
 .in{max-width:1240px;margin:0 auto}
 h1,h2,h3{margin:0;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:700}
 h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700}
 h3{font-size:19px;font-weight:600}
 p{margin:0}
@@ -253,14 +253,14 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 <aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><a href="#model" data-t="model"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h6M5 7v6M7 15h6M3 3h4v4H3zM13 3h4v4h-4zM3 13h4v4H3zM13 13h4v4h-4z"/></svg>데이터 모델</a></nav></aside>
 <div class="shade" id="shade"></div>
 <header class="top"><button class="ghost" id="menu" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></svg></button><nav class="tabs" id="lus" aria-label="제품 라인업" hidden></nav></header>
+<p class="note" id="fatal" role="alert" style="color:var(--bad);padding:12px max(4vw,16px)" hidden></p>
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.11 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.12 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 이슈 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
-  <h1 id="headline" style="margin-top:8px">배포 진행 현황</h1>
-  <p class="sub" id="lede">배포 task가 contains 관계로 묶은 CR epic의 진행 상태를 한곳에서 봅니다.</p>
+  <h1 style="margin-top:8px">프로젝트 진행</h1>
   <div class="kpis" id="kpis"></div>
   <div class="filters">
     <select id="fTeam" aria-label="팀"></select>
@@ -286,7 +286,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div></section>
 
 <section class="band" id="flow"><div class="in">
-  <h2 id="flowH">CR 흐름과 정체</h2>
+  <h2>CR 흐름과 정체</h2>
   <p class="sub">단계별 CR 수와, 진행 중인 CR이 현재 단계에 머문 날수입니다. 빨간 선은 단계별 정체 기준(14일)입니다.</p>
   <div class="grid2">
     <div class="card"><h3>단계별 CR epic 수</h3><p class="note">완료 제외, 필터 적용</p><div class="rows" id="stageRows"></div></div>
@@ -295,7 +295,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div></section>
 
 <section class="band g" id="teams"><div class="in">
-  <h2 id="teamH">팀별 WIP와 처리량</h2>
+  <h2>팀별 WIP와 처리량</h2>
   <p class="sub">팀이 동시에 들고 있는 CR(WIP)과 최근 4주간 완료한 CR 수입니다. WIP가 처리량보다 크게 많으면 리드타임이 늘어납니다.</p>
   <div class="grid2">
     <div class="card"><h3>진행 중 CR, 단계별</h3><div class="legend" id="legend2"></div><div class="rows" id="teamRows"></div></div>
@@ -304,7 +304,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div></section>
 
 <section class="band" id="hygiene"><div class="in">
-  <h2 id="hygH">관측을 가리는 데이터 문제</h2>
+  <h2>관측을 가리는 데이터 문제</h2>
   <p class="sub">연결이 빠지거나 상태가 갱신되지 않은 티켓은 대시보드에 보이지 않는 위험이 됩니다. 매일 0건을 목표로 정리합니다.</p>
   <div class="hyg" id="hyg"></div>
 </div></section>
@@ -312,9 +312,8 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.11 · <span id="qSrc"></span></p>
-  <h1 id="qH" style="margin-top:8px">SW 품질</h1>
-  <p class="sub" id="qL"></p>
+  <p class="note">v0.8.12 · <span id="qSrc"></span></p>
+  <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
   <div class="filters">
     <select id="qDom" aria-label="도메인"></select>
@@ -329,7 +328,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   <p class="note" style="margin-top:12px">커버리지 막대의 세로선이 게이트 기준입니다. 세로선이 없으면 그 등급에서는 참고용입니다.</p>
 </div></section>
 <section class="band"><div class="in">
-  <h2 id="qSaH">정적분석</h2>
+  <h2>정적분석</h2>
   <p class="sub">MISRA C:2012 분류를 씁니다. 승인된 deviation은 위반 수에서 빼고, 검토 중인 deviation은 승인될 때까지 위반으로 셉니다.</p>
   <div class="grid2">
     <div class="card"><h3>미해결 위반 추이</h3><p class="note">Mandatory + Required, 최근 28일</p><div class="qch" id="qC1"></div></div>
@@ -339,15 +338,14 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   </div>
 </div></section>
 <section class="band g"><div class="in">
-  <h2 id="qUtH">단위테스트</h2>
-  <p class="sub" id="qUtL"></p>
+  <h2>단위테스트</h2>
   <div class="grid2">
     <div class="card"><h3>밤마다 실패한 테스트 수</h3><p class="note">최근 28일</p><div class="qch" id="qC2"></div></div>
     <div class="card"><h3>지금 실패하는 테스트</h3><p class="note">연속 일수는 모듈에 실패가 이어진 기간입니다</p><ul class="ql" id="qFail" style="margin-top:10px"></ul></div>
   </div>
 </div></section>
 <section class="band"><div class="in">
-  <h2 id="qCvH">커버리지</h2>
+  <h2>커버리지</h2>
   <p class="sub">측정한 모듈의 줄, 분기, 조건을 모두 합산한 비율입니다. MC/DC는 측정하는 모듈만 포함합니다.</p>
   <div class="grid2">
     <div class="card"><h3>커버리지 추이</h3><p class="note">최근 28일</p><div class="legend" id="qLg" style="margin-top:10px"></div><div class="qch" id="qC3"></div></div>
@@ -371,18 +369,17 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.11 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
-  <h1 id="insH" style="margin-top:8px">거시 인사이트</h1>
-  <p class="sub" id="insL"></p>
+  <p class="note">v0.8.12 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
-  <h2 id="doraH">DORA 지표</h2>
+  <h2>DORA 지표</h2>
   <p class="sub">변경이 trunk에서 릴리스 후보까지 얼마나 빠르고 안정적으로 흐르는지 봅니다. 등급은 DORA 2023 보고서의 성과 구간을 대략 적용했습니다.</p>
   <div class="dora" id="dora"></div>
   <p class="note" style="margin-top:14px">여기서 배포는 차량 배포가 아니라 Buildkite가 만든 릴리스 후보(RC) 기준입니다. 차량 OTA까지 보려면 배포 task 완료 시점으로 바꿉니다.</p>
 </div></section>
 <section class="band"><div class="in">
-  <h2 id="okrH">OKR 진척</h2>
+  <h2>OKR 진척</h2>
   <p class="sub">SW Factory OKR v0.8.1의 4개 Objective와 13개 KR입니다. 진척률은 베이스라인에서 목표까지 이동한 비율입니다. O1~O3은 Phase 0–1 집중, O4는 건강 지표입니다. OKR은 SW Factory 전체 목표라 두 제품 라인업에 똑같이 표시합니다.</p>
   <div class="objs" id="objs"></div>
   <div id="krs"></div>
@@ -391,9 +388,8 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.11 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
-  <h1 id="catH" style="margin-top:8px">SW 카탈로그</h1>
-  <p class="sub" id="catL">trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다.</p>
+  <p class="note">v0.8.12 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
     <select id="cDom" aria-label="도메인"></select>
@@ -407,7 +403,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   <div class="card" style="margin-top:24px;padding:8px 20px"><div class="scroll"><table class="stack" id="catT"><thead><tr><th>모듈</th><th>도메인 · 팀</th><th>Owner</th><th>ASIL</th><th>30일 CL</th><th>진행 중 CR</th></tr></thead><tbody id="catB"></tbody></table></div></div>
 </div></section>
 <section class="band"><div class="in">
-  <h2 id="pplH">사람별 담당</h2>
+  <h2>사람별 담당</h2>
   <p class="sub">한 사람에게 모듈이 몰리거나, 최근 CL이 없는 사람이 owner로 남아 있으면 리뷰와 승인이 막힙니다.</p>
   <div class="card" style="margin-top:24px"><div class="rows" id="ppl"></div></div>
   <div class="hyg" id="catHyg"></div>
@@ -527,7 +523,7 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.11 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.12 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
@@ -609,10 +605,8 @@ function render(){
   const nBad=R.filter(r=>r.risk==="bad").length,nWarn=R.filter(r=>r.risk==="warn").length;
   const orphans=D.epics.filter(e=>!e.rel);
   const linked=D.epics.filter(e=>e.rel);
-  const open=E.filter(e=>e.st<5),stale=open.filter(e=>e.age>14);
+  const open=E.filter(e=>e.st<5);
   const tot=linked.reduce((s,e)=>s+e.total,0),dn=linked.reduce((s,e)=>s+e.done,0);
-  $("headline").textContent=nBad||nWarn?`배포 ${R.length}건 중 ${nBad+nWarn}건에 일정 위험이 있습니다`:`배포 ${R.length}건 모두 일정대로 진행 중입니다`;
-  $("lede").textContent=`${nBad?`${R.filter(r=>r.risk==="bad").map(r=>r.name).join(", ")}은(는) 목표일을 넘길 것으로 예상됩니다. `:""}배포 task가 contains 관계로 묶은 CR epic ${linked.length}건의 진행을 추적합니다.`;
   const gl=R.filter(r=>r.sm&&!r.sm.missLast&&r.sm.runs[0].res==="pass").length;
   const K=[["어젯밤 smoke 통과 배포",`${gl}/${R.length}`,"",gl<R.length],["포함된 CR epic",linked.length,"건"],["전체 진행률",Math.round(dn/Math.max(tot,1)*100),"%"],["지연·위험 배포",nBad+nWarn,"건",nBad+nWarn>0],["미연결 CR epic",orphans.length,"건",orphans.length>0]];
   $("kpis").innerHTML=K.map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
@@ -636,7 +630,6 @@ function render(){
   $("stageRows").innerHTML=cnt.map((c,i)=>`<div class="row"><span class="lb">${STAGES[i]}</span><div class="track"><span style="width:${c/mx*100}%;background:${SC[i]}" data-tip="${STAGES[i]} ${c}건"></span></div><span class="v">${c}</span></div>`).join("");
   const ag=[...open].sort((a,b)=>b.age-a.age).slice(0,8),am=Math.max(30,...ag.map(e=>e.age));
   $("agingRows").innerHTML=ag.map(e=>`<div class="row"><span class="lb" title="${esc(e.title)}">${esc(e.key)}</span><div class="track"><span style="width:${e.age/am*100}%;background:${e.age>14?"var(--bad)":"var(--s3)"}" data-tip="${esc(e.key)} ${esc(e.title)} · ${STAGES[e.st]} ${e.age}일"></span><i class="lim" style="left:${14/am*100}%"></i></div><span class="v">${e.age}일</span></div>`).join("")||'<p class="note">진행 중 CR이 없습니다</p>';
-  $("flowH").textContent=stale.length?`진행 중 CR ${open.length}건 중 ${stale.length}건이 14일 넘게 정체돼 있습니다`:`진행 중 CR ${open.length}건, 정체 없음`;
 
   const teams=[...new Set(D.epics.map(e=>e.team))];
   const wip=teams.map(t=>({t,by:STAGES.slice(0,5).map((s,i)=>E.filter(e=>e.team===t&&e.st===i).length)}));
@@ -644,9 +637,6 @@ function render(){
   $("teamRows").innerHTML=wip.map(w=>{const s=w.by.reduce((a,b)=>a+b,0);return `<div class="row"><span class="lb">${esc(w.t)}</span><div style="width:${s/wm*100}%"><div class="stack2">${w.by.map((c,i)=>c?`<span style="flex:${c};background:${SC[i]}" data-tip="${esc(w.t)} · ${STAGES[i]} ${c}건"></span>`:"").join("")}</div></div><span class="v">${s}</span></div>`}).join("");
   const th=teams.map(t=>({t,v:thru(t)})),tm=Math.max(...th.map(x=>x.v),1);
   $("thruRows").innerHTML=th.map(x=>`<div class="row"><span class="lb">${esc(x.t)}</span><div class="track"><span style="width:${x.v/tm*100}%;background:var(--s3)" data-tip="${esc(x.t)} 4주 완료 ${x.v}건"></span></div><span class="v">${x.v}</span></div>`).join("");
-  const hot=wip.map(w=>({t:w.t,r:w.by.reduce((a,b)=>a+b,0)/Math.max(thru(w.t),1)})).sort((a,b)=>b.r-a.r)[0];
-  const idleT=wip.map(w=>({t:w.t,n:w.by.reduce((a,b)=>a+b,0)})).filter(w=>w.n&&!thru(w.t)).sort((a,b)=>b.n-a.n);
-  $("teamH").textContent=idleT.length?`최근 4주 동안 CR을 완료하지 못한 팀이 ${idleT.length}곳입니다`:hot?`${hot.t} 팀의 WIP가 4주 처리량의 ${hot.r.toFixed(1)}배로 가장 높습니다`:"팀별 WIP와 처리량";
 
   const idle=D.epics.filter(e=>e.st<5&&e.idle>=7);
   const mism=R.flatMap(r=>r.dday<=21?r.es.filter(e=>e.st<=1).map(e=>({e,r})):[]);
@@ -656,8 +646,6 @@ function render(){
     ["배포 task에 연결되지 않은 CR epic",orphans.map(e=>[e.key,`${e.team} · ${STAGES[e.st]}`]),"contains 링크가 없으면 어느 배포에도 집계되지 않습니다."],
     ["7일 넘게 갱신되지 않은 진행 중 CR",idle.map(e=>[e.key,`${e.idle}일 · ${e.team}`]),"상태가 실제와 다를 가능성이 큽니다."],
     ["목표 3주 이내인데 착수 전인 CR",mism.map(x=>[x.e.key,`${x.r.key} · D-${x.r.dday}`]),"배포 범위에서 빼거나 일정을 재조정할 후보입니다."]];
-  const hn=H.reduce((s,h)=>s+h[1].length,0);
-  $("hygH").textContent=hn?`관측을 가리는 데이터 문제 ${hn}건`:"데이터 문제 없음";
   $("hyg").innerHTML=H.map(h=>`<div class="card"><div class="big" style="color:${h[1].length?"var(--bad)":"var(--ok)"}">${h[1].length}</div><h3 style="margin-top:8px">${h[0]}</h3><p class="note">${h[2]}</p><ul>${h[1].map(x=>`<li><span>${esc(x[0])}</span><span>${esc(x[1])}</span></li>`).join("")}</ul></div>`).join("");
 }
 
@@ -720,19 +708,11 @@ function renderInsights(){
   const ks=Object.keys(D.dora),tiers=ks.map(k=>tierOf(k,D.dora[k].s.at(-1)));
   $("dora").innerHTML=ks.map((k,j)=>{const m=D.dora[k],a=m.s[0],b=m.s.at(-1),imp=m.better==="up"?b>=a:b<=a,ch=a?Math.round(Math.abs(b-a)/a*100):0,t=tiers[j];
     return `<div class="dm"><span class="lb">${esc(m.label)}</span><span class="v">${fmt(b)}<small>${esc(m.unit)}</small></span><span class="ch">12주 전 ${fmt(a)} → <b style="color:${imp?"var(--ok)":"var(--bad)"}">${imp?"개선":"악화"} ${ch}%</b></span>${spark(m.s)}<div class="tier">${TIERS.map((x,i)=>`<span class="${i<=t?"on":""}"></span>`).join("")}</div><div class="tierl">${TIERS.map((x,i)=>i===t?`<b>${x}</b>`:`<span>${x}</span>`).join("")}</div><span class="def">${esc(m.def)} · 연결 ${esc(m.kr)}</span></div>`}).join("");
-  const worst=ks[tiers.indexOf(Math.min(...tiers))],hi=tiers.filter(t=>t>=2).length;
-  $("doraH").textContent=`DORA 4개 지표 중 ${hi}개가 High 이상, ${D.dora[worst].label}이 ${TIERS[Math.min(...tiers)]}로 가장 뒤처집니다`;
   const P=D.krs.map(k=>({...k,p:krProg(k)}));
-  const done=P.filter(k=>k.p>=1).length,near=P.filter(k=>k.p>=.7&&k.p<1).length;
   $("objs").innerHTML=(D.objectives||[]).map(o=>{const ks=P.filter(k=>k.o===o.k),av=ks.reduce((s,k)=>s+Math.min(k.p,1),0)/Math.max(ks.length,1);
     return `<div class="ob"><span class="k">${esc(o.k)} · KR ${ks.length}개</span><p class="t">${esc(o.t)}</p><div class="big">${Math.round(av*100)}<small style="font-size:.4em;color:var(--fg2)">%</small></div><div class="bar"><span style="flex:${av};background:var(--blue)"></span><span style="flex:${1-av}"></span></div><p class="ph">${esc(o.ph)} · 달성 ${ks.filter(k=>k.p>=1).length}</p></div>`}).join("");
   $("krs").innerHTML=(D.objectives||[]).map(o=>{const ks=P.filter(k=>k.o===o.k);return `<div class="krg"><h3>${esc(o.k)} <span>${esc(o.t)}</span></h3>${ks.map(k=>{const st=krSt(k.p),sym=k.dir==="ge"?"≥":"≤";
     return `<div class="kr"><div class="d"><b>${esc(o.k)} · ${esc(k.k)}</b><p>${esc(k.t)}</p><small>출처 ${esc(k.src)}</small></div><div class="c">${fmt(k.cur)}<small>목표 ${sym} ${fmt(k.target)} ${esc(k.unit)} · 시작 ${fmt(k.base)}</small></div>${spark(k.s||trend(k.base,k.cur),k.target)}<span class="pill p-${st[0]}">${st[1]} ${Math.round(Math.min(k.p,1)*100)}%</span></div>`}).join("")}</div>`}).join("");
-  $("okrH").textContent=`KR ${P.length}개 중 ${done}개 달성, ${near}개 근접`;
-  const lag=[...P].sort((a,b)=>a.p-b.p)[0];
-  const ld=D.dora.lead?.s||[1,1],ldp=Math.round((1-ld.at(-1)/ld[0])*100);
-  $("insH").textContent=`trunk에서 릴리스 후보까지 ${fmt(D.dora.lead?.s.at(-1))}시간, 12주 사이 ${ldp>=0?`${ldp}% 줄었습니다`:`${-ldp}% 늘었습니다`}`;
-  $("insL").textContent=`DORA 지표는 ${hi}개가 High 이상입니다. 두 제품 라인업이 함께 쓰는 OKR은 KR ${P.length}개 중 ${done}개 달성, ${near}개 근접이며, 가장 뒤처진 KR은 ${lag.o} ${lag.k} ${lag.t}(${Math.round(lag.p*100)}%)입니다.`;
 }
 const TABS=["progress","quality","insights","catalog","model"];
 let VIEW="progress";
@@ -761,15 +741,10 @@ function renderCatalog(){
   const crs=p=>D.epics.filter(e=>C.modcr?.[e.key]===p&&e.st<5);
   const dom=$("cDom").value,fl=$("cFlag").value,q=$("cQ").value.trim().toLowerCase();
   const none=M.filter(m=>!m.o.length),single=M.filter(m=>m.o.length===1),crit=single.filter(m=>/^[CD]$/.test(m.asil)),ina=M.filter(m=>m.o.some(inact));
-  $("catH").textContent=`모듈 ${M.length}개 중 ${none.length}개는 owner가 없고, ASIL C 이상 ${crit.length}개는 owner가 1명뿐입니다`;
-  $("catL").textContent=`trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다. 사람 ${Object.keys(P).length}명이 owner로 등록돼 있습니다.`;
   $("catK").innerHTML=[["모듈",M.length,"개"],["owner 미지정",none.length,"개",none.length],["owner 1명",single.length,"개"],["ASIL C·D 단독 owner",crit.length,"개",crit.length],["비활성 owner 포함",ina.length,"개",ina.length]].map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
   const rows=M.filter(m=>(!dom||m.dom===dom)&&(!fl||(fl==="none"?!m.o.length:fl==="single"?m.o.length===1:m.o.some(inact)))&&(!q||`${m.p} ${m.n} ${m.team} ${m.o.join(" ")} ${m.o.map(nm).join(" ")}`.toLowerCase().includes(q)));
   $("catB").innerHTML=rows.map(m=>{const cs=crs(m.p);return `<tr><td class="path"><b>${esc(m.p)}${common(m)}</b><span>${esc(m.n)} · 타깃 ${esc(m.tg)}개</span></td><td>${esc(m.dom)} · ${esc(m.team)}</td><td>${m.o.length?m.o.map((id,i)=>`<button class="chip${inact(id)?" in":""}" data-who="${esc(nm(id))}" data-tip="${esc(id)} · ${esc(P[id]?.team||"")} · 마지막 CL ${esc(P[id]?.last??"?")}일 전">${esc(nm(id))}${i===0?" <small>1차</small>":""}${inact(id)?" <small>비활성</small>":""}</button>`).join(""):'<span class="chip none">미지정</span>'}${(m.inh||[]).slice(0,2).map(id=>`<span class="chip" style="background:var(--fill);color:var(--fg2);cursor:default" data-tip="상위 디렉토리 OWNERS에서 상속">${esc(nm(id))} <small>상속</small></span>`).join("")}${(m.inh||[]).length>2?`<span class="note">+${m.inh.length-2}</span>`:""}</td><td>${esc(m.asil)}</td><td class="n">${esc(m.cl)}</td><td>${cs.map(e=>`<span class="crk" title="${esc(e.title)}">${esc(e.key)}</span>`).join("")||'<span class="note">없음</span>'}</td></tr>`}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
   const pp=Object.keys(P).map(id=>({id,ms:M.filter(m=>m.o.includes(id))})).sort((a,b)=>b.ms.length-a.ms.length),mx=Math.max(...pp.map(x=>x.ms.length),1);
-  const top=pp[0];
-  const tie=pp.filter(x=>x.ms.length===top?.ms.length).length;
-  $("pplH").textContent=!top?"사람별 담당":tie>1?`owner ${pp.length}명 중 최대 담당은 모듈 ${top.ms.length}개입니다`:`${nm(top.id)} 님이 모듈 ${top.ms.length}개로 가장 많이 담당합니다`;
   $("ppl").innerHTML=pp.map(x=>`<div class="row"><span class="lb"><button class="chip${inact(x.id)?" in":""}" data-who="${esc(nm(x.id))}" style="margin:0">${esc(nm(x.id))}</button></span><div><div class="mods">${x.ms.map(m=>`<span>${esc(m.p.replace("//",""))}</span>`).join("")}</div><div class="note" style="margin-top:4px">${esc(P[x.id].team)} · 마지막 CL ${esc(P[x.id].last)}일 전${inact(x.id)?` · <b style="color:var(--warn)">${INACT}일 넘게 활동 없음</b>`:""}</div></div><span class="v">${x.ms.length}</span></div>`).join("");
   const HC=[["owner가 없는 모듈",none.map(m=>[m.p,`${m.team} · CR ${crs(m.p).length}건 진행 중`]),"리뷰 승인자가 없어 submit gate에서 막히거나 아무나 승인하게 됩니다."],
     ["ASIL C·D인데 owner가 1명인 모듈",crit.map(m=>[m.p,`ASIL ${m.asil} · ${nm(m.o[0])}`]),"부재 시 안전 관련 변경을 승인할 사람이 없습니다. 2차 owner를 지정합니다."],
@@ -789,15 +764,12 @@ const cov=(r,c)=>r[c[2]]?r[c[3]]/r[c[2]]*100:null;
 let QX=new Set();
 function qMods(){const C=D.catalog,by=new Map((C?.modules||[]).map(m=>[m.p,m]));return(D.quality?.modules||[]).map(q=>({...(by.get(q.p)||{n:q.p,asil:"QM",dom:"",team:"",o:[]}),...q}))}
 function renderQuality(){
-  const Q=D.quality;if(!Q){$("qH").textContent="품질 데이터가 없습니다";return}
+  const Q=D.quality;if(!Q){$("qB").innerHTML='<tr><td colspan="6">품질 데이터가 없습니다</td></tr>';return}
   const M=qMods(),G=Q.gates,T=Q.trend,P=D.catalog?.people||{},nm=id=>P[id]?.n||id;
   const has=M.filter(m=>m.measured),by=s=>M.filter(m=>m.status===s),sum=(a,k)=>a.reduce((s,m)=>s+m[k],0);
-  const fail=by("fail"),un=[...by("stale"),...by("none")],a=T[0],z=T.at(-1);
+  const z=T.at(-1);
   $("qSrc").textContent=`샘플 리포트 · 어젯밤 ${Q.last_night.replaceAll("-",".")} 기준 · ${kst(Q.generated)} 수집`;
-  $("qH").textContent=fail.length?`모듈 ${M.length}개 중 ${fail.length}개가 품질 기준에 못 미칩니다`:`측정한 모듈이 모두 품질 기준을 통과했습니다`;
-  const hi=fail.filter(m=>/^[CD]$/.test(m.asil));
-  $("qL").textContent=`${hi.length?`그중 ${hi.map(m=>`${m.n}(ASIL ${m.asil})`).join(", ")}은(는) 안전 등급이 높아 먼저 봐야 합니다. `:""}${un.length?`${un.map(m=>m.n).join(", ")}은(는) 어젯밤 결과가 없어 판정하지 못했습니다.`:"모든 모듈의 어젯밤 결과가 있습니다."}`;
-  const viol=sum(has,"mandatory")+sum(has,"required"),tests=sum(has,"tests"),bad=sum(has,"failed"),skip=sum(has,"skipped"),st=cov(z,CV[0]);
+  const viol=sum(has,"mandatory")+sum(has,"required"),tests=sum(has,"tests"),bad=sum(has,"failed"),st=cov(z,CV[0]);
   $("qK").innerHTML=[["게이트 통과 모듈",`${by("pass").length}/${M.length}`,"",by("pass").length<M.length],["미해결 위반",n0(viol),"건"],["신규 위반",sum(has,"new"),"건",sum(has,"new")],["실패한 단위테스트",bad,`/ ${n0(tests)}`,bad],["구문 커버리지",cut(st),"%"]].map(k=>`<div class="kpi${k[3]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
 
   const dom=$("qDom").value,fs=$("qSt").value,q=$("qQ").value.trim().toLowerCase(),ord={fail:0,none:1,stale:2,pass:3},ao="DCBA";
@@ -810,8 +782,7 @@ function renderQuality(){
     const body=m.measured?`<td><span${X("mandatory")}>Mandatory ${m.mandatory}</span> · <span${X("required")}>Required ${m.required}</span><small>${m.new?`<span${X("new")}>신규 ${m.new}</span> · `:""}Advisory ${m.advisory}${m.deviations?` · deviation ${m.deviations}`:""}</small></td><td><span${X("failed")}>${m.failed?`실패 ${m.failed}`:"모두 통과"}</span> / ${n0(m.tests)}<small>${m.skipped?`<span${X("skipped")}>건너뜀 ${m.skipped}</span> · `:""}${Math.round(m.time_s)}초</small></td><td>${CV.map(c=>{const v=cov(m,c);return v==null?"":`<div class="cv" data-tip="${c[1]} ${cut(v)}%${g[c[0]]!=null?`, 기준 ${g[c[0]]}%`:", 참고용"}"><span>${c[1]}</span><div class="bx"><i style="width:${v}%${f.has(c[0])?";background:var(--bad)":""}"></i>${g[c[0]]!=null?`<u style="left:${g[c[0]]}%"></u>`:""}</div><span${X(c[0])}>${cut(v)}%</span></div>`}).join("")}</td>`:`<td colspan="3" class="note">없는 파일: ${m.missing.map(esc).join(", ")}</td>`;
     return head+body+`<td>${own}<small>${esc(m.team)}</small></td></tr>`+(open?`<tr class="qd"><td colspan="6">${qDetail(m)}</td></tr>`:"")}).join("")||'<tr><td colspan="6">조건에 맞는 모듈이 없습니다</td></tr>';
 
-  const F=has.flatMap(m=>m.findings.filter(x=>x.level!=="advisory").map(x=>({...x,m}))),a1=a.mandatory+a.required,z1=z.mandatory+z.required;
-  $("qSaH").textContent=`미해결 위반이 ${T.length}일 동안 ${a1}건에서 ${z1}건으로 ${z1<a1?"줄었습니다":z1>a1?"늘었습니다":"같습니다"}`;
+  const F=has.flatMap(m=>m.findings.filter(x=>x.level!=="advisory").map(x=>({...x,m})));
   const rc={};F.forEach(x=>{(rc[x.rule]??={r:x.rule,t:x.text,l:x.level,c:0}).c++});
   const rr=Object.values(rc).sort((x,y)=>y.c-x.c).slice(0,6),rm=Math.max(...rr.map(x=>x.c),1);
   $("qRules").innerHTML=rr.map(x=>`<div class="row"><span class="lb"><b>${esc(x.r.replace("MISRA-C2012-","Rule "))}</b><small style="white-space:normal">${esc(x.t)}</small></span><div class="track" style="background:none"><span style="width:${x.c/rm*100}%;background:var(--s3);border-radius:0 4px 4px 0" data-tip="${esc(x.r)} · ${LV[x.l]} · ${x.c}건"></span></div><span class="v">${x.c}</span></div>`).join("")||'<p class="note">위반이 없습니다</p>';
@@ -821,12 +792,8 @@ function renderQuality(){
   $("qDevH").textContent=`검토 중인 deviation ${dv.length}건`;$("qDev").innerHTML=dv.map(li).join("")||"<li>없습니다</li>";
 
   const fm=has.filter(m=>m.failed);
-  $("qUtH").textContent=bad?`단위테스트 ${n0(tests)}개 중 ${bad}개가 실패하고 있습니다`:`단위테스트 ${n0(tests)}개 중 실패가 없습니다`;
-  $("qUtL").textContent=`어젯밤 모듈 ${M.length}개 중 ${z.ran}개에서 테스트를 실행했습니다. 전체 테스트는 ${T.length}일 전 ${n0(a.tests)}개에서 ${n0(z.tests)}개로 바뀌었고, ${skip}개는 건너뛰었습니다.`;
   $("qFail").innerHTML=fm.flatMap(m=>m.failures.map(x=>`<li><b>${esc(x.name)}</b><br>${esc(x.text)}<code>${esc(x.suite)} · ${m.fail_days}일 연속</code></li>`)).join("")||"<li>없습니다</li>";
 
-  const d=cov(z,CV[0])-cov(a,CV[0]);
-  $("qCvH").textContent=`구문 커버리지는 ${cut(st)}%로 ${T.length}일 동안 ${Math.abs(d).toFixed(1)}%p ${d>=0?"올랐습니다":"떨어졌습니다"}`;
   $("qLg").innerHTML=CV.map(c=>`<span><i style="background:var(${c[4]})"></i>${c[1]}</span>`).join("");
   const gap=has.map(m=>{const l=CV.map(c=>({c,v:cov(m,c),g:G[m.asil]?.[c[0]]})).filter(x=>x.v!=null&&x.g!=null).sort((x,y)=>(x.v-x.g)-(y.v-y.g));return l[0]&&{m,...l[0]}}).filter(Boolean).sort((x,y)=>(x.v-x.g)-(y.v-y.g)).slice(0,8);
   $("qGap").innerHTML=gap.map(x=>{const k=x.v-x.g;return `<div class="row"><span class="lb"><b>${esc(x.m.p)}</b><small>${x.c[1]} ${cut(x.v)}% · 기준 ${x.g}%</small></span><div class="track"><span style="width:${x.v}%;background:${k<0?"var(--bad)":"var(--s3)"}" data-tip="${esc(x.m.n)} · ${x.c[1]} ${cut(x.v)}%, 기준 ${x.g}%"></span><i class="lim" style="left:${x.g}%"></i></div><span class="v">${k<0?"−"+Math.max(.1,Math.abs(k)).toFixed(1):"+"+cut(k)}%p</span></div>`}).join("");
@@ -914,7 +881,7 @@ Promise.all([getJ("data/catalog.json"),getJ("data/metrics.json"),getJ("data/qual
   route();
   try{LU=localStorage.getItem("swf-lineup")}catch{}
   let first=true;LIVE=await connect(r=>{onData(r);if(first){first=false;route()}},onStatus);
-}).catch(err=>{$("headline").textContent="데이터를 불러오지 못했습니다";$("lede").textContent=`${err.message}. 로컬에서는 node server/server.mjs 로 띄워 주세요.`;onStatus({state:"error",error:err.message})});
+}).catch(err=>{$("fatal").hidden=false;$("fatal").textContent=`데이터를 불러오지 못했습니다. ${err.message}. 로컬에서는 node server/server.mjs 로 띄워 주세요.`;onStatus({state:"error",error:err.message})});
 }
 </script>
 </body>
