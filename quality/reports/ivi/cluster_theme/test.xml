@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="//ivi/cluster_theme:test_config" tests="13" failures="0" errors="0" skipped="0" time="6.14" timestamp="2026-12-20T14:28:25Z">
+    <testcase classname="test_config" name="정상 입력 / 조건 1" time="0.69"/>
+    <testcase classname="test_config" name="경계값 / 조건 1" time="0.08"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 1" time="0.88"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 1" time="0.22"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 1" time="0.17"/>
+    <testcase classname="test_config" name="재시도 / 조건 1" time="0.11"/>
+    <testcase classname="test_config" name="상태 전이 / 조건 1" time="0.54"/>
+    <testcase classname="test_config" name="오류 복구 / 조건 1" time="0.04"/>
+    <testcase classname="test_config" name="정상 입력 / 조건 2" time="0.86"/>
+    <testcase classname="test_config" name="경계값 / 조건 2" time="0.75"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 2" time="0.42"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 2" time="0.59"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 2" time="0.80"/>
+  </testsuite>
+  <testsuite name="//ivi/cluster_theme:test_core" tests="14" failures="0" errors="0" skipped="1" time="6.96" timestamp="2026-12-20T14:28:25Z">
+    <testcase classname="test_core" name="정상 입력 / 조건 1" time="0.35"/>
+    <testcase classname="test_core" name="경계값 / 조건 1" time="0.71"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 1" time="0.75"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 1" time="0.04"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 1" time="0.78"/>
+    <testcase classname="test_core" name="재시도 / 조건 1" time="0.46"/>
+    <testcase classname="test_core" name="상태 전이 / 조건 1" time="0.03"/>
+    <testcase classname="test_core" name="오류 복구 / 조건 1" time="0.23"/>
+    <testcase classname="test_core" name="정상 입력 / 조건 2" time="0.24"/>
+    <testcase classname="test_core" name="경계값 / 조건 2" time="0.30"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 2" time="0.63"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 2" time="0.86"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 2" time="0.88"/>
+    <testcase classname="test_core" name="재시도 / 조건 2" time="0.70"><skipped message="대상 하드웨어 필요"/></testcase>
+  </testsuite>
+  <testsuite name="//ivi/cluster_theme:test_diag" tests="13" failures="0" errors="0" skipped="0" time="4.80" timestamp="2026-12-20T14:28:25Z">
+    <testcase classname="test_diag" name="정상 입력 / 조건 1" time="0.70"/>
+    <testcase classname="test_diag" name="경계값 / 조건 1" time="0.12"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 1" time="0.17"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 1" time="0.89"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 1" time="0.48"/>
+    <testcase classname="test_diag" name="재시도 / 조건 1" time="0.24"/>
+    <testcase classname="test_diag" name="상태 전이 / 조건 1" time="0.17"/>
+    <testcase classname="test_diag" name="오류 복구 / 조건 1" time="0.15"/>
+    <testcase classname="test_diag" name="정상 입력 / 조건 2" time="0.64"/>
+    <testcase classname="test_diag" name="경계값 / 조건 2" time="0.28"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 2" time="0.15"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 2" time="0.17"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 2" time="0.65"/>
+  </testsuite>
+  <testsuite name="//ivi/cluster_theme:test_input" tests="13" failures="0" errors="0" skipped="0" time="6.61" timestamp="2026-12-20T14:28:25Z">
+    <testcase classname="test_input" name="정상 입력 / 조건 1" time="0.39"/>
+    <testcase classname="test_input" name="경계값 / 조건 1" time="0.26"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 1" time="0.16"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 1" time="0.81"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 1" time="0.30"/>
+    <testcase classname="test_input" name="재시도 / 조건 1" time="0.31"/>
+    <testcase classname="test_input" name="상태 전이 / 조건 1" time="0.77"/>
+    <testcase classname="test_input" name="오류 복구 / 조건 1" time="0.36"/>
+    <testcase classname="test_input" name="정상 입력 / 조건 2" time="0.87"/>
+    <testcase classname="test_input" name="경계값 / 조건 2" time="0.64"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 2" time="0.86"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 2" time="0.79"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 2" time="0.10"/>
+  </testsuite>
+  <testsuite name="//ivi/cluster_theme:test_output" tests="13" failures="0" errors="0" skipped="1" time="4.44" timestamp="2026-12-20T14:28:25Z">
+    <testcase classname="test_output" name="정상 입력 / 조건 1" time="0.20"/>
+    <testcase classname="test_output" name="경계값 / 조건 1" time="0.07"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 1" time="0.14"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 1" time="0.19"><skipped message="대상 하드웨어 필요"/></testcase>
+    <testcase classname="test_output" name="타임아웃 / 조건 1" time="0.73"/>
+    <testcase classname="test_output" name="재시도 / 조건 1" time="0.47"/>
+    <testcase classname="test_output" name="상태 전이 / 조건 1" time="0.31"/>
+    <testcase classname="test_output" name="오류 복구 / 조건 1" time="0.45"/>
+    <testcase classname="test_output" name="정상 입력 / 조건 2" time="0.35"/>
+    <testcase classname="test_output" name="경계값 / 조건 2" time="0.64"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 2" time="0.38"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 2" time="0.45"/>
+    <testcase classname="test_output" name="타임아웃 / 조건 2" time="0.04"/>
+  </testsuite>
+</testsuites>

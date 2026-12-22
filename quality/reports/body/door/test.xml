@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="//body/door:test_config" tests="26" failures="0" errors="0" skipped="0" time="12.22" timestamp="2026-12-20T14:19:29Z">
+    <testcase classname="test_config" name="정상 입력 / 조건 1" time="0.18"/>
+    <testcase classname="test_config" name="경계값 / 조건 1" time="0.30"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 1" time="0.34"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 1" time="0.79"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 1" time="0.71"/>
+    <testcase classname="test_config" name="재시도 / 조건 1" time="0.62"/>
+    <testcase classname="test_config" name="상태 전이 / 조건 1" time="0.48"/>
+    <testcase classname="test_config" name="오류 복구 / 조건 1" time="0.61"/>
+    <testcase classname="test_config" name="정상 입력 / 조건 2" time="0.30"/>
+    <testcase classname="test_config" name="경계값 / 조건 2" time="0.28"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 2" time="0.39"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 2" time="0.06"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 2" time="0.08"/>
+    <testcase classname="test_config" name="재시도 / 조건 2" time="0.80"/>
+    <testcase classname="test_config" name="상태 전이 / 조건 2" time="0.50"/>
+    <testcase classname="test_config" name="오류 복구 / 조건 2" time="0.11"/>
+    <testcase classname="test_config" name="정상 입력 / 조건 3" time="0.78"/>
+    <testcase classname="test_config" name="경계값 / 조건 3" time="0.64"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 3" time="0.71"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 3" time="0.68"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 3" time="0.25"/>
+    <testcase classname="test_config" name="재시도 / 조건 3" time="0.71"/>
+    <testcase classname="test_config" name="상태 전이 / 조건 3" time="0.72"/>
+    <testcase classname="test_config" name="오류 복구 / 조건 3" time="0.67"/>
+    <testcase classname="test_config" name="정상 입력 / 조건 4" time="0.48"/>
+    <testcase classname="test_config" name="경계값 / 조건 4" time="0.04"/>
+  </testsuite>
+  <testsuite name="//body/door:test_core" tests="26" failures="0" errors="0" skipped="0" time="12.57" timestamp="2026-12-20T14:19:29Z">
+    <testcase classname="test_core" name="정상 입력 / 조건 1" time="0.43"/>
+    <testcase classname="test_core" name="경계값 / 조건 1" time="0.73"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 1" time="0.51"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 1" time="0.56"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 1" time="0.39"/>
+    <testcase classname="test_core" name="재시도 / 조건 1" time="0.38"/>
+    <testcase classname="test_core" name="상태 전이 / 조건 1" time="0.17"/>
+    <testcase classname="test_core" name="오류 복구 / 조건 1" time="0.78"/>
+    <testcase classname="test_core" name="정상 입력 / 조건 2" time="0.15"/>
+    <testcase classname="test_core" name="경계값 / 조건 2" time="0.08"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 2" time="0.79"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 2" time="0.16"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 2" time="0.37"/>
+    <testcase classname="test_core" name="재시도 / 조건 2" time="0.07"/>
+    <testcase classname="test_core" name="상태 전이 / 조건 2" time="0.48"/>
+    <testcase classname="test_core" name="오류 복구 / 조건 2" time="0.84"/>
+    <testcase classname="test_core" name="정상 입력 / 조건 3" time="0.64"/>
+    <testcase classname="test_core" name="경계값 / 조건 3" time="0.62"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 3" time="0.61"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 3" time="0.86"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 3" time="0.65"/>
+    <testcase classname="test_core" name="재시도 / 조건 3" time="0.02"/>
+    <testcase classname="test_core" name="상태 전이 / 조건 3" time="0.58"/>
+    <testcase classname="test_core" name="오류 복구 / 조건 3" time="0.72"/>
+    <testcase classname="test_core" name="정상 입력 / 조건 4" time="0.83"/>
+    <testcase classname="test_core" name="경계값 / 조건 4" time="0.15"/>
+  </testsuite>
+  <testsuite name="//body/door:test_diag" tests="25" failures="0" errors="0" skipped="0" time="11.59" timestamp="2026-12-20T14:19:29Z">
+    <testcase classname="test_diag" name="정상 입력 / 조건 1" time="0.04"/>
+    <testcase classname="test_diag" name="경계값 / 조건 1" time="0.78"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 1" time="0.80"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 1" time="0.38"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 1" time="0.12"/>
+    <testcase classname="test_diag" name="재시도 / 조건 1" time="0.67"/>
+    <testcase classname="test_diag" name="상태 전이 / 조건 1" time="0.23"/>
+    <testcase classname="test_diag" name="오류 복구 / 조건 1" time="0.24"/>
+    <testcase classname="test_diag" name="정상 입력 / 조건 2" time="0.44"/>
+    <testcase classname="test_diag" name="경계값 / 조건 2" time="0.87"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 2" time="0.16"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 2" time="0.59"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 2" time="0.09"/>
+    <testcase classname="test_diag" name="재시도 / 조건 2" time="0.83"/>
+    <testcase classname="test_diag" name="상태 전이 / 조건 2" time="0.89"/>
+    <testcase classname="test_diag" name="오류 복구 / 조건 2" time="0.08"/>
+    <testcase classname="test_diag" name="정상 입력 / 조건 3" time="0.82"/>
+    <testcase classname="test_diag" name="경계값 / 조건 3" time="0.22"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 3" time="0.53"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 3" time="0.29"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 3" time="0.26"/>
+    <testcase classname="test_diag" name="재시도 / 조건 3" time="0.66"/>
+    <testcase classname="test_diag" name="상태 전이 / 조건 3" time="0.66"/>
+    <testcase classname="test_diag" name="오류 복구 / 조건 3" time="0.83"/>
+    <testcase classname="test_diag" name="정상 입력 / 조건 4" time="0.12"/>
+  </testsuite>
+  <testsuite name="//body/door:test_input" tests="26" failures="0" errors="0" skipped="1" time="13.35" timestamp="2026-12-20T14:19:29Z">
+    <testcase classname="test_input" name="정상 입력 / 조건 1" time="0.13"/>
+    <testcase classname="test_input" name="경계값 / 조건 1" time="0.03"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 1" time="0.45"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 1" time="0.59"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 1" time="0.54"/>
+    <testcase classname="test_input" name="재시도 / 조건 1" time="0.21"/>
+    <testcase classname="test_input" name="상태 전이 / 조건 1" time="0.51"/>
+    <testcase classname="test_input" name="오류 복구 / 조건 1" time="0.70"/>
+    <testcase classname="test_input" name="정상 입력 / 조건 2" time="0.69"/>
+    <testcase classname="test_input" name="경계값 / 조건 2" time="0.53"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 2" time="0.42"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 2" time="0.42"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 2" time="0.81"/>
+    <testcase classname="test_input" name="재시도 / 조건 2" time="0.62"><skipped message="대상 하드웨어 필요"/></testcase>
+    <testcase classname="test_input" name="상태 전이 / 조건 2" time="0.42"/>
+    <testcase classname="test_input" name="오류 복구 / 조건 2" time="0.48"/>
+    <testcase classname="test_input" name="정상 입력 / 조건 3" time="0.89"/>
+    <testcase classname="test_input" name="경계값 / 조건 3" time="0.16"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 3" time="0.79"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 3" time="0.80"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 3" time="0.83"/>
+    <testcase classname="test_input" name="재시도 / 조건 3" time="0.31"/>
+    <testcase classname="test_input" name="상태 전이 / 조건 3" time="0.57"/>
+    <testcase classname="test_input" name="오류 복구 / 조건 3" time="0.65"/>
+    <testcase classname="test_input" name="정상 입력 / 조건 4" time="0.30"/>
+    <testcase classname="test_input" name="경계값 / 조건 4" time="0.52"/>
+  </testsuite>
+  <testsuite name="//body/door:test_output" tests="26" failures="0" errors="0" skipped="0" time="10.71" timestamp="2026-12-20T14:19:29Z">
+    <testcase classname="test_output" name="정상 입력 / 조건 1" time="0.78"/>
+    <testcase classname="test_output" name="경계값 / 조건 1" time="0.83"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 1" time="0.03"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 1" time="0.84"/>
+    <testcase classname="test_output" name="타임아웃 / 조건 1" time="0.12"/>
+    <testcase classname="test_output" name="재시도 / 조건 1" time="0.62"/>
+    <testcase classname="test_output" name="상태 전이 / 조건 1" time="0.09"/>
+    <testcase classname="test_output" name="오류 복구 / 조건 1" time="0.46"/>
+    <testcase classname="test_output" name="정상 입력 / 조건 2" time="0.16"/>
+    <testcase classname="test_output" name="경계값 / 조건 2" time="0.39"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 2" time="0.41"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 2" time="0.05"/>
+    <testcase classname="test_output" name="타임아웃 / 조건 2" time="0.13"/>
+    <testcase classname="test_output" name="재시도 / 조건 2" time="0.73"/>
+    <testcase classname="test_output" name="상태 전이 / 조건 2" time="0.03"/>
+    <testcase classname="test_output" name="오류 복구 / 조건 2" time="0.49"/>
+    <testcase classname="test_output" name="정상 입력 / 조건 3" time="0.79"/>
+    <testcase classname="test_output" name="경계값 / 조건 3" time="0.88"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 3" time="0.69"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 3" time="0.61"/>
+    <testcase classname="test_output" name="타임아웃 / 조건 3" time="0.28"/>
+    <testcase classname="test_output" name="재시도 / 조건 3" time="0.15"/>
+    <testcase classname="test_output" name="상태 전이 / 조건 3" time="0.29"/>
+    <testcase classname="test_output" name="오류 복구 / 조건 3" time="0.36"/>
+    <testcase classname="test_output" name="정상 입력 / 조건 4" time="0.36"/>
+    <testcase classname="test_output" name="경계값 / 조건 4" time="0.14"/>
+  </testsuite>
+</testsuites>

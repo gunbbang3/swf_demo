@@ -34,6 +34,9 @@ jobs:
       - name: OWNERS 수집
         run: python3 scripts/collect_owners.py
 
+      - name: 품질 리포트 검사와 수집   # 모듈 목록을 catalog.json에서 읽으므로 OWNERS 수집 다음
+        run: python3 scripts/collect_quality.py
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

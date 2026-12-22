@@ -1,6 +1,6 @@
 # SW Factory Dashboard
 
-issue 폴더의 티켓과 코드베이스의 OWNERS 파일을 읽어 프로젝트 진행 상황을 보여주는 대시보드입니다.
+issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질 리포트를 읽어 프로젝트 진행 상황을 보여주는 대시보드입니다.
 샘플 구현이며, 이 GitHub 저장소가 Perforce trunk 역할을 대신합니다.
 
 ## 구성
@@ -11,6 +11,8 @@ issue 폴더의 티켓과 코드베이스의 OWNERS 파일을 읽어 프로젝�
 | `issue/` | Jira를 대신하는 Markdown 티켓. 형식은 [issue/README.md](issue/README.md) |
 | `scripts/collect_issues.py` | `issue/**/*.md` 검사 → `site/data/issues.json` |
 | `scripts/collect_owners.py` | `monorepo/**/OWNERS` → `site/data/catalog.json` |
+| `quality/` | 모듈별 정적분석·단위테스트·커버리지 리포트(샘플)와 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
+| `scripts/collect_quality.py` | `quality/` 검사 → `site/data/quality.json` |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |
 | `site/data/metrics.json` | DORA·OKR 수치 (샘플. Buildkite 연동 전) |
 | `scripts/collect_jira.py`, `config/jira.json` | Jira 연결용 수집기와 규칙. 지금은 쓰지 않음 |
@@ -21,6 +23,7 @@ issue 폴더의 티켓과 코드베이스의 OWNERS 파일을 읽어 프로젝�
 ```
 python3 scripts/collect_issues.py
 python3 scripts/collect_owners.py
+python3 scripts/collect_quality.py
 cd site && python3 -m http.server 8000
 ```
 

@@ -1,0 +1,535 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "sample-analyzer",
+     "rules": [
+      {
+       "id": "MISRA-C2012-10.3",
+       "shortDescription": {
+        "text": "더 좁은 타입으로 암묵적 대입"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-10.4",
+       "shortDescription": {
+        "text": "피연산자의 기본 타입이 서로 다름"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-11.5",
+       "shortDescription": {
+        "text": "void 포인터를 객체 포인터로 변환"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      },
+      {
+       "id": "MISRA-C2012-12.1",
+       "shortDescription": {
+        "text": "연산자 우선순위가 괄호로 드러나지 않음"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      },
+      {
+       "id": "MISRA-C2012-15.5",
+       "shortDescription": {
+        "text": "함수의 return이 여러 곳에 있음"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      },
+      {
+       "id": "MISRA-C2012-17.7",
+       "shortDescription": {
+        "text": "함수 반환값을 사용하지 않음"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-8.4",
+       "shortDescription": {
+        "text": "외부 함수의 선언이 보이지 않음"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-8.9",
+       "shortDescription": {
+        "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      }
+     ]
+    }
+   },
+   "invocations": [
+    {
+     "executionSuccessful": true,
+     "endTimeUtc": "2026-12-20T14:23:25Z"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "MISRA-C2012-10.3",
+     "level": "warning",
+     "message": {
+      "text": "더 좁은 타입으로 암묵적 대입"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 599
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.4",
+     "level": "warning",
+     "message": {
+      "text": "외부 함수의 선언이 보이지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_input.c"
+        },
+        "region": {
+         "startLine": 128
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.4",
+     "level": "warning",
+     "message": {
+      "text": "외부 함수의 선언이 보이지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_output.c"
+        },
+        "region": {
+         "startLine": 551
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.4",
+     "level": "warning",
+     "message": {
+      "text": "외부 함수의 선언이 보이지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 886
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-10.4",
+     "level": "warning",
+     "message": {
+      "text": "피연산자의 기본 타입이 서로 다름"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_input.c"
+        },
+        "region": {
+         "startLine": 411
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-17.7",
+     "level": "warning",
+     "message": {
+      "text": "함수 반환값을 사용하지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_input.c"
+        },
+        "region": {
+         "startLine": 714
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-10.3",
+     "level": "warning",
+     "message": {
+      "text": "더 좁은 타입으로 암묵적 대입"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_input.c"
+        },
+        "region": {
+         "startLine": 248
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-11.5",
+     "level": "note",
+     "message": {
+      "text": "void 포인터를 객체 포인터로 변환"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_core.c"
+        },
+        "region": {
+         "startLine": 454
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-12.1",
+     "level": "note",
+     "message": {
+      "text": "연산자 우선순위가 괄호로 드러나지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_input.c"
+        },
+        "region": {
+         "startLine": 830
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-12.1",
+     "level": "note",
+     "message": {
+      "text": "연산자 우선순위가 괄호로 드러나지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_output.c"
+        },
+        "region": {
+         "startLine": 842
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-11.5",
+     "level": "note",
+     "message": {
+      "text": "void 포인터를 객체 포인터로 변환"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 356
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-15.5",
+     "level": "note",
+     "message": {
+      "text": "함수의 return이 여러 곳에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_config.c"
+        },
+        "region": {
+         "startLine": 741
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-12.1",
+     "level": "note",
+     "message": {
+      "text": "연산자 우선순위가 괄호로 드러나지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_core.c"
+        },
+        "region": {
+         "startLine": 755
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-12.1",
+     "level": "note",
+     "message": {
+      "text": "연산자 우선순위가 괄호로 드러나지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 336
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-11.5",
+     "level": "note",
+     "message": {
+      "text": "void 포인터를 객체 포인터로 변환"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_config.c"
+        },
+        "region": {
+         "startLine": 196
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-15.5",
+     "level": "note",
+     "message": {
+      "text": "함수의 return이 여러 곳에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_output.c"
+        },
+        "region": {
+         "startLine": 521
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-12.1",
+     "level": "note",
+     "message": {
+      "text": "연산자 우선순위가 괄호로 드러나지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 781
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.9",
+     "level": "note",
+     "message": {
+      "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 700
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.9",
+     "level": "note",
+     "message": {
+      "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_core.c"
+        },
+        "region": {
+         "startLine": 767
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-11.5",
+     "level": "note",
+     "message": {
+      "text": "void 포인터를 객체 포인터로 변환"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_output.c"
+        },
+        "region": {
+         "startLine": 441
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-11.5",
+     "level": "note",
+     "message": {
+      "text": "void 포인터를 객체 포인터로 변환"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_config.c"
+        },
+        "region": {
+         "startLine": 89
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-15.5",
+     "level": "note",
+     "message": {
+      "text": "함수의 return이 여러 곳에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/ivi/cluster_theme/src/cluster_theme_diag.c"
+        },
+        "region": {
+         "startLine": 56
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

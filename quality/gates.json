@@ -1,0 +1,11 @@
+{
+ "_note": "품질 게이트 기준입니다. 모두 샘플 기준이므로 팀에서 합의한 값으로 바꾸세요. null은 게이트로 쓰지 않는다는 뜻입니다.",
+ "by_asil": {
+  "QM":  {"mandatory": 0, "required": 20,   "new": null, "failed": 0, "skipped": null, "statement": 60, "branch": null, "mcdc": null},
+  "TCL": {"mandatory": 0, "required": 10,   "new": 0,    "failed": 0, "skipped": 5,    "statement": 80, "branch": 70,   "mcdc": null},
+  "A":   {"mandatory": 0, "required": 10,   "new": 0,    "failed": 0, "skipped": 5,    "statement": 80, "branch": 70,   "mcdc": null},
+  "B":   {"mandatory": 0, "required": 5,    "new": 0,    "failed": 0, "skipped": 3,    "statement": 90, "branch": 80,   "mcdc": null},
+  "C":   {"mandatory": 0, "required": 3,    "new": 0,    "failed": 0, "skipped": 0,    "statement": 90, "branch": 90,   "mcdc": null},
+  "D":   {"mandatory": 0, "required": 0,    "new": 0,    "failed": 0, "skipped": 0,    "statement": 95, "branch": 95,   "mcdc": 90}
+ }
+}

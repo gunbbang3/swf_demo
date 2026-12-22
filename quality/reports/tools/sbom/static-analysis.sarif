@@ -1,0 +1,188 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "sample-analyzer",
+     "rules": [
+      {
+       "id": "MISRA-C2012-10.3",
+       "shortDescription": {
+        "text": "더 좁은 타입으로 암묵적 대입"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-15.5",
+       "shortDescription": {
+        "text": "함수의 return이 여러 곳에 있음"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      },
+      {
+       "id": "MISRA-C2012-2.7",
+       "shortDescription": {
+        "text": "사용하지 않는 매개변수"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      },
+      {
+       "id": "MISRA-C2012-8.4",
+       "shortDescription": {
+        "text": "외부 함수의 선언이 보이지 않음"
+       },
+       "properties": {
+        "category": "Required"
+       }
+      },
+      {
+       "id": "MISRA-C2012-8.9",
+       "shortDescription": {
+        "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+       },
+       "properties": {
+        "category": "Advisory"
+       }
+      }
+     ]
+    }
+   },
+   "invocations": [
+    {
+     "executionSuccessful": true,
+     "endTimeUtc": "2026-12-20T14:46:18Z"
+    }
+   ],
+   "results": [
+    {
+     "ruleId": "MISRA-C2012-10.3",
+     "level": "warning",
+     "message": {
+      "text": "더 좁은 타입으로 암묵적 대입"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_core.c"
+        },
+        "region": {
+         "startLine": 389
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.4",
+     "level": "warning",
+     "message": {
+      "text": "외부 함수의 선언이 보이지 않음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_core.c"
+        },
+        "region": {
+         "startLine": 368
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-15.5",
+     "level": "note",
+     "message": {
+      "text": "함수의 return이 여러 곳에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_config.c"
+        },
+        "region": {
+         "startLine": 683
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.9",
+     "level": "note",
+     "message": {
+      "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_diag.c"
+        },
+        "region": {
+         "startLine": 635
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-8.9",
+     "level": "note",
+     "message": {
+      "text": "한 함수에서만 쓰는 객체가 파일 범위에 있음"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_core.c"
+        },
+        "region": {
+         "startLine": 81
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "MISRA-C2012-2.7",
+     "level": "note",
+     "message": {
+      "text": "사용하지 않는 매개변수"
+     },
+     "baselineState": "unchanged",
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "monorepo/tools/sbom/src/sbom_output.c"
+        },
+        "region": {
+         "startLine": 461
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="//tools/sbom:test_config" tests="7" failures="0" errors="0" skipped="0" time="3.08" timestamp="2026-12-20T14:51:18Z">
+    <testcase classname="test_config" name="정상 입력 / 조건 1" time="0.32"/>
+    <testcase classname="test_config" name="경계값 / 조건 1" time="0.56"/>
+    <testcase classname="test_config" name="범위 초과 입력 / 조건 1" time="0.77"/>
+    <testcase classname="test_config" name="초기화 전 호출 / 조건 1" time="0.41"/>
+    <testcase classname="test_config" name="타임아웃 / 조건 1" time="0.22"/>
+    <testcase classname="test_config" name="재시도 / 조건 1" time="0.07"/>
+    <testcase classname="test_config" name="상태 전이 / 조건 1" time="0.73"/>
+  </testsuite>
+  <testsuite name="//tools/sbom:test_core" tests="7" failures="0" errors="0" skipped="0" time="4.20" timestamp="2026-12-20T14:51:18Z">
+    <testcase classname="test_core" name="정상 입력 / 조건 1" time="0.24"/>
+    <testcase classname="test_core" name="경계값 / 조건 1" time="0.75"/>
+    <testcase classname="test_core" name="범위 초과 입력 / 조건 1" time="0.63"/>
+    <testcase classname="test_core" name="초기화 전 호출 / 조건 1" time="0.83"/>
+    <testcase classname="test_core" name="타임아웃 / 조건 1" time="0.09"/>
+    <testcase classname="test_core" name="재시도 / 조건 1" time="0.84"/>
+    <testcase classname="test_core" name="상태 전이 / 조건 1" time="0.82"/>
+  </testsuite>
+  <testsuite name="//tools/sbom:test_diag" tests="7" failures="0" errors="0" skipped="0" time="3.09" timestamp="2026-12-20T14:51:18Z">
+    <testcase classname="test_diag" name="정상 입력 / 조건 1" time="0.52"/>
+    <testcase classname="test_diag" name="경계값 / 조건 1" time="0.35"/>
+    <testcase classname="test_diag" name="범위 초과 입력 / 조건 1" time="0.80"/>
+    <testcase classname="test_diag" name="초기화 전 호출 / 조건 1" time="0.22"/>
+    <testcase classname="test_diag" name="타임아웃 / 조건 1" time="0.44"/>
+    <testcase classname="test_diag" name="재시도 / 조건 1" time="0.68"/>
+    <testcase classname="test_diag" name="상태 전이 / 조건 1" time="0.09"/>
+  </testsuite>
+  <testsuite name="//tools/sbom:test_input" tests="7" failures="0" errors="0" skipped="0" time="2.77" timestamp="2026-12-20T14:51:18Z">
+    <testcase classname="test_input" name="정상 입력 / 조건 1" time="0.15"/>
+    <testcase classname="test_input" name="경계값 / 조건 1" time="0.70"/>
+    <testcase classname="test_input" name="범위 초과 입력 / 조건 1" time="0.20"/>
+    <testcase classname="test_input" name="초기화 전 호출 / 조건 1" time="0.25"/>
+    <testcase classname="test_input" name="타임아웃 / 조건 1" time="0.62"/>
+    <testcase classname="test_input" name="재시도 / 조건 1" time="0.73"/>
+    <testcase classname="test_input" name="상태 전이 / 조건 1" time="0.11"/>
+  </testsuite>
+  <testsuite name="//tools/sbom:test_output" tests="7" failures="0" errors="0" skipped="0" time="3.38" timestamp="2026-12-20T14:51:18Z">
+    <testcase classname="test_output" name="정상 입력 / 조건 1" time="0.27"/>
+    <testcase classname="test_output" name="경계값 / 조건 1" time="0.22"/>
+    <testcase classname="test_output" name="범위 초과 입력 / 조건 1" time="0.78"/>
+    <testcase classname="test_output" name="초기화 전 호출 / 조건 1" time="0.87"/>
+    <testcase classname="test_output" name="타임아웃 / 조건 1" time="0.12"/>
+    <testcase classname="test_output" name="재시도 / 조건 1" time="0.53"/>
+    <testcase classname="test_output" name="상태 전이 / 조건 1" time="0.59"/>
+  </testsuite>
+</testsuites>
