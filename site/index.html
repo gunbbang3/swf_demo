@@ -234,6 +234,7 @@ footer{color:var(--fg2);font-size:13px}
 @media(max-width:900px){.qdg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.qt.stack tr.qd{display:block;padding:0}.qt.stack tr.qd>td{padding:14px 12px;display:block}.qt.stack tr.qd>td::before{content:none}}
 @media(max-width:560px){nav.top .in{padding-inline:12px}}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;margin-top:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.live[data-s=checking] i{background:var(--fg2)}.live[data-s=error] i{background:var(--warn)}.live button{min-height:36px;font-size:13px;padding:0 14px}.live button:disabled{opacity:.5}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -242,7 +243,9 @@ footer{color:var(--fg2);font-size:13px}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.9 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.10 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 이슈 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
+  <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 id="headline" style="margin-top:8px">배포 진행 현황</h1>
   <p class="sub" id="lede">배포 task가 contains 관계로 묶은 CR epic의 진행 상태를 한곳에서 봅니다.</p>
   <div class="kpis" id="kpis"></div>
@@ -296,7 +299,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.9 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.10 · <span id="qSrc"></span></p>
   <h1 id="qH" style="margin-top:8px">SW 품질</h1>
   <p class="sub" id="qL"></p>
   <div class="kpis" id="qK"></div>
@@ -355,7 +358,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.9 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.10 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 id="insH" style="margin-top:8px">거시 인사이트</h1>
   <p class="sub" id="insL"></p>
 </div></section>
@@ -375,7 +378,7 @@ footer{color:var(--fg2);font-size:13px}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.9 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.10 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 id="catH" style="margin-top:8px">SW 카탈로그</h1>
   <p class="sub" id="catL">trunk의 디렉토리별 OWNERS 파일을 읽어 모듈마다 누가 담당하는지 보여줍니다.</p>
   <div class="kpis" id="catK"></div>
@@ -478,7 +481,7 @@ p4 changes -s submitted //depot/trunk/adas/radar_fusion/...@2026/11/21,@now</pre
         <p><b>Nightly smoke</b>: smoketest epic이 없거나, 어젯밤 통합검증 task가 없거나, 최근 결과가 실패면 위험. 7일 green은 지난 7일 밤 중 통과한 밤의 비율(누락은 실패로 셈)</p>
       </div>
     </div>
-    <div class="card"><h3>Jira를 연결할 때 (JQL 예시)</h3><p class="note">지금은 저장소의 issue 폴더에 있는 Markdown 티켓이 Jira를 대신합니다. 아래는 Jira로 바꿀 때 쓸 쿼리입니다.</p>
+    <div class="card"><h3>Jira를 연결할 때 (JQL 예시)</h3><p class="note">지금은 저장소의 issue 폴더에 있는 Markdown 티켓이 Jira를 대신하며, 화면이 저장소에서 직접 읽습니다. Jira로 바꾸면 서버(server/server.mjs)가 아래와 같은 쿼리로 실시간 조회합니다.</p>
 <pre>-- 진행 중 배포 task
 issuetype = "Deployment Task" AND statusCategory != Done
 
@@ -509,14 +512,14 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.9 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.10 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
-<script>
+<script type="module">
+import{connect}from"./live.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
-let SRC={};
 let D={asOf:"2000-01-01",releases:[],epics:[]},ORIG=null;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -833,21 +836,40 @@ const tip=$("tip");
 document.addEventListener("pointerover",e=>{const t=e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}tip.textContent=t.dataset.tip;tip.style.opacity=1});
 document.addEventListener("pointermove",e=>{const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+12,innerWidth-w-8)+"px";tip.style.top=(e.clientY+16)+"px"});
 const setJson=()=>{$("json").value=JSON.stringify(D,null,2)};
-$("apply").addEventListener("click",()=>{try{const j=JSON.parse($("json").value);if(!Array.isArray(j.releases)||!Array.isArray(j.epics))throw new Error("releases와 epics 배열이 필요합니다");D=j;EXP=null;fillTeams();render();$("msg").textContent="적용했습니다"}catch(err){$("msg").textContent="오류: "+err.message}});
-$("reset").addEventListener("click",()=>{if(!ORIG)return;D=JSON.parse(JSON.stringify(ORIG));EXP=null;setJson();fillTeams();render();$("msg").textContent="원래 데이터로 되돌렸습니다"});
+$("apply").addEventListener("click",()=>{try{const j=JSON.parse($("json").value);if(!Array.isArray(j.releases)||!Array.isArray(j.epics))throw new Error("releases와 epics 배열이 필요합니다");D=j;MANUAL=true;EXP=null;fillTeams();render();$("msg").textContent="적용했습니다. 원래 데이터로 되돌릴 때까지 실시간 반영을 멈춥니다"}catch(err){$("msg").textContent="오류: "+err.message}});
+$("reset").addEventListener("click",()=>{if(!ORIG)return;MANUAL=false;D=JSON.parse(JSON.stringify(ORIG));EXP=null;setJson();fillTeams();render();$("msg").textContent="원래 데이터로 되돌렸습니다"});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("json").value);$("msg").textContent="복사했습니다"}catch{$("msg").textContent="복사할 수 없습니다. 직접 선택해 복사하세요"}});
 addEventListener("claude:export",e=>e.detail.setRows("#rels",D.epics.map(x=>({"CR":x.key,"제목":x.title,"팀":x.team,"배포 task":x.rel||"미연결","단계":STAGES[x.st],"진행":`${x.done}/${x.total} pt`,"CI":x.ci,"체류 일수":x.age,"ASIL":x.asil}))));
 const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 const kst=iso=>{try{return new Date(iso).toLocaleString("ko-KR",{timeZone:"Asia/Seoul",dateStyle:"medium",timeStyle:"short"})}catch{return iso}};
-Promise.all([getJ("data/issues.json"),getJ("data/catalog.json"),getJ("data/metrics.json"),getJ("data/quality.json")]).then(([j,c,m,q])=>{
-  SRC={jira:j.source,site:j.site,jgen:j.generated,cgen:c.generated};
-  D={asOf:j.asOf,releases:j.releases,epics:j.epics,catalog:{...c,modcr:j.modcr||{}},quality:q,dora:m.dora,objectives:m.objectives,krs:m.krs,throughput:j.throughput||m.throughput,urls:j.urls||{}};
+const hm=t=>new Date(t).toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hour12:false});
+let LIVE=null,LAST=null,MANUAL=false;
+const SN=()=>LAST?.model.source==="jira"?"Jira 이슈":"issue 폴더의 샘플 티켓";
+// 새 이슈 데이터를 화면에 반영한다. 펼친 행과 필터는 그대로 둔다
+function applyIssues(){
+  const m=LAST.model;
+  D={...D,asOf:m.asOf,releases:m.releases,epics:m.epics,throughput:m.throughput,urls:m.urls,catalog:{...D.catalog,modcr:m.modcr}};
   ORIG=JSON.parse(JSON.stringify(D));
-  const live=j.source==="jira";
-  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=live?`Jira 실데이터 · ${kst(j.generated)} 수집`:`issue 폴더의 샘플 티켓 ${j.count}개 · ${kst(j.generated)} 수집`);
+  document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} ${m.count}개`);
+  $("badT").hidden=!LAST.errors.length;
+  $("badT").textContent=LAST.errors.length?`형식 오류 ${LAST.errors.length}건이 있어 해당 티켓이나 연결을 빼고 계산했습니다. ${LAST.errors.slice(0,3).join(" / ")}`:"";
+  if(MANUAL)return;
+  fillTeams();if(document.activeElement!==$("json"))setJson();render();
+}
+function onData(r){LAST=r;applyIssues();
+  if(r.changed?.length)$("chg").textContent=`${hm(Date.now())} 반영: ${r.changed.slice(0,4).join(", ")}${r.changed.length>4?` 외 ${r.changed.length-4}개`:""}`}
+function onStatus(s){
+  $("live").dataset.s=s.state;$("rf").disabled=s.state==="checking";
+  if(s.state==="checking"){$("liveT").textContent="최신 이슈 확인 중";return}
+  $("liveT").textContent=s.state==="ok"?`실시간 · ${hm(s.at)} 확인`:`${s.error}. ${s.at?`${hm(s.at)}에 확인한`:"마지막으로 저장된"} 데이터를 보여줍니다${s.retryAt?`. ${hm(s.retryAt)} 이후 다시 확인합니다`:""}`;
+}
+$("rf").addEventListener("click",()=>LIVE?.refresh());
+Promise.all([getJ("data/catalog.json"),getJ("data/metrics.json"),getJ("data/quality.json")]).then(async([c,m,q])=>{
+  D={...D,catalog:c,quality:q,dora:m.dora,objectives:m.objectives,krs:m.krs};
   document.querySelectorAll("[data-src=owners]").forEach(e=>e.textContent=`OWNERS 파일 ${c.modules.length}개 · ${kst(c.generated)} 수집`);
-  fillTeams();setJson();render();route();
-}).catch(err=>{$("headline").textContent="데이터를 불러오지 못했습니다";$("lede").textContent=`${err.message}. 로컬에서는 site 폴더에서 python3 -m http.server 로 띄워 주세요.`});
+  route();
+  LIVE=await connect(r=>{onData(r);if(!LIVE)route()},onStatus);
+}).catch(err=>{$("headline").textContent="데이터를 불러오지 못했습니다";$("lede").textContent=`${err.message}. 로컬에서는 node server/server.mjs 로 띄워 주세요.`;onStatus({state:"error",error:err.message})});
 }
 </script>
 </body>

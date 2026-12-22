@@ -28,8 +28,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: issue 티켓 검사와 수집
-        run: python3 scripts/collect_issues.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 화면은 티켓을 저장소에서 실시간으로 읽는다. 여기서는 형식을 검사하고 첫 화면용 원문을 묶는다
+      - name: issue 티켓 검사
+        run: node scripts/build_tickets.mjs
 
       - name: OWNERS 수집
         run: python3 scripts/collect_owners.py
