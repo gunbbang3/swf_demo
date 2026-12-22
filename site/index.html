@@ -245,6 +245,28 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 @media(max-width:1023px){#menu{display:grid}.side{transform:translateX(-100%);visibility:hidden;transition:transform .22s,visibility .22s;width:264px;background:var(--card)}.nav-open .side{transform:none;visibility:visible}.nav-open .shade{display:block;position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.4)}.nav-open{overflow:hidden}}
 @media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.dora,.objs{grid-template-columns:minmax(0,1fr)}.tabs{flex:1}.tabs a{flex:1;justify-content:center;padding:0 8px;font-size:14px}}
+.gt{border:1px solid var(--hair);border-radius:22px;background:var(--card);margin-top:24px;overflow-x:auto;overscroll-behavior-x:contain}
+.gt .gi{--lb:236px;min-width:900px;position:relative}
+.gt .gr{display:grid;grid-template-columns:var(--lb) minmax(0,1fr);position:relative}
+.gt .gl{position:sticky;left:0;z-index:3;background:var(--card);padding:7px 12px 7px 18px;font-size:14px;font-weight:600;line-height:1.35;border-inline-end:1px solid var(--hair);min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.gt .gl small{font-size:12px;font-weight:400;color:var(--fg2)}.gt .gl small.bad{color:var(--bad);font-weight:600}
+.gt .gl .kk{font:600 12px var(--mono);color:var(--fg2);text-decoration:none}.gt .gl a.kk{color:var(--blue)}.gt .gl a.kk:hover{text-decoration:underline}
+.gt .gc{position:relative}.gt .gr+.gr .gl,.gt .gr+.gr .gc{border-top:1px solid var(--hair)}
+.gt .mo{font-size:12px;color:var(--fg2)}.gt .mo .gl{min-height:46px;font-size:12px;font-weight:500;color:var(--fg2)}
+.gt .mo .gc span{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.35;padding:0 0 5px 6px;border-inline-start:1px solid var(--hair);white-space:nowrap}.gt .mo .gc b{font-weight:600;color:var(--fg)}
+.gt .ev .gl{min-height:56px}
+.gt .ev span{position:absolute;top:7px;bottom:7px;padding:0 8px;border-radius:8px;border:2px solid var(--card);background:var(--s0);background-clip:padding-box;display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.25;overflow:clip;white-space:nowrap;z-index:2}
+.gt .ev span>*{position:sticky;left:calc(var(--lb) + 8px);align-self:flex-start;max-width:100%}
+.gt .ev span b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.gt .ev span small{font-size:11px;color:var(--fg2)}.gt .ev .past{background-color:var(--fill);color:var(--fg2)}.gt .ev .now{background-color:var(--s4);color:light-dark(#fff,#0b1a2e)}.gt .ev .now small{color:inherit}
+.gt .vl{position:absolute;inset:46px 0 0 var(--lb);pointer-events:none;z-index:1}.gt .vl i{position:absolute;top:0;bottom:0;border-inline-start:1px solid var(--hair)}.gt .vl i.sh{background:light-dark(rgba(0,0,0,.025),rgba(255,255,255,.035))}.gt .vl i.td{width:2px;margin-inline-start:-1px;background:var(--blue);z-index:2}
+.gt .vl b{position:absolute;bottom:0;transform:translateX(-50%);font-size:11px;font-weight:600;color:#fff;background:light-dark(#0066cc,#1766b5);border-radius:6px;padding:1px 6px;white-space:nowrap;z-index:3}
+.gt .bx{position:absolute;top:50%;height:20px;margin-top:-10px;border-radius:5px;background:var(--s1);overflow:hidden;z-index:2;min-width:4px}.gt .bx i{display:block;height:100%;background:var(--s3)}
+.gt .bx.done{background:var(--s4)}.gt .bx.plan{background:var(--fill);border:1px solid var(--fg2)}
+.gt .bx.late{background:repeating-linear-gradient(135deg,var(--bad) 0 4px,transparent 4px 7px);border:1px solid var(--bad);border-radius:0 5px 5px 0}
+.gt .dt{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;color:var(--fg2);white-space:nowrap;padding-inline-start:7px;z-index:2;font-variant-numeric:tabular-nums}
+.gt .gl.foot,.gt .foot{height:30px;min-height:30px;padding:0}
+.glg i.late{background:repeating-linear-gradient(135deg,var(--bad) 0 3px,transparent 3px 5px);border:1px solid var(--bad)}.glg i.plan{background:var(--fill);border:1px solid var(--fg2)}
+@media(max-width:600px){.gt .gi{--lb:138px;min-width:860px}.gt .gl{padding-inline:12px 8px;font-size:13px}}
 .live{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;margin-top:8px}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.live[data-s=checking] i{background:var(--fg2)}.live[data-s=error] i{background:var(--warn)}.live button{min-height:36px;font-size:13px;padding:0 14px}.live button:disabled{opacity:.5}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -257,10 +279,15 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.12 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.13 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 이슈 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
+  <div id="gsec" hidden>
+    <div class="gt" id="gantt" tabindex="0" role="region" aria-label="프로젝트 일정 간트 차트"></div>
+    <div class="legend glg" style="margin-top:12px"><span><i style="background:var(--s4)"></i>완료</span><span><i style="background:var(--s3)"></i>진행 중 (진한 부분이 진행률)</span><span><i class="plan"></i>예정</span><span><i class="late"></i>예상 지연</span></div>
+    <details style="margin-top:14px"><summary>일정 표로 보기</summary><div class="scroll"><table><thead><tr><th>SW 배포</th><th>상태</th><th>시작</th><th>목표</th><th>예상 완료</th><th>제품 개발 단계</th><th>단계 시작까지</th></tr></thead><tbody id="gTab"></tbody></table></div></details>
+  </div>
   <div class="kpis" id="kpis"></div>
   <div class="filters">
     <select id="fTeam" aria-label="팀"></select>
@@ -312,7 +339,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.12 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.13 · <span id="qSrc"></span></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
   <div class="filters">
@@ -369,7 +396,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.12 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.13 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -388,7 +415,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.12 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.13 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -523,7 +550,7 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.12 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.13 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
@@ -539,7 +566,7 @@ function scope(){
   if(!ls.some(l=>l.id===LU))LU=ls[0]?.id??null;
   if(!LU){D=ALL;return}
   const on=x=>!x.lu?.length||x.lu.includes(LU),C=ALL.catalog,Q=ALL.quality,ms=(C?.modules||[]).filter(on),ps=new Set(ms.map(m=>m.p)),who=new Set(ms.flatMap(m=>[...m.o,...(m.inh||[])]));
-  D={...ALL,releases:ALL.releases.filter(on),epics:ALL.epics.filter(on),dora:ALL.dora?.[LU]??ALL.dora,
+  D={...ALL,schedule:ALL.schedule?.[LU],closed:(ALL.closed||[]).filter(on),releases:ALL.releases.filter(on),epics:ALL.epics.filter(on),dora:ALL.dora?.[LU]??ALL.dora,
     catalog:C&&{...C,modules:ms,people:Object.fromEntries(Object.entries(C.people||{}).filter(([id])=>who.has(id)))},
     quality:Q&&{...Q,modules:Q.modules.filter(m=>ps.has(m.p)),trend:Q.trends?.[LU]??Q.trend}};
 }
@@ -596,6 +623,40 @@ function filt(e){
   return true;
 }
 
+// 프로젝트 일정: 제품 개발 단계(schedule.json)를 배경으로 두고 SW 배포를 막대로 그린다
+function renderGantt(R){
+  const S=D.schedule,asOf=pd(D.asOf),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const ev=[...(S?.stages||[])].sort((a,b)=>a.start<b.start?-1:1),E=new Map(ev.map(e=>[e.id,e])),open=new Map(R.map(r=>[r.key,r])),cl=new Map((D.closed||[]).map(r=>[r.key,r]));
+  const plan=S?.sw_releases||[],used=new Set(plan.map(p=>p.task));
+  const rows=[...plan,...R.filter(r=>!used.has(r.key)).map(r=>({task:r.key}))].map(p=>{
+    const e=E.get(p.stage),r=open.get(p.task),c=cl.get(p.task);
+    if(r)return{key:r.key,name:r.name,x:r,e,s:r.start||iso(asOf),t:r.target,fc:iso(r.fc),st:"doing",pct:r.pct};
+    if(c)return{key:c.key,name:c.name,x:c,e,s:c.start,t:c.end,st:"done"};
+    return p.name&&{name:p.name,e,s:p.start,t:p.end,st:p.done?"done":"plan"};
+  }).filter(Boolean).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  $("gsec").hidden=!rows.length&&!ev.length;if($("gsec").hidden)return;
+  const all=[iso(asOf),...ev.map(e=>e.start),...rows.flatMap(r=>[r.s,r.t,r.fc||r.t])].sort(),a=pd(all[0]),b=pd(all.at(-1));
+  const from=new Date(a.getFullYear(),a.getMonth(),1),to=new Date(b.getFullYear(),b.getMonth()+3,1),span=days(from,to);
+  const X=d=>days(from,typeof d==="string"?pd(d):d)/span*100,md=d=>d.slice(5).replace("-",".");
+  const mo=[];for(let d=new Date(from);d<to;d=new Date(d.getFullYear(),d.getMonth()+1,1))mo.push(d);
+  const every=mo.length>30?3:1,months=mo.filter((d,i)=>i%every===0).map((d,i)=>`<span style="left:${X(d)}%"><b>${i===0||d.getFullYear()!==mo[(i-1)*every].getFullYear()?d.getFullYear():""}</b>${d.getMonth()+1}월</span>`).join("");
+  // 단계는 다음 단계가 시작할 때까지 이어진다. 마지막 단계는 차트 끝까지 그린다
+  const evs=ev.map((e,i)=>({...e,x:X(e.start),w:(ev[i+1]?X(ev[i+1].start):100)-X(e.start),now:e.start<=D.asOf&&!(ev[i+1]?.start<=D.asOf),past:ev[i+1]?.start<=D.asOf}));
+  const gap=r=>{if(!r.e)return["",r.key?"단계 연결 없음":""];const end=r.st==="doing"&&r.fc>r.t?r.fc:r.t,d=days(pd(end),pd(r.e.start));return d<0?["bad",`${r.e.name} 시작보다 ${-d}일 늦음`]:["",`${r.e.name} 시작 ${d}일 전${r.st==="done"?" 완료":""}`]};
+  const lbl={doing:"진행 중",done:"완료",plan:"예정"};
+  $("gantt").innerHTML=`<div class="gi"><div class="vl">${evs.map((e,i)=>`<i class="${i%2?"":"sh"}" style="left:${e.x}%;width:${e.w}%"></i>`).join("")}<i class="td" style="left:${X(asOf)}%"></i><b style="left:${X(asOf)}%">오늘 ${md(D.asOf)}</b></div>
+    <div class="gr mo"><div class="gl">일정</div><div class="gc">${months}</div></div>
+    <div class="gr ev"><div class="gl">제품 개발 단계</div><div class="gc">${evs.map(e=>`<span class="${e.now?"now":e.past?"past":""}" style="left:${e.x}%;width:${e.w}%" data-tip="${esc(e.name)} · ${esc(e.start)} 시작${e.now?" · 현재 단계":""}"><b>${esc(e.name)}</b><small>${md(e.start)}</small></span>`).join("")}</div></div>
+    ${rows.map(r=>{const g=gap(r),x=X(r.s),w=X(r.t)-x,late=r.st==="doing"&&r.fc>r.t,end=late?r.fc:r.t,tip=`${r.name} · ${lbl[r.st]} · ${md(r.s)}~${md(r.t)}${r.st==="doing"?` · ${Math.round(r.pct*100)}% · 예상 ${md(r.fc)}`:""}`;
+      return `<div class="gr"><div class="gl"><span>${r.key?kk(r.key)+" ":""}${esc(r.name)}${r.x?common(r.x):""}</span><small class="${g[0]}">${esc(g[1])}</small></div><div class="gc"><div class="bx ${r.st}" style="left:${x}%;width:${w}%${late?";border-radius:5px 0 0 5px":""}" data-tip="${esc(tip)}">${r.st==="doing"?`<i style="width:${r.pct*100}%"></i>`:""}</div>${late?`<div class="bx late" style="left:${X(r.t)}%;width:${X(r.fc)-X(r.t)}%" data-tip="${esc(tip)}"></div>`:""}<span class="dt" style="left:${X(end)}%">${md(r.t)}${late?` <b style="color:var(--bad)">예상 ${md(r.fc)}</b>`:""}</span></div></div>`}).join("")}
+    <div class="gr"><div class="gl foot"></div><div class="gc foot"></div></div></div>`;
+  $("gTab").innerHTML=rows.map(r=>`<tr><td>${r.key?esc(r.key)+" ":""}${esc(r.name)}</td><td>${lbl[r.st]}${r.st==="doing"?` ${Math.round(r.pct*100)}%`:""}</td><td>${esc(r.s)}</td><td>${esc(r.t)}</td><td>${r.fc?esc(r.fc):"–"}</td><td>${r.e?`${esc(r.e.name)} ${esc(r.e.start)}`:"–"}</td><td>${esc(gap(r)[1])||"–"}</td></tr>`).join("");
+  if(gKey!==LU+all[0]){gKey=LU+all[0];gCenter()}
+}
+let gKey=null;
+// 폭이 좁아 가로로 스크롤할 때 오늘이 보이도록 맞춘다
+function gCenter(){const g=$("gantt"),t=g.querySelector(".td"),l=g.querySelector(".gl");if(!t||!g.clientWidth)return;g.scrollLeft=t.offsetLeft-(g.clientWidth-l.offsetWidth)*.3}
+
 let tipT={};
 function render(){
   $("asof").textContent=fd(pd(D.asOf));
@@ -623,7 +684,7 @@ function render(){
       <div class="right"><span class="dday">D${r.dday>=0?"-":"+"}${Math.abs(r.dday)}</span><span class="pill p-${r.risk}">${RL[r.risk]}</span><span class="chev">자세히 ›</span></div>
     </button><div class="detail"><div class="why">${r.why.join(" · ")}</div><div class="scroll"><table class="stack"><thead><tr><th>CR</th><th>제목</th><th>팀</th><th>단계</th><th>진행</th><th>CI</th><th>체류</th><th>ASIL</th></tr></thead><tbody>${rows||'<tr><td colspan="8">필터에 맞는 CR이 없습니다</td></tr>'}</tbody></table></div></div></div>`;
   }).join(""):'<div class="card">필터에 맞는 배포 task가 없습니다.</div>';
-  renderTree(R);renderInsights();renderCatalog();renderQuality();
+  renderGantt(R);renderTree(R);renderInsights();renderCatalog();renderQuality();
   document.querySelectorAll(".rel").forEach(el=>{if(tipT[el.dataset.k]){el.classList.add("open");el.querySelector("button").setAttribute("aria-expanded","true")}});
 
   const cnt=STAGES.slice(0,5).map((s,i)=>open.filter(e=>e.st===i).length),mx=Math.max(...cnt,1);
@@ -720,7 +781,7 @@ function route(){   // 주소 형식: #메뉴 또는 #메뉴/라인업
   const [h,l]=decodeURIComponent(location.hash.slice(1)).split("/"),v0=VIEW;
   if(TABS.includes(h))VIEW=h;
   if((ALL.lineups||[]).some(x=>x.id===l)&&l!==LU){LU=l;try{localStorage.setItem("swf-lineup",l)}catch{}scope();$("fTeam").value=$("qDom").value=$("cDom").value="";EXP=null;fillTeams();render()}
-  frame();if(VIEW!==v0)scrollTo(0,0);qCharts();menu(false);
+  frame();if(VIEW!==v0)scrollTo(0,0);qCharts();if(VIEW!==v0)gCenter();menu(false);
 }
 function frame(){
   const ls=ALL.lineups||[],to=(v,l)=>"#"+v+(l?"/"+encodeURIComponent(l):"");
@@ -859,11 +920,11 @@ const SN=()=>LAST?.model.source==="jira"?"Jira 이슈":"issue 폴더의 샘플 �
 // 새 이슈 데이터를 화면에 반영한다. 펼친 행과 필터는 그대로 둔다
 function applyIssues(){
   const m=LAST.model;
-  const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
+  const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,schedule:m.schedule,closed:m.closed,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
   ORIG=JSON.parse(JSON.stringify(next));
   document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} 전체 ${m.count}개`);
   $("badT").hidden=!LAST.errors.length;
-  $("badT").textContent=LAST.errors.length?`형식 오류 ${LAST.errors.length}건이 있어 해당 티켓이나 연결을 빼고 계산했습니다. ${LAST.errors.slice(0,3).join(" / ")}`:"";
+  $("badT").textContent=LAST.errors.length?`형식 오류 ${LAST.errors.length}건이 있어 해당 항목을 빼고 계산했습니다. ${LAST.errors.slice(0,3).join(" / ")}`:"";
   if(MANUAL)return;
   ALL=next;scope();frame();fillTeams();if(document.activeElement!==$("json"))setJson();render();
 }

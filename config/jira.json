@@ -3,7 +3,7 @@
   "project": "SWF",
   "timezone_offset_hours": 9,
   "jql": {
-    "release": "project = {project} AND labels = deployment-task AND statusCategory != Done",
+    "release": "project = {project} AND labels = deployment-task AND (statusCategory != Done OR resolved >= -540d)",
     "cr_epic": "project = {project} AND issuetype = Epic AND labels = cr",
     "smoke_epic": "project = {project} AND issuetype = Epic AND labels = smoketest",
     "dev_task": "project = {project} AND labels = sw-dev",

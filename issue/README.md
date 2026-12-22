@@ -18,7 +18,7 @@ Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 �
 
 | type | 필수 필드 | 선택 필드 |
 |---|---|---|
-| 배포 task | summary, status, due | contains, lineup, domain, velocity(주간 완료 포인트) |
+| 배포 task | summary, status, due | contains, start(없으면 created), lineup, domain, velocity(주간 완료 포인트) |
 | CR epic | summary, status, status_since, updated, team | lineup(배포 task에 연결되지 않았을 때만), asil, module, ci(pass/fail), blocked(차단 사유), resolved |
 | SW 개발 task | summary, status, parent, points | team, module, resolved |
 | Smoketest epic | summary, status | |

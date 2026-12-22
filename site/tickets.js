@@ -18,10 +18,10 @@ const REQUIRED = {
   [ITV]: ["summary", "status", "parent", "date", "result", "passed", "total"],
 };
 const LISTS = new Set(["contains", "included", "lineup"]);
-const DATES = new Set(["due", "status_since", "updated", "created", "resolved", "date"]);
+const DATES = new Set(["due", "status_since", "updated", "created", "resolved", "date", "start"]);
 const NUMBERS = new Set(["points", "velocity", "passed", "total", "duration_h"]);
 
-const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+export const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 export const today = offsetHours => new Date(Date.now() + offsetHours * 36e5).toISOString().slice(0, 10);
 export const daysBetween = (from, to) => Math.max(Math.round((Date.parse(to) - Date.parse(from)) / 864e5), 0);
 export const isTicketPath = p => /^issue\/.+\.md$/.test(p) && !p.endsWith("/README.md");
@@ -116,9 +116,11 @@ export function buildModel(files, { urlBase = "" } = {}) {
   const releases = of(RELEASE).filter(r => r.status !== "완료").map(r => {
     const smoke = r.contains.filter(c => type(c) === SMOKE);
     if (smoke.length !== 1) warnings.push(`${r.key}의 smoketest epic이 ${smoke.length}개입니다 (1개여야 함)`);
-    return { key: r.key, name: r.summary, domain: r.domain ?? "", target: r.due, vel: r.velocity ?? null, lu: lineupsOf(r),
+    return { key: r.key, name: r.summary, domain: r.domain ?? "", start: r.start ?? r.created ?? null, target: r.due, vel: r.velocity ?? null, lu: lineupsOf(r),
       smoke: smoke.length ? { key: smoke[0], runs: runs[smoke[0]] || [] } : null };
   });
+  const closed = of(RELEASE).filter(r => r.status === "완료")
+    .map(r => ({ key: r.key, name: r.summary, start: r.start ?? r.created ?? r.due, end: r.resolved ?? r.due, lu: lineupsOf(r) }));
   const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
   const epics = of(CR).map(e => {
     const ts = tasks[e.key] || [], st = STAGES.indexOf(e.status);
@@ -127,7 +129,7 @@ export function buildModel(files, { urlBase = "" } = {}) {
       age: st < 5 ? days(e.status_since) : 0, idle: days(e.updated), ci: e.ci ?? "none", asil: e.asil ?? "QM", blk: e.blocked ?? null, tasks: ts };
   });
   const model = {
-    source: "issue", count: issues.size, asOf, lineups, releases, epics,
+    source: "issue", count: issues.size, asOf, lineups, releases, closed, epics,
     modcr: Object.fromEntries(of(CR).filter(e => e.module).map(e => [e.key, e.module])),
     urls: urlBase ? Object.fromEntries([...issues.values()].map(f => [f.key, urlBase + f.path])) : {},
   };

@@ -52,14 +52,17 @@ export function jiraSource({ base, email, token, config: C, lineups = [] }) {
         crs: Number(d.crs ?? 0), cl: d.cl ?? "", dur: Number(d.duration_h ?? 0), cause: d.cause ?? "" });
     }
     const relFields = Object.fromEntries(rel.map(r => [r.key, r.fields]));
-    const releases = rel.map(r => {
+    const isDone = r => state(r.fields) === "done", start = f => localDate(f.created);
+    const closed = rel.filter(isDone).map(({ key, fields: f }) => ({ key, name: f.summary, start: start(f), end: f.resolutiondate ? localDate(f.resolutiondate) : f.duedate ?? asOf, lu: lineupsOf(f) }));
+    for (const r of rel.filter(isDone)) for (const k of contained(r)) if (crKeys.has(k)) relOf[k] = r.key;
+    const releases = rel.filter(r => !isDone(r)).map(r => {
       const f = r.fields, keys = contained(r), smoke = keys.filter(k => smokeKeys.has(k)), vel = label(f, P.velocity);
       for (const k of keys) if (crKeys.has(k)) relOf[k] = r.key;
       if (smoke.length !== 1) warnings.push(`${r.key}의 smoketest epic이 ${smoke.length}개입니다 (1개여야 함)`);
       if (!f.duedate) warnings.push(`${r.key}: 목표일(duedate)이 없어 오늘로 계산합니다`);
       const recent = keys.flatMap(k => tasks[k] || []).filter(t => t.resolved && days(t.resolved) <= THROUGHPUT_DAYS);
       if (lineups.length && !lineupsOf(f).length) warnings.push(`${r.key}에 제품 라인업이 없어 모든 라인업에 표시합니다`);
-      return { key: r.key, lu: lineupsOf(f), name: f.summary, domain: label(f, P.domain) ?? "", target: f.duedate ?? asOf,
+      return { key: r.key, lu: lineupsOf(f), name: f.summary, domain: label(f, P.domain) ?? "", start: start(f), target: f.duedate ?? asOf,
         vel: vel ? Number(vel) : Math.max(sum(recent, "done") / 4, 1), smoke: smoke.length ? { key: smoke[0], runs: runs[smoke[0]] || [] } : null };
     });
     const epics = crs.map(({ key, fields: f }) => {
@@ -73,7 +76,7 @@ export function jiraSource({ base, email, token, config: C, lineups = [] }) {
         ci: label(f, P.ci) ?? "none", asil: (label(f, P.asil) ?? "QM").toUpperCase(), blk: f.labels.includes("blocked") ? "차단됨" : null, tasks: ts };
     });
     const all = [...rel, ...crs, ...smokes, ...dev, ...itv];
-    return { errors: [], warnings, model: { source: "jira", count: all.length, asOf, lineups, releases, epics, modcr,
+    return { errors: [], warnings, model: { source: "jira", count: all.length, asOf, lineups, releases, closed, epics, modcr,
       urls: Object.fromEntries(all.map(i => [i.key, `${base}/browse/${i.key}`])) } };
   };
 }
