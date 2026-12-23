@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { isQualityPath } from "../site/quality.js";
 import { SCHEDULE_PATH } from "../site/schedule.js";
 import { isTicketPath } from "../site/tickets.js";
+import { isTracePath } from "../site/trace.js";
 
 /** 저장소의 dir 폴더에서 조건에 맞는 파일을 { 경로: 본문 }으로 읽는다. */
 function read(root, dir, wanted) {
@@ -14,3 +15,4 @@ function read(root, dir, wanted) {
 export const readTickets = root => read(root, "issue", p => isTicketPath(p) || p === "issue/project.json");
 export const readSchedule = root => read(root, "schedule", p => p === SCHEDULE_PATH);
 export const readQuality = root => read(root, "quality", isQualityPath);
+export const readTrace = root => read(root, "traceability", isTracePath);

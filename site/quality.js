@@ -1,5 +1,6 @@
 // quality/ 폴더의 Markdown을 SW 품질 화면의 데이터로 바꾼다. 형식은 quality/README.md에 있다.
 // 브라우저와 배포 전 검사가 함께 쓴다. 잘못된 파일은 빼고 계산하며 이유를 errors에 담는다.
+import { frontMatter, tables } from "./markdown.js";
 import { isDate } from "./tickets.js";
 
 export const GATES_PATH = "quality/gates.md";
@@ -18,25 +19,6 @@ const LABEL = { mandatory: "Mandatory 위반", required: "Required 위반", new:
   statement: "구문 커버리지", branch: "분기 커버리지", mcdc: "MC/DC 커버리지" };
 
 const addDays = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
-const cells = line => line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replaceAll("\\|", "|"));
-
-/** 제목마다 첫 번째 표를 { 제목: [{ 열 이름: 값 }] }으로 읽는다. */
-function tables(text) {
-  const out = {};
-  let title = "", head = null;
-  for (const line of text.split(/\r?\n/)) {
-    const h = line.match(/^#+\s+(.+?)\s*$/);
-    if (h) [title, head] = [h[1], null];
-    else if (!line.trim().startsWith("|")) head = null;
-    else if (!head) {
-      if (!out[title]) out[title] = [], head = cells(line);
-    } else if (!/^[\s|:-]+$/.test(line)) {
-      const c = cells(line);
-      out[title].push(Object.fromEntries(head.map((k, i) => [k, c[i] ?? ""])));
-    }
-  }
-  return out;
-}
 
 function number(row, key) {
   const v = Number(row[key]);
@@ -57,7 +39,7 @@ function coverage(row) {
 }
 
 function parseModule(text) {
-  const front = Object.fromEntries((text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "").split(/\r?\n/).map(l => l.match(/^(\w+):\s*(.*?)\s*$/)).filter(Boolean).map(m => [m[1], m[2]]));
+  const front = frontMatter(text);
   if (!isDate(front.measured)) throw new Error(`measured 날짜가 잘못됐습니다: ${front.measured ?? "없음"}`);
   const T = tables(text), row = Object.fromEntries(COLS.map(k => [k, 0]));
   const findings = [];

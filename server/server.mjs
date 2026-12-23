@@ -14,7 +14,7 @@ import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEDULE_PATH, withSchedule } from "../site/schedule.js";
 import { buildModel } from "../site/tickets.js";
-import { readQuality, readSchedule, readTickets } from "./folder.mjs";
+import { readQuality, readSchedule, readTickets, readTrace } from "./folder.mjs";
 import { jiraSource } from "./jira.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), SITE = join(ROOT, "site");
@@ -33,7 +33,7 @@ const load = set ? jiraSource({ base, email, token, config: json("config/jira.js
 let good = null, at = 0, failed = false, pending = null;
 function issues() {
   if (Date.now() - at < ttl * 1000 && (good || failed)) return Promise.resolve();
-  return pending ??= load().then(r => ({ ...withSchedule(r, readSchedule(ROOT)[SCHEDULE_PATH]), quality: readQuality(ROOT) })).then(r => {
+  return pending ??= load().then(r => ({ ...withSchedule(r, readSchedule(ROOT)[SCHEDULE_PATH]), quality: readQuality(ROOT), trace: readTrace(ROOT) })).then(r => {
     good = { ...r, version: createHash("sha1").update(JSON.stringify(r)).digest("hex").slice(0, 12) };
     failed = false;
   }, e => {

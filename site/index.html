@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SW Factory Dashboard</title>
-<meta name="claude:search" content="SW Factory 프로젝트 진행 관측 대시보드입니다. SW 품질 탭에서 모듈별 정적분석, 단위테스트, 커버리지와 품질 게이트를 봅니다. 배포 task가 contains 관계로 묶은 CR epic, SW 개발 task, 그리고 smoketest epic과 nightly 통합검증 task를 Jira Structure처럼 펼쳐 보는 계층 트리와 진행 상태, 그리고 DORA 4대 지표와 OKR KR 진척을 담은 거시 인사이트 탭, 디렉토리별 OWNERS 파일로 모듈별 code owner와 사람별 담당을 보여주는 SW 카탈로그 탭, 일정 위험, 단계별 흐름, 정체된 CR, 팀별 WIP, 연결 누락 같은 데이터 위생 문제를 한 화면에서 봅니다. 애플 스타일의 밝은 카드와 가로 막대 차트로 구성된 릴리스 트래커이자 observability 대시보드입니다.">
+<meta name="claude:search" content="SW Factory 프로젝트 진행 관측 대시보드입니다. SW 품질 탭에서 모듈별 정적분석, 단위테스트, 커버리지와 품질 게이트를 보고, 추적성 탭에서 요구사항, 코드, 단위테스트 연결의 누락을 관리합니다. 배포 task가 contains 관계로 묶은 CR epic, SW 개발 task, 그리고 smoketest epic과 nightly 통합검증 task를 Jira Structure처럼 펼쳐 보는 계층 트리와 진행 상태, 그리고 DORA 4대 지표와 OKR KR 진척을 담은 거시 인사이트 탭, 디렉토리별 OWNERS 파일로 모듈별 code owner와 사람별 담당을 보여주는 SW 카탈로그 탭, 일정 위험, 단계별 흐름, 정체된 CR, 팀별 WIP, 연결 누락 같은 데이터 위생 문제를 한 화면에서 봅니다. 애플 스타일의 밝은 카드와 가로 막대 차트로 구성된 릴리스 트래커이자 observability 대시보드입니다.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#000000);--band:light-dark(#f5f5f7,#111113);--card:light-dark(#ffffff,#1c1c1e);
@@ -217,6 +217,12 @@ footer{color:var(--fg2);font-size:13px}
 .qdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.qdg h4{margin:0 0 6px;font-size:14px}
 .ql{list-style:none;margin:0;padding:0;font-size:13px}.ql li{padding:7px 0;border-top:1px solid var(--hair);overflow-wrap:anywhere}.ql li:first-child{border-top:0}
 .ql code{font:12px var(--mono);color:var(--fg2);display:block}
+.tct td,.tcd td{vertical-align:top}.tct small,.tcd small{display:block;color:var(--fg2);font-size:12px}.tct .x,.tcd .x{color:var(--bad);font-weight:600}.tcd .w{color:var(--warn);font-weight:600}
+.tx,.qt td,.tct td{word-break:keep-all}
+.tg2{font:600 13px var(--mono);overflow-wrap:anywhere}.tx{display:block;margin-top:2px}.tcd code{display:block;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+.tct td:nth-child(3),.tcd td:nth-child(2),.tcp{white-space:nowrap}.tcp{font-variant-numeric:tabular-nums}
+.tcf .row{grid-template-columns:8.5em minmax(0,1fr) 4.5em}.tcf .v small{display:inline-block;min-width:2.2em;margin-inline-start:4px;font-weight:500;color:var(--bad)}.card.flat{background:var(--band);border:0}
+@media(min-width:601px){.tct td:first-child{width:42%}.tct td:last-child{width:22%}.tcd td:first-child{width:34%}.qt .tcd td:nth-child(2){white-space:nowrap}}
 .p-none{color:var(--fg2);background:var(--fill)}
 .qch{margin-top:16px}.qch svg{display:block;overflow:visible}.qch text{font:12px var(--f);fill:var(--fg2);font-variant-numeric:tabular-nums}
 .qch .h rect{fill:transparent}.qch .h line{stroke:var(--fg2);opacity:0}.qch .h:hover line{opacity:1}
@@ -276,14 +282,14 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><details class="grp" id="info" open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500a7.500 7.500 0 1 0 0 15a7.500 7.500 0 1 0 0-15M10 9v5M10 6v.100"/></svg>정보<svg class="cv2" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg></summary><a href="#model" data-t="model">데이터 모델</a></details></nav></aside>
+<aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#trace" data-t="trace"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7.500h4v5h-4zM13.500 2.500h4v5h-4zM13.500 12.500h4v5h-4zM6.500 10h3.500M13.500 5H10v10h3.500"/></svg>추적성</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><details class="grp" id="info" open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500a7.500 7.500 0 1 0 0 15a7.500 7.500 0 1 0 0-15M10 9v5M10 6v.100"/></svg>정보<svg class="cv2" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg></summary><a href="#model" data-t="model">데이터 모델</a></details></nav></aside>
 <div class="shade" id="shade"></div>
 <header class="top"><button class="ghost" id="menu" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></svg></button><nav class="tabs" id="lus" aria-label="제품 라인업" hidden></nav></header>
 <p class="note" id="fatal" role="alert" style="color:var(--bad);padding:12px max(4vw,16px)" hidden></p>
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.16 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.17 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 데이터 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
@@ -343,7 +349,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.16 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.17 · <span id="qSrc"></span></p>
   <p class="note" id="badQ" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
@@ -399,9 +405,57 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   <p class="note" style="margin-top:14px">SARIF, JUnit, LCOV 리포트를 Markdown으로 바꾸는 스크립트가 있어 분석 도구를 바꿔도 화면은 그대로 씁니다.</p>
 </div></section>
 </div>
+<div class="tab" id="tab-trace" hidden>
+<section class="band"><div class="in">
+  <p class="note">v0.8.17 · <span id="tcSrc"></span></p>
+  <p class="note" id="badR" style="color:var(--bad);margin-top:6px" hidden></p>
+  <h1 style="margin-top:8px">추적성</h1>
+  <div class="kpis" id="tcK"></div>
+  <div class="grid2">
+    <div class="card flat"><h3>요구사항에서 단위검증까지</h3><p class="note">승인된 요구사항 가운데 각 단계까지 이어진 수</p><div class="rows tcf" id="tcF"></div></div>
+    <div class="card flat"><h3>미해결 누락 추이</h3><p class="note">매주 월요일, 마지막은 기준일. 끊어진 링크와 재확인 필요 포함</p><div class="qch" id="tcC"></div></div>
+  </div>
+</div></section>
+<section class="band g"><div class="in">
+  <h2>누락 관리</h2>
+  <p class="sub">기한이 지난 항목, 조치 계획이 없는 항목, ASIL이 높은 항목이 먼저 나옵니다. 예외로 승인된 항목은 조치 상태에서 골라 볼 수 있습니다.</p>
+  <div class="filters">
+    <select id="tcKind" aria-label="누락 종류"></select>
+    <select id="tcAct" aria-label="조치 상태"><option value="">미해결 전체</option><option value="none">조치 계획 없음</option><option value="late">기한 지남</option><option value="doing">조치 중</option><option value="exempt">예외 승인</option></select>
+    <select id="tcDom" aria-label="도메인"></select>
+    <input type="search" id="tcQ" placeholder="요구사항, 모듈, 담당자, 티켓 검색" aria-label="추적성 검색">
+  </div>
+  <p class="note" id="tcN" role="status" style="margin-top:14px"></p>
+  <div class="card" style="margin-top:8px;padding:8px 20px"><div class="scroll"><table class="stack tct"><thead><tr><th>대상</th><th>누락</th><th>ASIL</th><th>담당</th><th>조치</th></tr></thead><tbody id="tcB"></tbody></table></div></div>
+  <button class="ghost" id="tcMore" style="margin-top:14px" hidden></button>
+</div></section>
+<section class="band"><div class="in">
+  <h2>모듈별 추적성</h2>
+  <p class="sub">행을 누르면 요구사항마다 연결된 코드와 단위테스트를 봅니다.</p>
+  <div class="card" style="margin-top:24px;padding:8px 20px"><div class="scroll"><table class="stack qt" id="tcMT"><thead><tr><th>모듈</th><th>추적 완료</th><th>구현 연결</th><th>단위검증 연결</th><th>미해결 누락</th><th>담당</th></tr></thead><tbody id="tcM"></tbody></table></div></div>
+</div></section>
+<section class="band g"><div class="in">
+  <h2>판정 기준과 데이터 흐름</h2>
+  <div class="card" style="margin-top:24px;padding:8px 20px"><div class="scroll"><table class="stack"><thead><tr><th>누락</th><th>조건</th><th>해결 방법</th></tr></thead><tbody>
+    <tr><td><b>구현 누락</b></td><td>승인된 요구사항에 연결된 코드가 없음</td><td>구현하고 요구사항 ID를 연결</td></tr>
+    <tr><td><b>단위검증 누락</b></td><td>승인된 요구사항에 연결된 단위테스트가 없음</td><td>테스트를 추가하거나, 다른 방법으로 검증했으면 사유를 적고 예외 승인</td></tr>
+    <tr><td><b>재확인 필요</b></td><td>연결한 뒤 요구사항의 내용이나 ASIL이 바뀜</td><td>코드와 테스트가 여전히 맞는지 확인하고 링크의 버전을 갱신</td></tr>
+    <tr><td><b>요구사항 없는 코드</b></td><td>코드에 요구사항이 적혀 있지 않음</td><td>요구사항을 연결하거나 만들고, 필요 없는 코드면 삭제</td></tr>
+    <tr><td><b>요구사항 없는 테스트</b></td><td>테스트에 요구사항이 적혀 있지 않음</td><td>요구사항을 연결</td></tr>
+    <tr><td><b>끊어진 링크</b></td><td>없거나 폐기된 요구사항을 가리킴</td><td>올바른 요구사항으로 고치거나 링크를 삭제</td></tr>
+  </tbody></table></div></div>
+  <div class="model">
+    <div class="node"><em>요구사항 · 코드 · 테스트</em><b>요구사항 ID</b><span>코드와 단위테스트에 어떤 요구사항을 위한 것인지 기록</span></div>
+    <div class="arrow"><b>→</b>수집</div>
+    <div class="node"><em>traceability/modules/*.md</em><b>모듈별 Markdown</b><span>요구사항, 코드, 단위테스트 연결과 조치. 지금은 샘플</span></div>
+    <div class="arrow"><b>→</b>실시간 조회</div>
+    <div class="node"><em>Dashboard</em><b>추적성</b><span>누락 판정, 조치 현황, 추이. 테스트 실패는 SW 품질 데이터에서 확인</span></div>
+  </div>
+</div></section>
+</div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.16 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.17 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -420,7 +474,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.16 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.17 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -555,12 +609,13 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.16 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.17 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
 import{connect}from"./live.js";
 import{buildQuality}from"./quality.js";
+import{KINDS,buildTrace,traceTrend}from"./trace.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
@@ -574,7 +629,8 @@ function scope(){
   const on=x=>!x.lu?.length||x.lu.includes(LU),C=ALL.catalog,Q=ALL.quality,ms=(C?.modules||[]).filter(on),ps=new Set(ms.map(m=>m.p)),who=new Set(ms.flatMap(m=>[...m.o,...(m.inh||[])]));
   D={...ALL,schedule:ALL.schedule?.[LU],closed:(ALL.closed||[]).filter(on),releases:ALL.releases.filter(on),epics:ALL.epics.filter(on),dora:ALL.dora?.[LU]??ALL.dora,
     catalog:C&&{...C,modules:ms,people:Object.fromEntries(Object.entries(C.people||{}).filter(([id])=>who.has(id)))},
-    quality:Q&&{...Q,modules:Q.modules.filter(m=>ps.has(m.p)),trend:Q.trends?.[LU]??Q.trend}};
+    quality:Q&&{...Q,modules:Q.modules.filter(m=>ps.has(m.p)),trend:Q.trends?.[LU]??Q.trend},
+    trace:ALL.trace&&{...ALL.trace,modules:ALL.trace.modules.filter(m=>ps.has(m.p))}};
 }
 const thru=t=>D.throughput?.[t]??D.epics.filter(e=>e.team===t&&e.recent).length;
 const $=i=>document.getElementById(i);
@@ -698,7 +754,7 @@ function render(){
       <div class="right"><span class="dday">D${r.dday>=0?"-":"+"}${Math.abs(r.dday)}</span><span class="pill p-${r.risk}">${RL[r.risk]}</span><span class="chev">자세히 ›</span></div>
     </button><div class="detail"><div class="why">${r.why.join(" · ")}</div><div class="scroll"><table class="stack"><thead><tr><th>CR</th><th>제목</th><th>팀</th><th>단계</th><th>진행</th><th>CI</th><th>체류</th><th>ASIL</th></tr></thead><tbody>${rows||'<tr><td colspan="8">필터에 맞는 CR이 없습니다</td></tr>'}</tbody></table></div></div></div>`;
   }).join(""):'<div class="card">필터에 맞는 배포 task가 없습니다.</div>';
-  renderGantt(R);renderTree(R);renderInsights();renderCatalog();renderQuality();
+  renderGantt(R);renderTree(R);renderInsights();renderCatalog();renderQuality();renderTrace();
   document.querySelectorAll(".rel").forEach(el=>{if(tipT[el.dataset.k]){el.classList.add("open");el.querySelector("button").setAttribute("aria-expanded","true")}});
 
   const cnt=STAGES.slice(0,5).map((s,i)=>open.filter(e=>e.st===i).length),mx=Math.max(...cnt,1);
@@ -789,19 +845,19 @@ function renderInsights(){
   $("krs").innerHTML=(D.objectives||[]).map(o=>{const ks=P.filter(k=>k.o===o.k);return `<div class="krg"><h3>${esc(o.k)} <span>${esc(o.t)}</span></h3>${ks.map(k=>{const st=krSt(k.p),sym=k.dir==="ge"?"≥":"≤";
     return `<div class="kr"><div class="d"><b>${esc(o.k)} · ${esc(k.k)}</b><p>${esc(k.t)}</p><small>출처 ${esc(k.src)}</small></div><div class="c">${fmt(k.cur)}<small>목표 ${sym} ${fmt(k.target)} ${esc(k.unit)} · 시작 ${fmt(k.base)}</small></div>${spark(k.s||trend(k.base,k.cur),k.target)}<span class="pill p-${st[0]}">${st[1]} ${Math.round(Math.min(k.p,1)*100)}%</span></div>`}).join("")}</div>`}).join("");
 }
-const TABS=["progress","quality","insights","catalog","model"];
+const TABS=["progress","quality","trace","insights","catalog","model"];
 let VIEW="progress";
 function route(){   // 주소 형식: #메뉴 또는 #메뉴/라인업
   const [h,l]=decodeURIComponent(location.hash.slice(1)).split("/"),v0=VIEW;
   if(TABS.includes(h))VIEW=h;
-  if((ALL.lineups||[]).some(x=>x.id===l)&&l!==LU){LU=l;try{localStorage.setItem("swf-lineup",l)}catch{}scope();$("fTeam").value=$("qDom").value=$("cDom").value="";EXP=null;fillTeams();render()}
-  frame();if(VIEW!==v0)scrollTo(0,0);qCharts();if(VIEW!==v0)gCenter();menu(false);
+  if((ALL.lineups||[]).some(x=>x.id===l)&&l!==LU){LU=l;try{localStorage.setItem("swf-lineup",l)}catch{}scope();$("fTeam").value=$("qDom").value=$("tcDom").value=$("cDom").value="";EXP=null;fillTeams();render()}
+  frame();if(VIEW!==v0)scrollTo(0,0);qCharts();tcChart();if(VIEW!==v0)gCenter();menu(false);
 }
 function frame(){
   const ls=ALL.lineups||[],to=(v,l)=>"#"+v+(l?"/"+encodeURIComponent(l):"");
   TABS.forEach(x=>{$("tab-"+x).hidden=x!==VIEW;const a=document.querySelector(`[data-t="${x}"]`);a.href=to(x,LU);x===VIEW?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
   if(VIEW==="model")$("info").open=true;
-  if(VIEW==="quality")$("qSrc").parentElement.after($("live"));else if(VIEW==="progress")$("asof").parentElement.after($("live"));
+  if(VIEW==="quality")$("qSrc").parentElement.after($("live"));else if(VIEW==="trace")$("tcSrc").parentElement.after($("live"));else if(VIEW==="progress")$("asof").parentElement.after($("live"));
   $("lus").hidden=ls.length<2;
   $("lus").innerHTML=ls.map(l=>`<a href="${esc(to(VIEW,l.id))}"${l.id===LU?' aria-current="true"':""}>${esc(l.name)}</a>`).join("");
   document.title=[document.querySelector(`[data-t="${VIEW}"]`).textContent,ls.find(l=>l.id===LU)?.name,"SW Factory Dashboard"].filter(Boolean).join(" · ");
@@ -828,7 +884,7 @@ function renderCatalog(){
     [`${INACT}일 넘게 CL이 없는 owner`,ina.map(m=>[m.p,m.o.filter(inact).map(id=>`${nm(id)} ${P[id].last}일`).join(", ")]),"퇴사·이동 여부를 확인하고 OWNERS를 갱신합니다."]];
   $("catHyg").innerHTML=HC.map(h=>`<div class="card"><div class="big" style="color:${h[1].length?"var(--bad)":"var(--ok)"}">${h[1].length}</div><h3 style="margin-top:8px">${h[0]}</h3><p class="note">${h[2]}</p><ul>${h[1].map(x=>`<li><span>${esc(x[0])}</span><span>${esc(x[1])}</span></li>`).join("")}</ul></div>`).join("");
 }
-function fillDoms(){const w=$("qDom").value;$("qDom").innerHTML='<option value="">모든 도메인</option>'+[...new Set((D.catalog?.modules||[]).map(m=>m.dom))].map(d=>`<option${d===w?" selected":""}>${esc(d)}</option>`).join("");const v=$("cDom").value;$("cDom").innerHTML='<option value="">모든 도메인</option>'+[...new Set((D.catalog?.modules||[]).map(m=>m.dom))].map(d=>`<option${d===v?" selected":""}>${esc(d)}</option>`).join("")}
+function fillDoms(){for(const i of ["qDom","tcDom","cDom"]){const w=$(i).value;$(i).innerHTML='<option value="">모든 도메인</option>'+[...new Set((D.catalog?.modules||[]).map(m=>m.dom))].map(d=>`<option${d===w?" selected":""}>${esc(d)}</option>`).join("")}}
 ["cDom","cFlag"].forEach(i=>$(i).addEventListener("change",renderCatalog));
 $("cQ").addEventListener("input",renderCatalog);
 $("tab-catalog").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(!b)return;$("cQ").value=b.dataset.who;$("cDom").value="";$("cFlag").value="";renderCatalog();$("cQ").scrollIntoView({block:"center",behavior:"smooth"})});
@@ -890,7 +946,7 @@ function qDetail(m){
   <div><h4>파일별 커버리지</h4><div class="scroll"><table><thead><tr><th>파일</th>${CV.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${m.files.map(x=>`<tr><td>${esc(x.file.split("/").pop())}</td>${CV.map(c=>{const v=cov(x,c);return `<td>${v==null?"–":cut(v)+"%"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div></div></div>${cr}<p class="note">원본: ${qLink(m)}</p>`;
 }
 function qChart(id,series,o={}){
-  const el=$(id),T=D.quality.trend,W=el.clientWidth,H=200,n=T.length;if(!W)return;
+  const el=$(id),T=o.data||D.quality.trend,W=el.clientWidth,H=200,n=T.length;if(!W)return;
   const all=series.flatMap(s=>s.v).filter(v=>v!=null),pc=o.pct,R=pc?66:o.bars?6:36,L=34,B=24,top=10;
   const step=pc?10:[1,2,5,10,20,25,50,100,200,500].find(s=>Math.max(...all)/s<=4)||1000;
   const lo=pc?Math.floor(Math.min(...all)/10)*10:0,hi=Math.max(lo+step,Math.ceil(Math.max(...all)/step)*step);
@@ -910,7 +966,62 @@ function qCharts(){
 }
 ["qDom","qSt"].forEach(i=>$(i).addEventListener("change",renderQuality));$("qQ").addEventListener("input",renderQuality);
 $("qB").addEventListener("click",e=>{const r=e.target.closest("tr.m");if(!r)return;const k=r.dataset.q;QX.has(k)?QX.delete(k):QX.add(k);renderQuality();if(e.target.closest("button"))document.querySelector(`[data-q="${CSS.escape(k)}"] .tg`)?.focus()});
-let qRz;addEventListener("resize",()=>{clearTimeout(qRz);qRz=setTimeout(qCharts,120)});
+let qRz;addEventListener("resize",()=>{clearTimeout(qRz);qRz=setTimeout(()=>{qCharts();tcChart()},120)});
+
+const KP={impl:"bad",test:"bad",broken:"bad",suspect:"warn",code:"warn",tc:"warn"},AO=["D","C","B","A","TCL","QM"];
+let TX=new Set(),TALL=false;const TN=12;
+$("tcKind").innerHTML='<option value="">모든 누락</option>'+Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const asilN=a=>a==="QM"||a==="TCL"?a:"ASIL "+a,md=s=>s.slice(5).replace("-","."),short=s=>s.replace(/^monorepo\/.*\/(?=[^/]+$)/,"");
+const tcLink=m=>/^https:/.test(D.base||"")&&!(m.none&&!m.broken)?`<a href="${esc(D.base+m.path)}" style="color:var(--blue)">${esc(m.path)}</a>`:esc(m.path);
+const kindPill=k=>`<span class="pill p-${KP[k]}">${KINDS[k]}</span>`;
+function tcMods(){const by=new Map((D.catalog?.modules||[]).map(m=>[m.p,m]));return(D.trace?.modules||[]).map(t=>({...(by.get(t.p)||{n:t.p,asil:"QM",dom:"",team:"",o:[]}),...t}))}
+// 조치 칸. 티켓은 끝났는데 누락이 남아 있으면 티켓을 다시 열어야 하므로 표시한다
+function tcAction(i,tk){
+  if(!i.act)return '<span class="x">조치 계획 없음</span>';
+  const a=i.act,t=tk.get(a.ticket),u=D.urls?.[a.ticket],link=a.ticket?(u?`<a href="${esc(u)}" style="color:var(--blue)">${esc(a.ticket)}</a>`:esc(a.ticket)):"";
+  return `<span>${i.exempt?"예외 승인":link||"조치 중"}${t?` · ${{todo:"할 일",doing:"진행 중",done:"완료"}[t.st]}`:""}</span>${a.due&&!i.exempt?`<small${i.late?' class="x"':""}>기한 ${esc(md(a.due))}${i.late?`, ${days(pd(a.due),pd(D.asOf))}일 지남`:""}</small>`:""}${t?.st==="done"&&!i.exempt?'<small class="x">티켓은 완료됐지만 누락이 남아 있음</small>':""}${a.note?`<small>${esc(a.note)}</small>`:""}`;
+}
+function renderTrace(){
+  if(!D.trace){$("tcB").innerHTML='<tr><td colspan="5">추적성 데이터가 없습니다</td></tr>';$("tcM").innerHTML=$("tcK").innerHTML=$("tcF").innerHTML=$("tcC").innerHTML=$("tcN").textContent="";return}
+  const M=tcMods(),has=M.filter(m=>!m.none),P=D.catalog?.people||{},nm=id=>P[id]?.n||id,sum=k=>has.reduce((s,m)=>s+m[k],0);
+  const tk=new Map(ALL.epics.flatMap(e=>e.tasks||[]).map(t=>[t.key,t]));
+  const all=has.flatMap(m=>m.items.map(i=>({...i,m}))),open=all.filter(i=>!i.exempt),n=(...k)=>open.filter(i=>k.includes(i.kind)).length,reqs=sum("reqs"),noact=open.filter(i=>!i.act).length;
+  $("tcSrc").textContent=`기준일 ${D.asOf.replaceAll("-",".")} · traceability 폴더의 샘플 파일 전체 ${D.trace.count}개`;
+  $("tcK").innerHTML=[["추적 완료 요구사항",sum("traced"),`/ ${reqs}`],["구현 누락",n("impl"),"건",1],["단위검증 누락",n("test"),"건",1],["요구사항 없는 코드·테스트",n("code","tc"),"건",1],["조치 계획 없는 누락",noact,`/ ${open.length}`,1]].map(k=>`<div class="kpi${k[3]&&k[1]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
+  $("tcF").innerHTML=[["승인된 요구사항",reqs],["코드에 연결",sum("code")],["단위테스트에 연결",sum("tests")],["테스트 모두 통과",sum("passed")]].map(([l,v],i)=>`<div class="row"><span class="lb">${l}</span><div class="track" data-tip="${l} ${v}개, ${reqs?cut(v/reqs*100):0}%"><span style="width:${reqs?v/reqs*100:0}%;background:var(--s3)"></span></div><span class="v">${v}<small>${i&&v<reqs?`−${reqs-v}`:""}</small></span></div>`).join("");
+
+  const kd=$("tcKind").value,ac=$("tcAct").value,dom=$("tcDom").value,q=$("tcQ").value.trim().toLowerCase();
+  const own=i=>i.act?.owner?[i.act.owner]:i.m.o;
+  const rows=all.filter(i=>(ac==="exempt"?i.exempt:!i.exempt)&&(ac!=="none"||!i.act)&&(ac!=="late"||i.late)&&(ac!=="doing"||i.act)&&(!kd||i.kind===kd)&&(!dom||i.m.dom===dom)&&(!q||`${i.target} ${i.text} ${i.m.p} ${i.m.n} ${i.m.team} ${own(i).map(nm).join(" ")} ${i.act?.ticket??""}`.toLowerCase().includes(q)))
+    .sort((a,b)=>b.late-a.late||!!a.act-!!b.act||AO.indexOf(a.asil)-AO.indexOf(b.asil)||(a.act?.due??"").localeCompare(b.act?.due??"")||a.target.localeCompare(b.target));
+  $("tcN").textContent=`${rows.length}건`;
+  $("tcMore").hidden=rows.length<=TN;$("tcMore").textContent=TALL?"처음 "+TN+"건만 보기":`나머지 ${rows.length-TN}건 더 보기`;
+  $("tcB").innerHTML=rows.slice(0,TALL?rows.length:TN).map(i=>`<tr><td><b class="tg2">${esc(short(i.target))}</b>${i.text?`<span class="tx">${esc(i.text)}</span>`:""}<small>${esc(i.m.p)} · ${esc(i.m.n)}${common(i.m)}</small></td><td>${kindPill(i.kind)}</td><td>${esc(asilN(i.asil))}</td><td>${own(i).length?own(i).map(x=>esc(nm(x))).join(", "):'<span class="x">미지정</span>'}<small>${esc(i.m.team)}</small></td><td>${tcAction(i,tk)}</td></tr>`).join("")||'<tr><td colspan="5">조건에 맞는 누락이 없습니다</td></tr>';
+
+  const part=(v,t)=>`<div class="tcp"><span class="mini"><i style="width:${t?v/t*100:0}%"></i></span>${v}<span class="note"> / ${t}</span></div>`;
+  $("tcM").innerHTML=[...M].sort((a,b)=>!!b.none-!!a.none||b.gaps-a.gaps||AO.indexOf(a.asil)-AO.indexOf(b.asil)).map(m=>{
+    const o=TX.has(m.p),head=`<tr class="m" data-q="${esc(m.p)}"><td><div class="path"><button class="tg" aria-expanded="${o}" aria-label="${esc(m.n)} 자세히"><i>▶</i></button><div><b style="font:600 13px var(--mono)">${esc(m.p)}</b>${common(m)}<small>${esc(m.n)} · ${esc(asilN(m.asil))}</small></div></div></td>`;
+    const kinds=m.none?[]:Object.keys(KINDS).map(k=>[k,m.items.filter(i=>i.kind===k&&!i.exempt).length]).filter(x=>x[1]);
+    const body=m.none?`<td colspan="4"><span class="pill p-none">추적성 데이터 없음</span><small style="margin-top:4px;white-space:normal">${m.broken?"파일 형식이 잘못됐습니다":"파일이 없습니다"}: ${tcLink(m)}</small></td>`
+      :`<td>${part(m.traced,m.reqs)}</td><td>${part(m.code,m.reqs)}</td><td>${part(m.tests,m.reqs)}</td><td>${m.gaps?`<b>${m.gaps}건</b><small style="white-space:normal">${kinds.map(([k,c])=>`${KINDS[k]} ${c}`).join(", ")}</small>`:"없음"}</td>`;
+    return head+body+`<td>${m.o.length?m.o.map(id=>esc(nm(id))).join(", "):'<span class="x">미지정</span>'}<small>${esc(m.team)}</small></td></tr>`+(o?`<tr class="qd"><td colspan="6">${tcDetail(m)}</td></tr>`:"")}).join("");
+  tcChart();
+}
+function tcDetail(m){
+  if(m.none)return `<p>${m.broken?"파일 형식이 잘못돼 읽지 못했습니다":"이 모듈의 추적성 데이터가 없습니다. 파일을 추가하면 여기에 나옵니다"}: ${tcLink(m)}</p>`;
+  const cell=(l,miss,ex)=>l.map(x=>`<code>${esc(short(x.target))}${x.stale?' <span class="w">재확인</span>':""}${x.fail?' <span class="x">테스트 실패</span>':""}</code>`).join("")||(ex?'<span class="note">예외 승인</span>':miss?'<span class="x">없음</span>':'<span class="note">없음</span>');
+  const loose=m.items.filter(i=>["code","tc","broken"].includes(i.kind)&&!i.exempt);
+  return `<div class="scroll"><table class="stack tcd"><thead><tr><th>요구사항</th><th>ASIL</th><th>코드</th><th>단위테스트</th></tr></thead><tbody>${m.list.map(r=>`<tr><td><b class="tg2">${esc(r.id)}</b>${r.st!=="승인"?` <span class="cm">${esc(r.st)}</span>`:""}<span class="tx">${esc(r.text)}</span><small>버전 ${esc(r.ver)}</small></td><td>${esc(asilN(r.asil))}</td><td>${cell(r.code,r.kinds.includes("impl"),r.exempt.includes("impl"))}</td><td>${cell(r.tests,r.kinds.includes("test"),r.exempt.includes("test"))}</td></tr>`).join("")}</tbody></table></div>
+  ${loose.length?`<h4 style="margin:16px 0 4px;font-size:14px">요구사항과 이어지지 않은 코드와 테스트</h4><ul class="ql">${loose.map(i=>`<li>${KINDS[i.kind]}${i.text?` · ${esc(i.text)}`:""}<code>${esc(short(i.target))}</code></li>`).join("")}</ul>`:""}<p class="note" style="margin-top:12px">원본: ${tcLink(m)}</p>`;
+}
+function tcChart(){
+  if(!D.trace||$("tab-trace").hidden)return;
+  const T=traceTrend(D.trace.modules);if(T.length<2){$("tcC").innerHTML='<p class="note">이력이 없습니다</p>';return}
+  qChart("tcC",[{n:"미해결 누락",c:"var(--s3)",v:T.map(t=>t.gaps)}],{data:T});
+}
+["tcKind","tcAct","tcDom"].forEach(i=>$(i).addEventListener("change",renderTrace));$("tcQ").addEventListener("input",renderTrace);
+$("tcMore").addEventListener("click",()=>{TALL=!TALL;renderTrace();if(!TALL)$("tcN").scrollIntoView({block:"center"})});
+$("tcM").addEventListener("click",e=>{const r=e.target.closest("tr.m");if(!r||e.target.closest("a"))return;const k=r.dataset.q;TX.has(k)?TX.delete(k):TX.add(k);renderTrace();if(e.target.closest("button"))document.querySelector(`#tcM [data-q="${CSS.escape(k)}"] .tg`)?.focus()});
 
 function fillTeams(){
   fillDoms();
@@ -940,6 +1051,8 @@ function applyIssues(){
   const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,schedule:m.schedule,closed:m.closed,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
   const q=buildQuality(LAST.quality||{},{modules:next.catalog.modules,lineups:m.lineups,asOf:m.asOf});next.quality=q.quality;next.base=m.base;
   $("badQ").hidden=!q.errors.length;$("badQ").textContent=q.errors.length?`형식 오류 ${q.errors.length}건이 있어 해당 파일을 빼고 계산했습니다. ${q.errors.slice(0,3).join(" / ")}`:"";
+  const t=buildTrace(LAST.trace||{},{modules:next.catalog.modules,quality:q.quality,asOf:m.asOf});next.trace=t.trace;
+  $("badR").hidden=!t.errors.length;$("badR").textContent=t.errors.length?`형식 오류 ${t.errors.length}건이 있어 해당 파일을 빼고 계산했습니다. ${t.errors.slice(0,3).join(" / ")}`:"";
   ORIG=JSON.parse(JSON.stringify(next));
   document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} 전체 ${m.count}개`);
   $("badT").hidden=!LAST.errors.length;
