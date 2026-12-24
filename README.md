@@ -10,12 +10,13 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 | `site/` | 대시보드 (정적 HTML). `site/data/*.json`을 읽어 그립니다 |
 | `issue/` | Jira를 대신하는 Markdown 티켓. 형식은 [issue/README.md](issue/README.md) |
 | `schedule/` | 제품 개발 단계와 SW 배포 계획. 간트 차트가 읽음. 형식은 [schedule/README.md](schedule/README.md) |
-| `site/live.js`, `site/tickets.js`, `site/schedule.js`, `site/quality.js`, `site/trace.js` | 화면이 티켓, 일정, 품질, 추적성 데이터를 실시간으로 읽고 계산하는 코드 |
+| `site/live.js`, `site/tickets.js`, `site/schedule.js`, `site/quality.js`, `site/trace.js` | 화면이 데이터를 읽고 계산하는 코드 |
 | `scripts/build_tickets.mjs` | 배포 전 형식 검사, 첫 화면용 원문 묶음(`site/data/tickets.json`) 생성 |
 | `server/` | Jira를 실시간 조회하는 서버. 사내에 둘 때 사용 |
 | `scripts/collect_owners.py` | `monorepo/**/OWNERS` → `site/data/catalog.json` |
 | `quality/` | 모듈별 정적분석·단위테스트·커버리지 Markdown(샘플)과 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
-| `traceability/` | 모듈별 요구사항·코드·단위테스트 연결과 누락 조치 Markdown(샘플). 형식은 [traceability/README.md](traceability/README.md) |
+| `monorepo/*/*/docs/`, `src/`, `test/` | sphinx-needs 요구사항 문서와 추적성 표식이 있는 샘플 소스. 형식은 [traceability/README.md](traceability/README.md) |
+| `scripts/collect_trace.py` | sphinx-needs 빌드 결과 → `site/data/trace.json` |
 | `scripts/import_quality.py` | SARIF·JUnit·LCOV 리포트를 `quality/`의 Markdown으로 변환 |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |
 | `site/data/metrics.json` | DORA·OKR 수치 (샘플. Buildkite 연동 전) |
@@ -24,16 +25,17 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 
 ## 이슈 데이터가 반영되는 방식
 
-이슈, 일정, 품질, 추적성 데이터는 빌드할 때 굳히지 않고, 화면이 열려 있는 동안 원본에서 읽습니다. 어디서 읽을지는 `site/data/source.json`이 정합니다.
+이슈, 일정, 품질 데이터는 빌드할 때 굳히지 않고, 화면이 열려 있는 동안 원본에서 읽습니다. 어디서 읽을지는 `site/data/source.json`이 정합니다.
 
 | 방식 | 원본 | 확인 주기 | 쓰는 곳 |
 |---|---|---|---|
-| `github` | 이 저장소 `main`의 `issue/`, `schedule/`, `quality/`, `traceability/` 폴더 | 열 때, 3분마다, 새로고침 버튼 | GitHub Pages (지금) |
+| `github` | 이 저장소 `main`의 `issue/`, `schedule/`, `quality/` 폴더 | 열 때, 3분마다, 새로고침 버튼 | GitHub Pages (지금) |
 | `api` | `server/server.mjs`가 조회한 Jira | 열 때, 30초마다, 새로고침 버튼 | 사내 서버 |
 
 - 화면은 먼저 배포 때 묶은 티켓으로 그린 뒤, 바뀐 티켓만 받아 다시 계산합니다.
 - 조회에 실패하면 마지막 데이터를 보여주고 화면에 그 사실을 표시합니다. 로그인 없는 GitHub 조회는 IP마다 시간당 60회까지입니다.
-- 일정, 품질, 추적성 데이터는 Jira를 연결해도 저장소의 파일에서 읽습니다.
+- 일정과 품질 데이터는 Jira를 연결해도 저장소의 파일에서 읽습니다.
+- 추적성은 sphinx-needs 빌드가 필요해 배포할 때 갱신됩니다. 열려 있는 화면은 새 빌드 결과를 3분마다 확인합니다.
 - OWNERS와 DORA·OKR은 배포할 때 갱신됩니다.
 
 ## 제품 라인업
@@ -47,6 +49,8 @@ node server/server.mjs      # http://127.0.0.1:8080, issue/ 폴더를 읽음
 ```
 
 파일을 고치면 30초 안에 열린 화면에 반영됩니다. Node 20 이상이 필요하고 설치할 패키지는 없습니다.
+
+추적성 화면은 sphinx-needs 문서를 먼저 빌드해야 나옵니다. 방법은 [traceability/README.md](traceability/README.md)의 "빌드"에 있습니다.
 
 ## 실제 Jira 연결
 

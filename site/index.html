@@ -289,7 +289,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.17 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.18 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 데이터 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
@@ -349,7 +349,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.17 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.18 · <span id="qSrc"></span></p>
   <p class="note" id="badQ" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
@@ -407,8 +407,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-trace" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.17 · <span id="tcSrc"></span></p>
-  <p class="note" id="badR" style="color:var(--bad);margin-top:6px" hidden></p>
+  <p class="note">v0.8.18 · <span id="tcSrc"></span></p>
   <h1 style="margin-top:8px">추적성</h1>
   <div class="kpis" id="tcK"></div>
   <div class="grid2">
@@ -439,23 +438,52 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   <div class="card" style="margin-top:24px;padding:8px 20px"><div class="scroll"><table class="stack"><thead><tr><th>누락</th><th>조건</th><th>해결 방법</th></tr></thead><tbody>
     <tr><td><b>구현 누락</b></td><td>승인된 요구사항에 연결된 코드가 없음</td><td>구현하고 요구사항 ID를 연결</td></tr>
     <tr><td><b>단위검증 누락</b></td><td>승인된 요구사항에 연결된 단위테스트가 없음</td><td>테스트를 추가하거나, 다른 방법으로 검증했으면 사유를 적고 예외 승인</td></tr>
-    <tr><td><b>재확인 필요</b></td><td>연결한 뒤 요구사항의 내용이나 ASIL이 바뀜</td><td>코드와 테스트가 여전히 맞는지 확인하고 링크의 버전을 갱신</td></tr>
-    <tr><td><b>요구사항 없는 코드</b></td><td>코드에 요구사항이 적혀 있지 않음</td><td>요구사항을 연결하거나 만들고, 필요 없는 코드면 삭제</td></tr>
-    <tr><td><b>요구사항 없는 테스트</b></td><td>테스트에 요구사항이 적혀 있지 않음</td><td>요구사항을 연결</td></tr>
+    <tr><td><b>재확인 필요</b></td><td>연결한 뒤 요구사항의 제목, 내용, ASIL이 바뀜</td><td>코드와 테스트가 여전히 맞는지 확인하고 링크의 지문을 갱신</td></tr>
+    <tr><td><b>요구사항 없는 코드</b></td><td>함수에 표식이 없거나, 표식에 요구사항이 없음</td><td>요구사항을 연결하거나 만들고, 필요 없는 코드면 삭제</td></tr>
+    <tr><td><b>요구사항 없는 테스트</b></td><td>테스트 함수에 표식이 없거나, 표식에 요구사항이 없음</td><td>요구사항을 연결</td></tr>
     <tr><td><b>끊어진 링크</b></td><td>없거나 폐기된 요구사항을 가리킴</td><td>올바른 요구사항으로 고치거나 링크를 삭제</td></tr>
   </tbody></table></div></div>
   <div class="model">
-    <div class="node"><em>요구사항 · 코드 · 테스트</em><b>요구사항 ID</b><span>코드와 단위테스트에 어떤 요구사항을 위한 것인지 기록</span></div>
-    <div class="arrow"><b>→</b>수집</div>
-    <div class="node"><em>traceability/modules/*.md</em><b>모듈별 Markdown</b><span>요구사항, 코드, 단위테스트 연결과 조치. 지금은 샘플</span></div>
-    <div class="arrow"><b>→</b>실시간 조회</div>
+    <div class="node"><em>sphinx-needs</em><b>요구사항 문서</b><span>모듈마다 docs/requirements.rst. 요구사항과 누락 조치</span></div>
+    <div class="arrow"><b>+</b>요구사항 ID</div>
+    <div class="node"><em>sphinx-codelinks</em><b>소스의 표식</b><span>코드는 @impl, 단위테스트는 @test 주석으로 요구사항에 연결</span></div>
+    <div class="arrow"><b>→</b>sphinx-build</div>
+    <div class="node"><em>needs.json</em><b>연결 데이터</b><span>표식 없는 함수도 함께 수집</span></div>
+    <div class="arrow"><b>→</b>빌드마다 갱신</div>
     <div class="node"><em>Dashboard</em><b>추적성</b><span>누락 판정, 조치 현황, 추이. 테스트 실패는 SW 품질 데이터에서 확인</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>요구사항과 조치 (docs/requirements.rst)</h3>
+<pre>.. swreq:: 융합 거리 범위 검사
+   :id: SWRQ_RDF_002
+   :status: approved
+   :asil: D
+
+   융합 거리가 0 m 이하이거나 250 m를
+   넘으면 고장으로 판정한다.
+
+.. action:: 성능 저하 알림: 단위검증 누락
+   :id: ACT_RDF_001
+   :status: open
+   :resolves: SWRQ_RDF_004
+   :gap: missing_test
+   :assignee: park.jh
+   :due: 2026-12-23
+   :ticket: SWD-10634</pre></div>
+    <div class="card"><h3>코드와 단위테스트의 표식</h3>
+<pre>// @impl 융합 거리 범위 검사, IMPL_RDF_002, SWRQ_RDF_002[fp.startswith('361886ef')]
+int check_range(void) { ... }
+
+// @test 경계값, TEST_RDF_002, SWRQ_RDF_002[fp.startswith('361886ef')]
+void test_check_range(void) { ... }</pre>
+      <p class="note" style="margin-top:8px">fp는 sphinx-needs가 요구사항의 제목, 내용, ASIL로 만드는 지문입니다. 요구사항이 바뀌면 지문이 달라져 재확인 필요로 나옵니다. 지금 지문은 모듈별 추적성에서 요구사항마다 보입니다.</p>
+      <p class="note" style="margin-top:8px"><a href="docs/index.html" style="color:var(--blue)" target="_blank" rel="noopener">전체 sphinx-needs 문서 보기</a></p></div>
   </div>
 </div></section>
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.17 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.18 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -474,7 +502,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.17 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.18 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -609,13 +637,13 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.17 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.18 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
 import{connect}from"./live.js";
 import{buildQuality}from"./quality.js";
-import{KINDS,buildTrace,traceTrend}from"./trace.js";
+import{KINDS,STATES,buildTrace,traceTrend}from"./trace.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
@@ -972,7 +1000,9 @@ const KP={impl:"bad",test:"bad",broken:"bad",suspect:"warn",code:"warn",tc:"warn
 let TX=new Set(),TALL=false;const TN=12;
 $("tcKind").innerHTML='<option value="">모든 누락</option>'+Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 const asilN=a=>a==="QM"||a==="TCL"?a:"ASIL "+a,md=s=>s.slice(5).replace("-","."),short=s=>s.replace(/^monorepo\/.*\/(?=[^/]+$)/,"");
-const tcLink=m=>/^https:/.test(D.base||"")&&!(m.none&&!m.broken)?`<a href="${esc(D.base+m.path)}" style="color:var(--blue)">${esc(m.path)}</a>`:esc(m.path);
+const docUrl=d=>`docs/${esc(d)}`,aBlue=(u,t)=>`<a href="${u}" style="color:inherit" target="_blank" rel="noopener">${t}</a>`;
+// 대상 이름. 요구사항은 문서로, 코드와 테스트는 소스의 해당 줄로 이어진다
+const tcName=i=>i.doc?aBlue(docUrl(i.doc),esc(i.id)):i.url?aBlue(esc(i.url),esc(short(i.at))):esc(short(i.at));
 const kindPill=k=>`<span class="pill p-${KP[k]}">${KINDS[k]}</span>`;
 function tcMods(){const by=new Map((D.catalog?.modules||[]).map(m=>[m.p,m]));return(D.trace?.modules||[]).map(t=>({...(by.get(t.p)||{n:t.p,asil:"QM",dom:"",team:"",o:[]}),...t}))}
 // 조치 칸. 티켓은 끝났는데 누락이 남아 있으면 티켓을 다시 열어야 하므로 표시한다
@@ -982,37 +1012,37 @@ function tcAction(i,tk){
   return `<span>${i.exempt?"예외 승인":link||"조치 중"}${t?` · ${{todo:"할 일",doing:"진행 중",done:"완료"}[t.st]}`:""}</span>${a.due&&!i.exempt?`<small${i.late?' class="x"':""}>기한 ${esc(md(a.due))}${i.late?`, ${days(pd(a.due),pd(D.asOf))}일 지남`:""}</small>`:""}${t?.st==="done"&&!i.exempt?'<small class="x">티켓은 완료됐지만 누락이 남아 있음</small>':""}${a.note?`<small>${esc(a.note)}</small>`:""}`;
 }
 function renderTrace(){
-  if(!D.trace){$("tcB").innerHTML='<tr><td colspan="5">추적성 데이터가 없습니다</td></tr>';$("tcM").innerHTML=$("tcK").innerHTML=$("tcF").innerHTML=$("tcC").innerHTML=$("tcN").textContent="";return}
+  if(!D.trace){$("tcB").innerHTML='<tr><td colspan="5">추적성 데이터가 없습니다. sphinx-needs 문서를 빌드하고 scripts/collect_trace.py를 실행하세요</td></tr>';$("tcM").innerHTML=$("tcK").innerHTML=$("tcF").innerHTML=$("tcC").innerHTML=$("tcN").textContent="";return}
   const M=tcMods(),has=M.filter(m=>!m.none),P=D.catalog?.people||{},nm=id=>P[id]?.n||id,sum=k=>has.reduce((s,m)=>s+m[k],0);
   const tk=new Map(ALL.epics.flatMap(e=>e.tasks||[]).map(t=>[t.key,t]));
   const all=has.flatMap(m=>m.items.map(i=>({...i,m}))),open=all.filter(i=>!i.exempt),n=(...k)=>open.filter(i=>k.includes(i.kind)).length,reqs=sum("reqs"),noact=open.filter(i=>!i.act).length;
-  $("tcSrc").textContent=`기준일 ${D.asOf.replaceAll("-",".")} · traceability 폴더의 샘플 파일 전체 ${D.trace.count}개`;
+  $("tcSrc").textContent=`기준일 ${D.asOf.replaceAll("-",".")} · 샘플 요구사항 · sphinx-needs 빌드 ${kst(D.trace.generated)} (${D.trace.commit.slice(0,7)})`;
   $("tcK").innerHTML=[["추적 완료 요구사항",sum("traced"),`/ ${reqs}`],["구현 누락",n("impl"),"건",1],["단위검증 누락",n("test"),"건",1],["요구사항 없는 코드·테스트",n("code","tc"),"건",1],["조치 계획 없는 누락",noact,`/ ${open.length}`,1]].map(k=>`<div class="kpi${k[3]&&k[1]?" alert":""}"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join("");
   $("tcF").innerHTML=[["승인된 요구사항",reqs],["코드에 연결",sum("code")],["단위테스트에 연결",sum("tests")],["테스트 모두 통과",sum("passed")]].map(([l,v],i)=>`<div class="row"><span class="lb">${l}</span><div class="track" data-tip="${l} ${v}개, ${reqs?cut(v/reqs*100):0}%"><span style="width:${reqs?v/reqs*100:0}%;background:var(--s3)"></span></div><span class="v">${v}<small>${i&&v<reqs?`−${reqs-v}`:""}</small></span></div>`).join("");
 
   const kd=$("tcKind").value,ac=$("tcAct").value,dom=$("tcDom").value,q=$("tcQ").value.trim().toLowerCase();
-  const own=i=>i.act?.owner?[i.act.owner]:i.m.o;
-  const rows=all.filter(i=>(ac==="exempt"?i.exempt:!i.exempt)&&(ac!=="none"||!i.act)&&(ac!=="late"||i.late)&&(ac!=="doing"||i.act)&&(!kd||i.kind===kd)&&(!dom||i.m.dom===dom)&&(!q||`${i.target} ${i.text} ${i.m.p} ${i.m.n} ${i.m.team} ${own(i).map(nm).join(" ")} ${i.act?.ticket??""}`.toLowerCase().includes(q)))
-    .sort((a,b)=>b.late-a.late||!!a.act-!!b.act||AO.indexOf(a.asil)-AO.indexOf(b.asil)||(a.act?.due??"").localeCompare(b.act?.due??"")||a.target.localeCompare(b.target));
+  const own=i=>i.act?.assignee?[i.act.assignee]:i.m.o;
+  const rows=all.filter(i=>(ac==="exempt"?i.exempt:!i.exempt)&&(ac!=="none"||!i.act)&&(ac!=="late"||i.late)&&(ac!=="doing"||i.act)&&(!kd||i.kind===kd)&&(!dom||i.m.dom===dom)&&(!q||`${i.id??""} ${i.at??""} ${i.title??""} ${i.text} ${i.m.p} ${i.m.n} ${i.m.team} ${own(i).map(nm).join(" ")} ${i.act?.ticket??""}`.toLowerCase().includes(q)))
+    .sort((a,b)=>b.late-a.late||!!a.act-!!b.act||AO.indexOf(a.asil)-AO.indexOf(b.asil)||(a.act?.due??"").localeCompare(b.act?.due??"")||(a.id??a.at).localeCompare(b.id??b.at));
   $("tcN").textContent=`${rows.length}건`;
   $("tcMore").hidden=rows.length<=TN;$("tcMore").textContent=TALL?"처음 "+TN+"건만 보기":`나머지 ${rows.length-TN}건 더 보기`;
-  $("tcB").innerHTML=rows.slice(0,TALL?rows.length:TN).map(i=>`<tr><td><b class="tg2">${esc(short(i.target))}</b>${i.text?`<span class="tx">${esc(i.text)}</span>`:""}<small>${esc(i.m.p)} · ${esc(i.m.n)}${common(i.m)}</small></td><td>${kindPill(i.kind)}</td><td>${esc(asilN(i.asil))}</td><td>${own(i).length?own(i).map(x=>esc(nm(x))).join(", "):'<span class="x">미지정</span>'}<small>${esc(i.m.team)}</small></td><td>${tcAction(i,tk)}</td></tr>`).join("")||'<tr><td colspan="5">조건에 맞는 누락이 없습니다</td></tr>';
+  $("tcB").innerHTML=rows.slice(0,TALL?rows.length:TN).map(i=>`<tr><td><b class="tg2">${tcName(i)}</b>${i.text?`<span class="tx">${esc(i.text)}</span>`:""}<small>${esc(i.m.p)} · ${esc(i.m.n)}${common(i.m)}</small></td><td>${kindPill(i.kind)}</td><td>${esc(asilN(i.asil))}</td><td>${own(i).length?own(i).map(x=>esc(nm(x))).join(", "):'<span class="x">미지정</span>'}<small>${esc(i.m.team)}</small></td><td>${tcAction(i,tk)}</td></tr>`).join("")||'<tr><td colspan="5">조건에 맞는 누락이 없습니다</td></tr>';
 
   const part=(v,t)=>`<div class="tcp"><span class="mini"><i style="width:${t?v/t*100:0}%"></i></span>${v}<span class="note"> / ${t}</span></div>`;
   $("tcM").innerHTML=[...M].sort((a,b)=>!!b.none-!!a.none||b.gaps-a.gaps||AO.indexOf(a.asil)-AO.indexOf(b.asil)).map(m=>{
     const o=TX.has(m.p),head=`<tr class="m" data-q="${esc(m.p)}"><td><div class="path"><button class="tg" aria-expanded="${o}" aria-label="${esc(m.n)} 자세히"><i>▶</i></button><div><b style="font:600 13px var(--mono)">${esc(m.p)}</b>${common(m)}<small>${esc(m.n)} · ${esc(asilN(m.asil))}</small></div></div></td>`;
     const kinds=m.none?[]:Object.keys(KINDS).map(k=>[k,m.items.filter(i=>i.kind===k&&!i.exempt).length]).filter(x=>x[1]);
-    const body=m.none?`<td colspan="4"><span class="pill p-none">추적성 데이터 없음</span><small style="margin-top:4px;white-space:normal">${m.broken?"파일 형식이 잘못됐습니다":"파일이 없습니다"}: ${tcLink(m)}</small></td>`
+    const body=m.none?`<td colspan="4"><span class="pill p-none">요구사항 문서 없음</span><small style="margin-top:4px;white-space:normal">요구사항 문서가 없습니다: ${esc(m.path)}</small></td>`
       :`<td>${part(m.traced,m.reqs)}</td><td>${part(m.code,m.reqs)}</td><td>${part(m.tests,m.reqs)}</td><td>${m.gaps?`<b>${m.gaps}건</b><small style="white-space:normal">${kinds.map(([k,c])=>`${KINDS[k]} ${c}`).join(", ")}</small>`:"없음"}</td>`;
     return head+body+`<td>${m.o.length?m.o.map(id=>esc(nm(id))).join(", "):'<span class="x">미지정</span>'}<small>${esc(m.team)}</small></td></tr>`+(o?`<tr class="qd"><td colspan="6">${tcDetail(m)}</td></tr>`:"")}).join("");
   tcChart();
 }
 function tcDetail(m){
-  if(m.none)return `<p>${m.broken?"파일 형식이 잘못돼 읽지 못했습니다":"이 모듈의 추적성 데이터가 없습니다. 파일을 추가하면 여기에 나옵니다"}: ${tcLink(m)}</p>`;
-  const cell=(l,miss,ex)=>l.map(x=>`<code>${esc(short(x.target))}${x.stale?' <span class="w">재확인</span>':""}${x.fail?' <span class="x">테스트 실패</span>':""}</code>`).join("")||(ex?'<span class="note">예외 승인</span>':miss?'<span class="x">없음</span>':'<span class="note">없음</span>');
-  const loose=m.items.filter(i=>["code","tc","broken"].includes(i.kind)&&!i.exempt);
-  return `<div class="scroll"><table class="stack tcd"><thead><tr><th>요구사항</th><th>ASIL</th><th>코드</th><th>단위테스트</th></tr></thead><tbody>${m.list.map(r=>`<tr><td><b class="tg2">${esc(r.id)}</b>${r.st!=="승인"?` <span class="cm">${esc(r.st)}</span>`:""}<span class="tx">${esc(r.text)}</span><small>버전 ${esc(r.ver)}</small></td><td>${esc(asilN(r.asil))}</td><td>${cell(r.code,r.kinds.includes("impl"),r.exempt.includes("impl"))}</td><td>${cell(r.tests,r.kinds.includes("test"),r.exempt.includes("test"))}</td></tr>`).join("")}</tbody></table></div>
-  ${loose.length?`<h4 style="margin:16px 0 4px;font-size:14px">요구사항과 이어지지 않은 코드와 테스트</h4><ul class="ql">${loose.map(i=>`<li>${KINDS[i.kind]}${i.text?` · ${esc(i.text)}`:""}<code>${esc(short(i.target))}</code></li>`).join("")}</ul>`:""}<p class="note" style="margin-top:12px">원본: ${tcLink(m)}</p>`;
+  if(m.none)return `<p>이 모듈의 요구사항 문서가 없습니다. 파일을 추가하면 다음 빌드부터 여기에 나옵니다: ${esc(m.path)}</p>`;
+  const cell=(l,miss,ex)=>l.map(x=>`<code>${tcName(x)}${x.title?` · ${esc(x.title)}`:""}${x.stale?' <span class="w">재확인</span>':""}${x.fail?' <span class="x">테스트 실패</span>':""}</code>`).join("")||(ex?'<span class="note">예외 승인</span>':miss?'<span class="x">없음</span>':'<span class="note">없음</span>');
+  const loose=m.items.filter(i=>["code","tc","broken"].includes(i.kind)&&!i.exempt),page=m.list[0]?.doc.split("#")[0];
+  return `<div class="scroll"><table class="stack tcd"><thead><tr><th>요구사항</th><th>ASIL</th><th>코드</th><th>단위테스트</th></tr></thead><tbody>${m.list.map(r=>`<tr><td><b class="tg2">${tcName(r)}</b> ${esc(r.title)}${r.st!=="approved"?` <span class="cm">${esc(STATES[r.st])}</span>`:""}<span class="tx">${esc(r.text)}</span><small>지문 ${esc(r.fp.slice(0,8))}</small></td><td>${esc(asilN(r.asil))}</td><td>${cell(r.code.map(x=>({...x,title:""})),r.kinds.includes("impl"),r.exempt.includes("impl"))}</td><td>${cell(r.tests,r.kinds.includes("test"),r.exempt.includes("test"))}</td></tr>`).join("")}</tbody></table></div>
+  ${loose.length?`<h4 style="margin:16px 0 4px;font-size:14px">요구사항과 이어지지 않은 코드와 테스트</h4><ul class="ql">${loose.map(i=>`<li>${KINDS[i.kind]} · ${esc(i.text)}<code>${tcName(i)}</code></li>`).join("")}</ul>`:""}${page?`<p class="note" style="margin-top:12px"><a href="${docUrl(page)}" style="color:var(--blue)" target="_blank" rel="noopener">sphinx-needs 문서 보기</a> · 원본 ${esc(m.path)}</p>`:""}`;
 }
 function tcChart(){
   if(!D.trace||$("tab-trace").hidden)return;
@@ -1051,8 +1081,7 @@ function applyIssues(){
   const next={...(ORIG||ALL),asOf:m.asOf,lineups:m.lineups,schedule:m.schedule,closed:m.closed,releases:m.releases,epics:m.epics,urls:m.urls,catalog:{...(ORIG||ALL).catalog,modcr:m.modcr}};
   const q=buildQuality(LAST.quality||{},{modules:next.catalog.modules,lineups:m.lineups,asOf:m.asOf});next.quality=q.quality;next.base=m.base;
   $("badQ").hidden=!q.errors.length;$("badQ").textContent=q.errors.length?`형식 오류 ${q.errors.length}건이 있어 해당 파일을 빼고 계산했습니다. ${q.errors.slice(0,3).join(" / ")}`:"";
-  const t=buildTrace(LAST.trace||{},{modules:next.catalog.modules,quality:q.quality,asOf:m.asOf});next.trace=t.trace;
-  $("badR").hidden=!t.errors.length;$("badR").textContent=t.errors.length?`형식 오류 ${t.errors.length}건이 있어 해당 파일을 빼고 계산했습니다. ${t.errors.slice(0,3).join(" / ")}`:"";
+  next.trace=LAST.trace?buildTrace(LAST.trace,{modules:next.catalog.modules,quality:q.quality,asOf:m.asOf}):null;
   ORIG=JSON.parse(JSON.stringify(next));
   document.querySelectorAll("[data-src=jira]").forEach(e=>e.textContent=`${SN()} 전체 ${m.count}개`);
   $("badT").hidden=!LAST.errors.length;

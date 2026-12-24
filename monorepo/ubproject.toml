@@ -1,0 +1,118 @@
+# sphinx-needs(요구사항)와 sphinx-codelinks(소스 표식) 설정. 형식 설명은 traceability/README.md에 있다.
+[needs]
+id_required = true
+id_regex = "^(SWRQ|IMPL|TEST|ACT)_[A-Z]+_[0-9]{3}$"
+build_json = true
+json_remove_defaults = true
+
+[[needs.types]]
+directive = "swreq"
+title = "SW 요구사항"
+prefix = "SWRQ_"
+color = "#BFD8D2"
+
+[[needs.types]]
+directive = "impl"
+title = "구현"
+prefix = "IMPL_"
+color = "#DF744A"
+
+[[needs.types]]
+directive = "test"
+title = "단위테스트"
+prefix = "TEST_"
+color = "#DCB239"
+
+[[needs.types]]
+directive = "action"
+title = "누락 조치"
+prefix = "ACT_"
+color = "#D8D8DC"
+
+# swreq는 draft, approved, obsolete를, action은 open, waived를 쓴다
+[needs.fields.status]
+schema = { type = "string", enum = ["draft", "approved", "obsolete", "open", "waived"] }
+
+[needs.fields.asil]
+description = "요구사항의 ASIL. 안전과 무관하면 QM, 도구는 TCL"
+schema = { type = "string", enum = ["QM", "TCL", "A", "B", "C", "D"] }
+
+# 요구사항의 지문. 제목, 내용, ASIL이 바뀌면 값이 바뀐다. 승인 상태는 넣지 않는다
+[needs.fields.fp]
+description = "요구사항 지문"
+schema = { type = "string" }
+derive = { kind = "fingerprint", exclude = ["status", "tags"] }
+
+[needs.fields.gap]
+description = "조치할 누락 종류"
+schema = { type = "string", enum = ["missing_impl", "missing_test", "suspect", "broken_link", "no_requirement"] }
+
+[needs.fields.assignee]
+description = "조치 담당자의 OWNERS id"
+schema = { type = "string" }
+
+[needs.fields.due]
+description = "조치 기한"
+schema = { type = "string", format = "date" }
+
+[needs.fields.ticket]
+description = "조치를 진행하는 Jira 티켓"
+schema = { type = "string" }
+
+[needs.links.implements]
+incoming = "구현한 코드"
+outgoing = "구현하는 요구사항"
+
+[needs.links.verifies]
+incoming = "검증하는 단위테스트"
+outgoing = "검증하는 요구사항"
+
+[needs.links.resolves]
+incoming = "누락 조치"
+outgoing = "조치 대상"
+
+[codelinks]
+set_remote_url = true
+remote_url_field = "source"
+
+# // @impl 제목, IMPL_ID, 요구사항
+[codelinks.projects.src]
+remote_url_pattern = "https://github.com/gunbbang3/swf_demo/blob/{commit}/{path}#L{line}"
+
+[codelinks.projects.src.source_discover]
+src_dir = "."
+include = ["*.c", "*.h", "*.cpp"]
+
+[codelinks.projects.src.analyse]
+get_need_id_refs = false
+get_oneline_needs = true
+
+[codelinks.projects.src.analyse.oneline_comment_style]
+start_sequence = "@impl "
+needs_fields = [
+  { name = "title" },
+  { name = "id" },
+  { name = "implements", default = "" },
+  { name = "type", default = "impl" },
+]
+
+# // @test 제목, TEST_ID, 요구사항
+[codelinks.projects.test]
+remote_url_pattern = "https://github.com/gunbbang3/swf_demo/blob/{commit}/{path}#L{line}"
+
+[codelinks.projects.test.source_discover]
+src_dir = "."
+include = ["*.c", "*.h", "*.cpp"]
+
+[codelinks.projects.test.analyse]
+get_need_id_refs = false
+get_oneline_needs = true
+
+[codelinks.projects.test.analyse.oneline_comment_style]
+start_sequence = "@test "
+needs_fields = [
+  { name = "title" },
+  { name = "id" },
+  { name = "verifies", default = "" },
+  { name = "type", default = "test" },
+]

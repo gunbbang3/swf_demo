@@ -1,2 +1,1 @@
-/* Buildkite 파이프라인 샘플 소스 */
-int buildkite_init(void) { return 0; }
+// Buildkite 파이프라인 샘플 소스. BUILD.bazel의 샘플 타깃이 가리키는 빈 파일이다.

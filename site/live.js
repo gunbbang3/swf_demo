@@ -1,13 +1,13 @@
-// 이슈, 일정, 품질, 추적성 데이터를 화면이 열려 있는 동안 원본에서 직접 읽는다. 어디서 읽을지는 data/source.json이 정한다.
-//   github  공개 저장소의 issue/, schedule/, quality/, traceability/ 폴더. 브라우저가 GitHub를 직접 조회한다.
+// 이슈, 일정, 품질 데이터를 화면이 열려 있는 동안 원본에서 직접 읽는다. 어디서 읽을지는 data/source.json이 정한다.
+//   github  공개 저장소의 issue/, schedule/, quality/ 폴더. 브라우저가 GitHub를 직접 조회한다.
 //   api     server/server.mjs의 /api/issues. 서버가 Jira를 조회한다.
+// 추적성은 sphinx-needs 빌드가 필요하므로 어느 쪽이든 빌드 결과인 data/trace.json을 읽는다.
 import { buildModel, isTicketPath } from "./tickets.js";
 import { isQualityPath } from "./quality.js";
 import { SCHEDULE_PATH, withSchedule } from "./schedule.js";
-import { isTracePath } from "./trace.js";
 
 const CACHE = "swf-tickets";
-const wanted = p => isTicketPath(p) || p === "issue/project.json" || p === SCHEDULE_PATH || isQualityPath(p) || isTracePath(p);
+const wanted = p => isTicketPath(p) || p === "issue/project.json" || p === SCHEDULE_PATH || isQualityPath(p);
 
 async function get(url, opt) {
   let r;
@@ -29,9 +29,8 @@ function github(src) {
   let current = null;        // { commit, files: { 경로: blob sha } }
   const result = () => {
     const files = Object.fromEntries(Object.entries(current.files).map(([p, sha]) => [p, texts.get(sha)]));
-    const pick = test => Object.fromEntries(Object.entries(files).filter(([p]) => test(p)));
     return { ...withSchedule(buildModel(files, { urlBase: `https://github.com/${src.repo}/blob/${src.branch}/` }), files[SCHEDULE_PATH]),
-      quality: pick(isQualityPath), trace: pick(isTracePath), version: current.commit.slice(0, 7) };
+      quality: Object.fromEntries(Object.entries(files).filter(([p]) => isQualityPath(p))), version: current.commit.slice(0, 7) };
   };
   const remember = (commit, files) => {
     for (const { sha, text } of Object.values(files)) texts.set(sha, text);
@@ -93,20 +92,36 @@ function api(src) {
   };
 }
 
+/** 추적성 빌드 결과. 새로 빌드됐을 때만 돌려준다. 아직 빌드하지 않았으면 null이다. */
+function traceSource() {
+  let last = "";
+  return async () => {
+    const r = await fetch("data/trace.json", { cache: "no-cache" }).catch(() => null);
+    const t = r?.ok ? await r.json() : null;
+    if (!t || t.generated === last) return null;
+    last = t.generated;
+    return t;
+  };
+}
+
 /** onData(result): 데이터가 왔을 때, onStatus({state, at, error}): 조회 상태가 바뀔 때 */
 export async function connect(onData, onStatus) {
   const src = await get("data/source.json", { cache: "no-cache" }).then(r => r.json());
   const s = src.type === "api" ? api(src) : github(src);
-  let busy = false, at = 0, notBefore = 0;
+  const readTrace = traceSource();
+  let busy = false, at = 0, notBefore = 0, now = null;
+  const show = r => onData(now = { ...now, ...r });
   const check = async (force, first) => {
     if (busy || (!force && (document.hidden || Date.now() < notBefore))) return;
     busy = true;
     onStatus({ state: "checking" });
     try {
+      const t = await readTrace();
+      if (t) show({ trace: t, changed: first ? [] : ["추적성"] });
       const r = await s.refresh();
       at = Date.now();
       notBefore = 0;
-      if (r) onData(first ? { ...r, changed: [] } : r);
+      if (r) show(first ? { ...r, changed: [] } : r);
       onStatus({ state: "ok", at });
     } catch (e) {
       notBefore = e.retryAt || 0;
@@ -115,7 +130,8 @@ export async function connect(onData, onStatus) {
       busy = false;
     }
   };
-  onData(await s.first());
+  const [r0, t0] = await Promise.all([s.first(), readTrace()]);
+  show({ ...r0, trace: t0 });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - at > Math.min(s.every, 60e3)) check(); });
   setInterval(() => check(), s.every);
   await check(true, true);

@@ -1,2 +1,1 @@
-/* Bazel 규칙 · 툴체인 샘플 소스 */
-int bazel_rules_init(void) { return 0; }
+// Bazel 규칙 · 툴체인 샘플 소스. BUILD.bazel의 샘플 타깃이 가리키는 빈 파일이다.

@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 site/data/tickets.json
+site/data/trace.json
+site/docs/
+monorepo/_build/

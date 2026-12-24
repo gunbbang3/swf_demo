@@ -1,2 +1,1 @@
-/* OTA 클라이언트 샘플 소스 */
-int ota_client_init(void) { return 0; }
+// OTA 클라이언트 샘플 소스. BUILD.bazel의 샘플 타깃이 가리키는 빈 파일이다.
