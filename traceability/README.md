@@ -66,6 +66,8 @@ void test_check_range(void) { ... }
 
 ## 빌드
 
+Python 3.13 이상이 필요합니다.
+
 ```
 pip install -r monorepo/requirements-docs.txt
 python3 scripts/collect_owners.py
