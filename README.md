@@ -17,6 +17,7 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 | `quality/` | 모듈별 정적분석·단위테스트·커버리지 Markdown(샘플)과 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
 | `monorepo/*/*/docs/`, `src/`, `test/` | sphinx-needs와 StrictDoc 요구사항 문서, 추적성 표식이 있는 샘플 소스. 형식은 [traceability/README.md](traceability/README.md) |
 | `scripts/collect_trace.py` | sphinx-needs 빌드 결과 → `site/data/trace.json` |
+| `site/sdoc.js` | StrictDoc이 만든 화면을 추적성 (StrictDoc) 메뉴 안에 표시 |
 | `scripts/collect_sdoc.py` | StrictDoc 빌드 결과 → `site/data/sdoc.json` |
 | `scripts/import_quality.py` | SARIF·JUnit·LCOV 리포트를 `quality/`의 Markdown으로 변환 |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |

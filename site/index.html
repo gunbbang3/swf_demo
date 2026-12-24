@@ -221,7 +221,10 @@ footer{color:var(--fg2);font-size:13px}
 .tx,.qt td,.tct td{word-break:keep-all}
 .tg2{font:600 13px var(--mono);overflow-wrap:anywhere}.tx{display:block;margin-top:2px}.tcd code{display:block;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
 .tct td:nth-child(3),.tcd td:nth-child(2),.tcp{white-space:nowrap}.tcp{font-variant-numeric:tabular-nums}
-[data-tool][hidden]{display:none!important}.tcv{margin-top:10px}.tcv td,.tcv th{padding-block:7px}.tcv :is(td,th)+:is(td,th){text-align:end;font-variant-numeric:tabular-nums}
+[data-tool][hidden]{display:none!important}
+.sdf{position:relative;margin-top:14px;padding:0;overflow:hidden}.sdf iframe{display:block;width:100%;height:min(72vh,760px);border:0}.sdf p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--fg2)}.sdf p[hidden]{display:none}
+.filters .seg{margin-top:0}@media(max-width:560px){#sdV{width:100%}#sdV button{flex:1;padding:0 4px;font-size:13px}#sdM{flex:1}}
+.tcv{margin-top:10px}.tcv td,.tcv th{padding-block:7px}.tcv :is(td,th)+:is(td,th){text-align:end;font-variant-numeric:tabular-nums}
 .tcf .row{grid-template-columns:8.5em minmax(0,1fr) 4.5em}.tcf .v small{display:inline-block;min-width:2.2em;margin-inline-start:4px;font-weight:500;color:var(--bad)}.card.flat{background:var(--band);border:0}
 @media(min-width:601px){.tct td:first-child{width:42%}.tct td:last-child{width:22%}.tcd td:first-child{width:34%}.qt .tcd td:nth-child(2){white-space:nowrap}}
 .p-none{color:var(--fg2);background:var(--fill)}
@@ -290,7 +293,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.19 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.20 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 데이터 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
@@ -350,7 +353,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.19 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.20 · <span id="qSrc"></span></p>
   <p class="note" id="badQ" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
@@ -408,7 +411,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-trace" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.19 · <span id="tcSrc"></span></p>
+  <p class="note">v0.8.20 · <span id="tcSrc"></span></p>
   <h1 style="margin-top:8px" id="tcH">추적성</h1>
   <div class="kpis" id="tcK"></div>
   <div class="grid2">
@@ -416,6 +419,13 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
     <div class="card flat" data-tool="trace"><h3>미해결 누락 추이</h3><p class="note">매주 월요일, 마지막은 기준일. 끊어진 링크와 재확인 필요 포함</p><div class="qch" id="tcC"></div></div>
     <div class="card flat" data-tool="sdoc"><h3>sphinx-needs와 비교</h3><p class="note">같은 요구사항과 소스를 두 도구로 읽은 결과</p><div class="scroll"><table class="tcv"><thead><tr><th>항목</th><th>StrictDoc</th><th>sphinx-needs</th></tr></thead><tbody id="tcV"></tbody></table></div><div id="tcVD"></div></div>
   </div>
+</div></section>
+<section class="band g" data-tool="sdoc" id="sdS" hidden><div class="in">
+  <h2>StrictDoc 추적성 결과</h2>
+  <p class="sub">StrictDoc이 만든 화면입니다. 파일 이름을 누르면 연결된 소스가 이 안에서 열립니다.</p>
+  <div class="filters"><div class="seg" id="sdV" role="group" aria-label="StrictDoc 화면"></div><select id="sdM" aria-label="StrictDoc 모듈"></select><button class="ghost" id="sdB" hidden>처음 화면으로</button></div>
+  <div class="card sdf"><p id="sdE">불러오는 중</p><iframe id="sdF" title="StrictDoc 추적성 결과"></iframe></div>
+  <p class="note" style="margin-top:10px"><a id="sdO" style="color:var(--blue)" target="_blank" rel="noopener">새 창에서 열기</a></p>
 </div></section>
 <section class="band g"><div class="in">
   <h2>누락 관리</h2>
@@ -525,7 +535,7 @@ void test_check_range(void) { ... }</pre>
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.19 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.20 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -544,7 +554,7 @@ void test_check_range(void) { ... }</pre>
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.19 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.20 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -679,13 +689,14 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.19 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.20 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
 import{connect}from"./live.js";
 import{buildQuality}from"./quality.js";
 import{KINDS,STATES,buildTrace,traceTrend,compareTrace}from"./trace.js";
+import{VIEWS,sdocViewer}from"./sdoc.js";
 {
 const STAGES=["Backlog","분석","개발","리뷰","검증","완료"];
 const SC=["var(--s0)","var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)"];
@@ -1059,7 +1070,7 @@ function renderTrace(){
   $("tcH").textContent=sd?"추적성 (StrictDoc)":"추적성";
   document.querySelectorAll("#tab-trace [data-tool]").forEach(e=>e.hidden=(e.dataset.tool==="sdoc")!==sd);
   const k0=$("tcKind").value;$("tcKind").innerHTML='<option value="">모든 누락</option>'+Object.entries(KINDS).filter(([k])=>!sd||k!=="suspect").map(([k,v])=>`<option value="${k}">${v}</option>`).join("");$("tcKind").value=sd&&k0==="suspect"?"":k0;
-  if(sd)tcCompare();
+  if(sd){tcCompare();sdShow()}
   if(!T){$("tcSrc").textContent="";$("tcMore").hidden=true;$("tcB").innerHTML=`<tr><td colspan="5">추적성 데이터가 없습니다. ${tool} 문서를 빌드하고 scripts/collect_${sd?"sdoc":"trace"}.py를 실행하세요</td></tr>`;$("tcM").innerHTML=$("tcK").innerHTML=$("tcF").innerHTML=$("tcC").innerHTML=$("tcN").textContent="";return}
   const M=tcMods(),has=M.filter(m=>!m.none),P=D.catalog?.people||{},nm=id=>P[id]?.n||id,sum=k=>has.reduce((s,m)=>s+m[k],0);
   const tk=new Map(ALL.epics.flatMap(e=>e.tasks||[]).map(t=>[t.key,t]));
@@ -1092,6 +1103,20 @@ function tcDetail(m){
   return `<div class="scroll"><table class="stack tcd"><thead><tr><th>요구사항</th><th>ASIL</th><th>코드</th><th>단위테스트</th></tr></thead><tbody>${m.list.map(r=>`<tr><td><b class="tg2">${tcName(r)}</b> ${esc(r.title)}${r.st!=="approved"?` <span class="cm">${esc(STATES[r.st])}</span>`:""}<span class="tx">${esc(r.text)}</span>${r.fp?`<small>지문 ${esc(r.fp.slice(0,8))}</small>`:""}</td><td>${esc(asilN(r.asil))}</td><td>${cell(r.code.map(x=>({...x,title:""})),r.kinds.includes("impl"),r.exempt.includes("impl"))}</td><td>${cell(r.tests,r.kinds.includes("test"),r.exempt.includes("test"))}</td></tr>`).join("")}</tbody></table></div>
   ${loose.length?`<h4 style="margin:16px 0 4px;font-size:14px">요구사항과 이어지지 않은 코드와 테스트</h4><ul class="ql">${loose.map(i=>`<li>${KINDS[i.kind]} · ${esc(i.text)}<code>${tcName(i)}</code></li>`).join("")}</ul>`:""}${page?`<p class="note" style="margin-top:12px"><a href="${docUrl(page)}" style="color:var(--blue)" target="_blank" rel="noopener">${VIEW==="sdoc"?"StrictDoc":"sphinx-needs"} 문서 보기</a> · 원본 ${esc(m.path)}</p>`:""}`;
 }
+// StrictDoc 화면. 메뉴를 열었을 때만 읽고, 새로 빌드되면 다시 읽는다
+let SDV="matrix",SDG="";
+const sdFrame=sdocViewer($("sdF"),s=>{$("sdE").hidden=!s.error;$("sdE").textContent="StrictDoc 화면을 불러오지 못했습니다";$("sdB").hidden=s.home;$("sdO").href=s.url});
+function sdShow(force){
+  const T=D.sdoc,M=(T?.modules||[]).filter(m=>m.list?.length);$("sdS").hidden=!M.length;if(!M.length)return;
+  const v=VIEWS[SDV],w=$("sdM").value,by=new Map((D.catalog?.modules||[]).map(m=>[m.p,m.n]));
+  $("sdV").innerHTML=Object.entries(VIEWS).map(([k,x])=>`<button data-v="${k}" aria-pressed="${k===SDV}">${x.name}</button>`).join("");
+  $("sdM").innerHTML=(v.single?"":'<option value="">모든 모듈</option>')+M.map(m=>`<option value="${esc(m.p)}">${esc(by.get(m.p)||m.p)}</option>`).join("");
+  $("sdM").value=M.some(m=>m.p===w)?w:v.single?M[0].p:"";
+  const p=$("sdM").value,ps=new Set(M.map(m=>m.p)),m=M.find(x=>x.p===p),fresh=SDG!==T.generated;SDG=T.generated;
+  sdFrame.show({url:T.docs+v.url({page:m?.list[0].doc.split("#")[0]}),on:x=>p?x===p:ps.has(x),moduleOf:new Map(M.flatMap(x=>x.list.map(r=>[r.id,x.p])))},force||fresh);
+}
+$("sdV").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SDV=b.dataset.v;sdShow(true);document.querySelector(`#sdV [data-v="${SDV}"]`).focus()});
+$("sdM").addEventListener("change",()=>sdShow(!$("sdB").hidden));$("sdB").addEventListener("click",()=>sdShow(true));
 // 두 도구의 결과를 나란히 놓고, 요구사항이나 연결이 다른 곳을 보여준다
 function tcCompare(){
   const A=D.sdoc?.modules,B=D.trace?.modules;
