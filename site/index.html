@@ -221,6 +221,7 @@ footer{color:var(--fg2);font-size:13px}
 .tx,.qt td,.tct td{word-break:keep-all}
 .tg2{font:600 13px var(--mono);overflow-wrap:anywhere}.tx{display:block;margin-top:2px}.tcd code{display:block;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
 .tct td:nth-child(3),.tcd td:nth-child(2),.tcp{white-space:nowrap}.tcp{font-variant-numeric:tabular-nums}
+.hit a.kk{font:600 13px var(--mono);color:var(--blue);text-decoration:none}.hit a.kk:hover{text-decoration:underline}@media(max-width:600px){.hit a.kk{display:inline-block;padding-block:6px}}.hp{margin-top:32px}.hp h2{font-size:22px;margin-bottom:10px}.hp h2 small{font-size:14px;font-weight:500;color:var(--fg2);margin-inline-start:8px;letter-spacing:0}.hit{table-layout:fixed}.hit td small{display:inline;color:var(--fg2)}
 [data-tool][hidden]{display:none!important}
 .sdf{position:relative;margin-top:14px;padding:0;overflow:hidden}.sdf iframe{display:block;width:100%;height:min(72vh,760px);border:0}.sdf p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--fg2)}.sdf p[hidden]{display:none}
 .filters .seg{margin-top:0}@media(max-width:560px){#sdV{width:100%}#sdV button{flex:1;padding:0 4px;font-size:13px}#sdM{flex:1}}
@@ -286,14 +287,14 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#trace" data-t="trace"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7.500h4v5h-4zM13.500 2.500h4v5h-4zM13.500 12.500h4v5h-4zM6.500 10h3.500M13.500 5H10v10h3.500"/></svg>추적성</a><a href="#sdoc" data-t="sdoc"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 12l2 2 3.500-4"/></svg>추적성 (StrictDoc)</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><details class="grp" id="info" open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500a7.500 7.500 0 1 0 0 15a7.500 7.500 0 1 0 0-15M10 9v5M10 6v.100"/></svg>정보<svg class="cv2" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg></summary><a href="#model" data-t="model">데이터 모델</a></details></nav></aside>
+<aside class="side" id="side"><b>SW Factory<br>Dashboard</b><nav aria-label="메뉴"><a href="#progress" data-t="progress"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 10h14M3 15h7"/></svg>프로젝트 진행</a><a href="#history" data-t="history"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10a6.500 6.500 0 1 0 2-4.700L3.500 7.200M3.500 3.500v3.700h3.700M10 6.500V10l2.500 1.500"/></svg>배포 이력</a><a href="#quality" data-t="quality"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 2.5v5c0 4-2.8 6.5-6.5 7.5-3.700-1-6.500-3.500-6.500-7.500V5zM7 10l2.200 2.200L13 8.200"/></svg>SW 품질</a><a href="#trace" data-t="trace"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.500 7.500h4v5h-4zM13.500 2.500h4v5h-4zM13.500 12.500h4v5h-4zM6.500 10h3.500M13.500 5H10v10h3.500"/></svg>추적성</a><a href="#sdoc" data-t="sdoc"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 12l2 2 3.500-4"/></svg>추적성 (StrictDoc)</a><a href="#insights" data-t="insights"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V3M3 17h14M6 13l3.500-4 3 2.500L17 5"/></svg>거시 인사이트</a><a href="#catalog" data-t="catalog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>SW 카탈로그</a><details class="grp" id="info" open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.500a7.500 7.500 0 1 0 0 15a7.500 7.500 0 1 0 0-15M10 9v5M10 6v.100"/></svg>정보<svg class="cv2" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg></summary><a href="#model" data-t="model">데이터 모델</a></details></nav></aside>
 <div class="shade" id="shade"></div>
 <header class="top"><button class="ghost" id="menu" aria-controls="side" aria-expanded="false" aria-label="메뉴 열기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></svg></button><nav class="tabs" id="lus" aria-label="제품 라인업" hidden></nav></header>
 <p class="note" id="fatal" role="alert" style="color:var(--bad);padding:12px max(4vw,16px)" hidden></p>
 
 <div class="tab" id="tab-progress">
 <section class="band"><div class="in">
-  <p class="note">v0.8.20 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
+  <p class="note">v0.8.21 · 기준일 <span id="asof"></span> · <span data-src="jira"></span></p>
   <div class="live" id="live" data-s="checking"><i></i><span id="liveT" role="status">최신 데이터 확인 중</span><button class="ghost" id="rf">새로고침</button><span class="note" id="chg" role="status"></span></div>
   <p class="note" id="badT" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">프로젝트 진행</h1>
@@ -353,7 +354,7 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
 </div>
 <div class="tab" id="tab-quality" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.20 · <span id="qSrc"></span></p>
+  <p class="note">v0.8.21 · <span id="qSrc"></span></p>
   <p class="note" id="badQ" style="color:var(--bad);margin-top:6px" hidden></p>
   <h1 style="margin-top:8px">SW 품질</h1>
   <div class="kpis" id="qK"></div>
@@ -409,9 +410,18 @@ h1,h2,h3,.sub,.kpi span{word-break:keep-all}
   <p class="note" style="margin-top:14px">SARIF, JUnit, LCOV 리포트를 Markdown으로 바꾸는 스크립트가 있어 분석 도구를 바꿔도 화면은 그대로 씁니다.</p>
 </div></section>
 </div>
+<div class="tab" id="tab-history" hidden>
+<section class="band"><div class="in">
+  <p class="note">v0.8.21 · 기준일 <span id="hiSrc"></span> · <span data-src="jira"></span></p>
+  <h1 style="margin-top:8px">배포 이력</h1>
+  <p class="sub">완료된 배포 task를 제품별로 최근 순서로 보여줍니다. 티켓 번호를 누르면 티켓이 열립니다.</p>
+  <div class="filters"><select id="hiP" aria-label="제품"></select></div>
+  <div id="hiB"></div>
+</div></section>
+</div>
 <div class="tab" id="tab-trace" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.20 · <span id="tcSrc"></span></p>
+  <p class="note">v0.8.21 · <span id="tcSrc"></span></p>
   <h1 style="margin-top:8px" id="tcH">추적성</h1>
   <div class="kpis" id="tcK"></div>
   <div class="grid2">
@@ -535,7 +545,7 @@ void test_check_range(void) { ... }</pre>
 </div>
 <div class="tab" id="tab-insights" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.20 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
+  <p class="note">v0.8.21 · 최근 12주 · DORA·OKR 수치는 샘플이며 Buildkite 연동 전입니다</p>
   <h1 style="margin-top:8px">거시 인사이트</h1>
 </div></section>
 <section class="band g"><div class="in">
@@ -554,7 +564,7 @@ void test_check_range(void) { ... }</pre>
 </div>
 <div class="tab" id="tab-catalog" hidden>
 <section class="band"><div class="in">
-  <p class="note">v0.8.20 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
+  <p class="note">v0.8.21 · <span data-src="owners"></span> · 담당자와 활동 일수는 샘플 인물입니다</p>
   <h1 style="margin-top:8px">SW 카탈로그</h1>
   <div class="kpis" id="catK"></div>
   <div class="filters">
@@ -689,7 +699,7 @@ issuetype = Epic AND labels = CR
 </div></section>
 </div>
 
-<footer class="band"><div class="in">SW Factory Dashboard v0.8.20 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
+<footer class="band"><div class="in">SW Factory Dashboard v0.8.21 · 전제: Perforce · Bazel · Buildkite · trunk 기반 개발 · 이 샘플 구현은 GitHub 저장소가 Perforce trunk 역할을 합니다</div></footer>
 <div id="tip" role="tooltip"></div>
 
 <script type="module">
@@ -804,6 +814,19 @@ function renderGantt(R){
   $("gTab2").innerHTML=`<thead><tr><th>제품</th>${sn.map(x=>`<th>${esc(x[1])}</th>`).join("")}</tr></thead><tbody>${pr.map(p=>`<tr><td>${esc(p.name)}</td>${sn.map(x=>`<td>${esc(p.stages.find(v=>v.id===x[0])?.start||"–")}</td>`).join("")}</tr>`).join("")}</tbody>`;
   if(gKey!==LU+all[0]){gKey=LU+all[0];gCenter()}
 }
+// 배포 이력: 완료된 배포 task를 schedule.json의 targets로 제품에 연결한다. 한 배포를 여러 제품이 쓰면 제품마다 나온다
+function renderHistory(){
+  $("hiSrc").textContent=fd(pd(D.asOf));
+  const pr=D.schedule?.products||[],to=new Map((D.schedule?.sw_releases||[]).filter(r=>r.task).map(r=>[r.task,r.targets]));
+  const rows=[...(D.closed||[])].sort((a,b)=>a.end<b.end?1:a.end>b.end?-1:0),known=new Set(pr.map(p=>p.id));
+  const G=pr.map(p=>({id:p.id,name:p.name,rows:rows.flatMap(r=>{const g=(to.get(r.key)||[]).filter(t=>t.product===p.id).map(t=>p.stages.find(s=>s.id===t.stage)?.name).filter(Boolean);return g.length?[{...r,g}]:[]})}));
+  const rest=rows.filter(r=>!(to.get(r.key)||[]).some(t=>known.has(t.product)));if(rest.length)G.push({id:"-",name:"제품 연결 없음",rows:rest.map(r=>({...r,g:[]}))});
+  const w=$("hiP").value;$("hiP").innerHTML='<option value="">모든 제품</option>'+G.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");$("hiP").value=G.some(p=>p.id===w)?w:"";
+  const due=r=>{if(!r.resolved||!r.due)return "–";const d=days(pd(r.due),pd(r.resolved));return d>0?`<span class="x">${d}일 늦음</span>`:d<0?`${-d}일 빠름`:"기한 준수"};
+  const run=r=>r.last?`${kk(r.last.key)} <span class="ci-${r.last.res==="pass"?"pass":"fail"}">${r.last.res==="pass"?"통과":"실패"}</span> <small>${r.last.passed}/${r.last.total}</small>`:"없음";
+  $("hiB").innerHTML=G.filter(p=>!$("hiP").value||p.id===$("hiP").value).map(p=>`<div class="hp"><h2>${esc(p.name)}<small>${p.rows.length}건</small></h2>${p.rows.length?`<div class="card" style="padding:8px 20px"><div class="scroll"><table class="stack hit"><thead><tr><th>배포 task</th><th>SW 배포</th><th>대상 단계</th><th>완료일</th><th>기한 대비</th><th>마지막 통합검증</th></tr></thead><tbody>${p.rows.map(r=>`<tr><td>${kk(r.key)}</td><td><b>${esc(r.name)}</b>${common(r)}</td><td>${r.g.map(esc).join(", ")||"–"}</td><td>${r.resolved?fd(pd(r.resolved)):"–"}</td><td>${due(r)}</td><td>${run(r)}</td></tr>`).join("")}</tbody></table></div></div>`:'<p class="note">완료된 배포가 없습니다</p>'}</div>`).join("")||'<p class="note" style="margin-top:28px">완료된 배포가 없습니다</p>';
+}
+$("hiP").addEventListener("change",renderHistory);
 let gKey=null;
 // 폭이 좁아 가로로 스크롤할 때 오늘이 보이도록 맞춘다
 function gCenter(){const g=$("gantt"),t=g.querySelector(".td"),l=g.querySelector(".gl");if(!t||!g.clientWidth)return;g.scrollLeft=t.offsetLeft-(g.clientWidth-l.offsetWidth)*.3}
@@ -835,7 +858,7 @@ function render(){
       <div class="right"><span class="dday">D${r.dday>=0?"-":"+"}${Math.abs(r.dday)}</span><span class="pill p-${r.risk}">${RL[r.risk]}</span><span class="chev">자세히 ›</span></div>
     </button><div class="detail"><div class="why">${r.why.join(" · ")}</div><div class="scroll"><table class="stack"><thead><tr><th>CR</th><th>제목</th><th>팀</th><th>단계</th><th>진행</th><th>CI</th><th>체류</th><th>ASIL</th></tr></thead><tbody>${rows||'<tr><td colspan="8">필터에 맞는 CR이 없습니다</td></tr>'}</tbody></table></div></div></div>`;
   }).join(""):'<div class="card">필터에 맞는 배포 task가 없습니다.</div>';
-  renderGantt(R);renderTree(R);renderInsights();renderCatalog();renderQuality();renderTrace();
+  renderGantt(R);renderHistory();renderTree(R);renderInsights();renderCatalog();renderQuality();renderTrace();
   document.querySelectorAll(".rel").forEach(el=>{if(tipT[el.dataset.k]){el.classList.add("open");el.querySelector("button").setAttribute("aria-expanded","true")}});
 
   const cnt=STAGES.slice(0,5).map((s,i)=>open.filter(e=>e.st===i).length),mx=Math.max(...cnt,1);
@@ -926,7 +949,7 @@ function renderInsights(){
   $("krs").innerHTML=(D.objectives||[]).map(o=>{const ks=P.filter(k=>k.o===o.k);return `<div class="krg"><h3>${esc(o.k)} <span>${esc(o.t)}</span></h3>${ks.map(k=>{const st=krSt(k.p),sym=k.dir==="ge"?"≥":"≤";
     return `<div class="kr"><div class="d"><b>${esc(o.k)} · ${esc(k.k)}</b><p>${esc(k.t)}</p><small>출처 ${esc(k.src)}</small></div><div class="c">${fmt(k.cur)}<small>목표 ${sym} ${fmt(k.target)} ${esc(k.unit)} · 시작 ${fmt(k.base)}</small></div>${spark(k.s||trend(k.base,k.cur),k.target)}<span class="pill p-${st[0]}">${st[1]} ${Math.round(Math.min(k.p,1)*100)}%</span></div>`}).join("")}</div>`}).join("");
 }
-const TABS=["progress","quality","trace","sdoc","insights","catalog","model"];
+const TABS=["progress","history","quality","trace","sdoc","insights","catalog","model"];
 let VIEW="progress";
 const TRV=()=>VIEW==="trace"||VIEW==="sdoc";   // 두 추적성 메뉴는 같은 화면에 데이터만 바꿔 보여준다
 function route(){   // 주소 형식: #메뉴 또는 #메뉴/라인업
@@ -940,7 +963,7 @@ function frame(){
   $("tab-trace").hidden=!TRV();
   TABS.forEach(x=>{if(x!=="trace"&&x!=="sdoc")$("tab-"+x).hidden=x!==VIEW;const a=document.querySelector(`[data-t="${x}"]`);a.href=to(x,LU);x===VIEW?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
   if(VIEW==="model")$("info").open=true;
-  if(VIEW==="quality")$("qSrc").parentElement.after($("live"));else if(TRV())$("tcSrc").parentElement.after($("live"));else if(VIEW==="progress")$("asof").parentElement.after($("live"));
+  if(VIEW==="quality")$("qSrc").parentElement.after($("live"));else if(TRV())$("tcSrc").parentElement.after($("live"));else if(VIEW==="history")$("hiSrc").parentElement.after($("live"));else if(VIEW==="progress")$("asof").parentElement.after($("live"));
   $("lus").hidden=ls.length<2;
   $("lus").innerHTML=ls.map(l=>`<a href="${esc(to(VIEW,l.id))}"${l.id===LU?' aria-current="true"':""}>${esc(l.name)}</a>`).join("");
   document.title=[document.querySelector(`[data-t="${VIEW}"]`).textContent,ls.find(l=>l.id===LU)?.name,"SW Factory Dashboard"].filter(Boolean).join(" · ");

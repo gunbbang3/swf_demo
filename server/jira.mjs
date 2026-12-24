@@ -1,6 +1,6 @@
 // Jira Cloud에서 배포 task 계층을 읽어 site/tickets.js의 buildModel과 같은 모양으로 돌려준다.
 // 이슈 유형, 링크 이름, 라벨 규칙은 config/jira.json에 있다.
-import { THROUGHPUT_DAYS, daysBetween, today } from "../site/tickets.js";
+import { THROUGHPUT_DAYS, daysBetween, lastRun, today } from "../site/tickets.js";
 
 const FIELDS = ["summary", "issuetype", "status", "labels", "duedate", "created", "updated",
   "statuscategorychangedate", "resolutiondate", "issuelinks", "parent", "description", "components"];
@@ -53,7 +53,11 @@ export function jiraSource({ base, email, token, config: C, lineups = [] }) {
     }
     const relFields = Object.fromEntries(rel.map(r => [r.key, r.fields]));
     const isDone = r => state(r.fields) === "done", start = f => localDate(f.created);
-    const closed = rel.filter(isDone).map(({ key, fields: f }) => ({ key, name: f.summary, start: start(f), end: f.resolutiondate ? localDate(f.resolutiondate) : f.duedate ?? asOf, lu: lineupsOf(f) }));
+    const closed = rel.filter(isDone).map(r => {
+      const f = r.fields, resolved = f.resolutiondate ? localDate(f.resolutiondate) : null;
+      return { key: r.key, name: f.summary, start: start(f), end: resolved ?? f.duedate ?? asOf, lu: lineupsOf(f),
+        due: f.duedate ?? null, resolved, last: lastRun(runs[contained(r).find(k => smokeKeys.has(k))]) };
+    });
     for (const r of rel.filter(isDone)) for (const k of contained(r)) if (crKeys.has(k)) relOf[k] = r.key;
     const releases = rel.filter(r => !isDone(r)).map(r => {
       const f = r.fields, keys = contained(r), smoke = keys.filter(k => smokeKeys.has(k)), vel = label(f, P.velocity);

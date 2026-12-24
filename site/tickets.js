@@ -23,6 +23,8 @@ const NUMBERS = new Set(["points", "velocity", "passed", "total", "duration_h"])
 
 export const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 export const today = offsetHours => new Date(Date.now() + offsetHours * 36e5).toISOString().slice(0, 10);
+/** 마지막 통합검증 결과. 결과가 없으면 null */
+export const lastRun = runs => (runs || []).reduce((a, r) => (!a || r.date > a.date ? r : a), null);
 export const daysBetween = (from, to) => Math.max(Math.round((Date.parse(to) - Date.parse(from)) / 864e5), 0);
 export const isTicketPath = p => /^issue\/.+\.md$/.test(p) && !p.endsWith("/README.md");
 
@@ -119,8 +121,13 @@ export function buildModel(files, { urlBase = "" } = {}) {
     return { key: r.key, name: r.summary, domain: r.domain ?? "", start: r.start ?? r.created ?? null, target: r.due, vel: r.velocity ?? null, lu: lineupsOf(r),
       smoke: smoke.length ? { key: smoke[0], runs: runs[smoke[0]] || [] } : null };
   });
-  const closed = of(RELEASE).filter(r => r.status === "완료")
-    .map(r => ({ key: r.key, name: r.summary, start: r.start ?? r.created ?? r.due, end: r.resolved ?? r.due, lu: lineupsOf(r) }));
+  // 완료된 배포. resolved가 없으면 간트 차트에는 due까지로 그리고, 배포 이력에는 완료일을 비워 둔다
+  const closed = of(RELEASE).filter(r => r.status === "완료").map(r => {
+    if (!r.resolved) warnings.push(`${r.key}: 완료일(resolved)이 없어 배포 이력에 완료일이 나오지 않습니다`);
+    const smoke = r.contains.find(c => type(c) === SMOKE);
+    return { key: r.key, name: r.summary, start: r.start ?? r.created ?? r.due, end: r.resolved ?? r.due, lu: lineupsOf(r),
+      due: r.due, resolved: r.resolved ?? null, last: lastRun(runs[smoke]) };
+  });
   const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
   const epics = of(CR).map(e => {
     const ts = tasks[e.key] || [], st = STAGES.indexOf(e.status);

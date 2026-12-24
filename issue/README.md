@@ -18,7 +18,7 @@ Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 �
 
 | type | 필수 필드 | 선택 필드 |
 |---|---|---|
-| 배포 task | summary, status, due | contains, start(없으면 created), lineup, domain, velocity(주간 완료 포인트) |
+| 배포 task | summary, status, due | contains, resolved(완료일), start(없으면 created), lineup, domain, velocity(주간 완료 포인트) |
 | CR epic | summary, status, status_since, updated, team | lineup(배포 task에 연결되지 않았을 때만), asil, module, ci(pass/fail), blocked(차단 사유), resolved |
 | SW 개발 task | summary, status, parent, points | team, module, resolved |
 | Smoketest epic | summary, status | |
@@ -40,6 +40,7 @@ Jira를 대신하는 티켓 폴더입니다. Markdown 파일 하나가 티켓 �
 - **작업 완료**: SW 개발 task의 `status`를 `완료`로 바꿉니다. 진행률이 다시 계산됩니다.
 - **CR 단계 이동**: CR epic의 `status`와 함께 `status_since`, `updated`를 그날 날짜로 바꿉니다.
 - **배포에 CR 추가**: 배포 task의 `contains`에 CR 키를 넣습니다.
+- **배포 완료**: 배포 task의 `status`를 `완료`로 바꾸고 `resolved`에 완료일을 적습니다. 배포 이력 메뉴로 옮겨집니다. 어느 제품의 배포인지는 `schedule/schedule.json`의 `targets`에서 읽습니다.
 - **nightly 결과 추가**: `integration/`에 티켓을 새로 만들고 `parent`에 smoketest epic 키를 넣습니다.
 
 `main`에 반영하면 열려 있는 대시보드가 3분 안에 새 내용을 읽습니다. 새로고침 버튼을 누르면 바로 확인합니다. 없는 티켓을 가리키거나 필수 필드가 빠진 티켓은 빼고 계산하며, 화면과 GitHub Actions에 오류가 표시됩니다.

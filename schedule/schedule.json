@@ -15,7 +15,9 @@
    {"id": "mars", "name": "화성", "stages": {"a": "2027-02-15", "b": "2027-06-11", "c": "2027-09-17", "pre": "2027-12-03", "prod": "2028-02-18"}}
   ],
   "sw_releases": [
-   {"name": "통합 SW 1.0", "start": "2026-07-20", "end": "2026-09-04", "done": true, "targets": [{"product": "mercury", "stage": "b"}, {"product": "venus", "stage": "a"}]},
+   {"task": "DEP-371", "targets": [{"product": "mercury", "stage": "a"}]},
+   {"task": "DEP-392", "targets": [{"product": "mercury", "stage": "b"}, {"product": "venus", "stage": "a"}]},
+   {"task": "DEP-404", "targets": [{"product": "earth", "stage": "a"}]},
    {"task": "DEP-415", "targets": [{"product": "mercury", "stage": "c"}, {"product": "venus", "stage": "b"}]},
    {"task": "DEP-412", "targets": [{"product": "mercury", "stage": "c"}]},
    {"task": "DEP-423", "targets": [{"product": "venus", "stage": "b"}, {"product": "earth", "stage": "b"}]},
@@ -32,7 +34,9 @@
    {"id": "neptune", "name": "해왕성", "stages": {"a": "2027-03-08", "b": "2027-07-09", "c": "2027-10-15", "pre": "2027-12-17", "prod": "2028-03-03"}}
   ],
   "sw_releases": [
-   {"name": "통합 SW 1.0", "start": "2026-08-24", "end": "2026-10-02", "done": true, "targets": [{"product": "jupiter", "stage": "a"}, {"product": "saturn", "stage": "b"}]},
+   {"task": "DEP-380", "targets": [{"product": "saturn", "stage": "a"}]},
+   {"task": "DEP-398", "targets": [{"product": "jupiter", "stage": "a"}, {"product": "saturn", "stage": "b"}]},
+   {"task": "DEP-407", "targets": [{"product": "uranus", "stage": "a"}]},
    {"task": "DEP-420", "targets": [{"product": "jupiter", "stage": "b"}]},
    {"task": "DEP-423", "targets": [{"product": "saturn", "stage": "c"}, {"product": "jupiter", "stage": "c"}]},
    {"task": "DEP-418", "targets": [{"product": "saturn", "stage": "c"}, {"product": "jupiter", "stage": "c"}]},
