@@ -1,4 +1,4 @@
-// issue/ 폴더의 Markdown 티켓을 대시보드 데이터로 바꾼다.
+// issue/ 폴더의 Markdown 티켓을 포털 데이터로 바꾼다.
 // 브라우저(site/live.js), 배포 전 검사(scripts/build_tickets.mjs), 서버(server/server.mjs)가 함께 쓴다.
 //
 //   배포 task --contains--> CR epic        <--parent-- SW 개발 task

@@ -1,4 +1,4 @@
-name: SW Factory Dashboard
+name: SW Factory Portal
 
 on:
   push:

@@ -7,7 +7,7 @@ OWNERS 문법(Chromium 방식 가정):
   - set noparent        상위 디렉토리 owner를 상속하지 않음
   - per-file GLOB=ID    특정 파일만 다른 owner
   - file://PATH         다른 OWNERS 파일 포함
-  - # KEY: VALUE        대시보드용 메타데이터 (DOMAIN, TEAM, ASIL, NAME, LINEUP)
+  - # KEY: VALUE        포털용 메타데이터 (DOMAIN, TEAM, ASIL, NAME, LINEUP)
                         LINEUP은 issue/project.json의 lineups id. 여러 개면 쉼표로 나눈다
 
 활동 정보(30일 CL 수, owner 마지막 CL)는 VCS 로그에서 계산한다.

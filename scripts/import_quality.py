@@ -2,7 +2,7 @@
 """표준 형식의 분석 리포트를 quality/modules/ 의 Markdown으로 바꾼다.
 
 Buildkite nightly가 모듈마다 아래 파일을 만든 뒤 이 스크립트를 실행하고,
-바뀐 Markdown을 submit하면 대시보드가 읽는다. 샘플 데이터도 이 스크립트로 만들었다.
+바뀐 Markdown을 submit하면 포털이 읽는다. 샘플 데이터도 이 스크립트로 만들었다.
 
   <리포트 폴더>/<모듈>/static-analysis.sarif   정적분석 (SARIF 2.1.0)
   <리포트 폴더>/<모듈>/test.xml                단위테스트 (JUnit XML, bazel test)

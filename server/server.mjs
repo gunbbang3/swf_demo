@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 대시보드와 /api/issues를 함께 제공하는 서버. 외부 패키지 없이 Node 20 이상에서 돈다.
+// 포털과 /api/issues를 함께 제공하는 서버. 외부 패키지 없이 Node 20 이상에서 돈다.
 //
 //   JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN   셋 다 있으면 Jira를, 하나도 없으면 issue/ 폴더를 읽는다
 //   CACHE_SECONDS   같은 결과를 다시 쓰는 시간 (기본 30). 보는 사람이 늘어도 Jira 조회 수는 늘지 않는다

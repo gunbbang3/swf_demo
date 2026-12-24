@@ -1,13 +1,13 @@
-# SW Factory Dashboard
+# SW Factory Portal
 
-issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 데이터를 읽어 프로젝트 진행 상황을 보여주는 대시보드입니다.
+issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 데이터를 읽어 프로젝트 진행 상황을 보여주는 포털입니다.
 샘플 구현이며, 이 GitHub 저장소가 Perforce trunk 역할을 대신합니다.
 
 ## 구성
 
 | 경로 | 내용 |
 |---|---|
-| `site/` | 대시보드 (정적 HTML). `site/data/*.json`을 읽어 그립니다 |
+| `site/` | 포털 (정적 HTML). `site/data/*.json`을 읽어 그립니다 |
 | `issue/` | Jira를 대신하는 Markdown 티켓. 형식은 [issue/README.md](issue/README.md) |
 | `schedule/` | 제품 개발 단계와 SW 배포 계획. 간트 차트가 읽음. 형식은 [schedule/README.md](schedule/README.md) |
 | `site/live.js`, `site/tickets.js`, `site/schedule.js`, `site/quality.js`, `site/trace.js` | 화면이 데이터를 읽고 계산하는 코드 |
