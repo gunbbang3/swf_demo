@@ -1,0 +1,70 @@
+[DOCUMENT]
+TITLE: OTA 클라이언트
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //conn/ota_client 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_001
+STATUS: approved
+ASIL: B
+TITLE: 서명 검증
+STATEMENT: 업데이트 패키지의 서명을 설치 전에 검증한다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_002
+STATUS: approved
+ASIL: B
+TITLE: 다운로드 재시도
+STATEMENT: 서명 검증에 실패하면 다운로드를 3회까지 다시 시도한다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_003
+STATUS: approved
+ASIL: B
+TITLE: 전원 차단 후 이어서 설치
+STATEMENT: 설치 중 전원이 끊기면 이어서 설치한다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_004
+STATUS: approved
+ASIL: B
+TITLE: 롤백
+STATEMENT: 설치에 실패하면 이전 버전으로 되돌린다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_005
+STATUS: approved
+ASIL: B
+TITLE: 설치 조건
+STATEMENT: 주차 상태가 아니면 설치를 시작하지 않는다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_006
+STATUS: approved
+ASIL: B
+TITLE: 전체 이미지 확인
+STATEMENT: 차등 패키지를 적용한 뒤 전체 이미지의 해시를 확인한다.
+
+[REQUIREMENT]
+UID: SWRQ_OTA_007
+STATUS: approved
+ASIL: QM
+TITLE: 결과 보고
+STATEMENT: 설치 결과와 버전을 서버에 보고한다.
+
+[ACTION]
+UID: ACT_OTA_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: kang.mj
+DUE: 2026-12-24
+TICKET: SWD-10463
+TITLE: 전체 이미지 확인: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_OTA_006
+  ROLE: Resolves

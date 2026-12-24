@@ -64,6 +64,40 @@ void test_check_range(void) { ... }
 
 다른 방법으로 검증했으면 `status`를 `waived`로 하고 본문에 사유를 적습니다. 예외는 적어 둔 `gap`에만 적용됩니다. 표식이 없는 함수는 ID가 없으므로 표식을 먼저 달아야 조치를 등록할 수 있습니다.
 
+## StrictDoc
+
+같은 요구사항과 소스를 [StrictDoc](https://strictdoc.readthedocs.io)으로도 읽어 "추적성 (StrictDoc)" 메뉴에 보여줍니다. 두 도구는 서로의 파일을 읽지 않습니다.
+
+| 경로 | 내용 |
+|---|---|
+| `monorepo/<모듈>/docs/requirements.sdoc` | 모듈의 요구사항(`[REQUIREMENT]`)과 누락 조치(`[ACTION]`) |
+| `monorepo/requirements.sgra` | 모든 `.sdoc`가 함께 쓰는 필드 정의 |
+| `monorepo/strictdoc_config.py` | 설정. 빌드할 때 StrictDoc이 찾은 연결을 `_build/strictdoc-links.json`으로 남김 |
+| `scripts/collect_sdoc.py` | 그 파일에서 `site/data/sdoc.json` 생성 |
+
+```
+[REQUIREMENT]
+UID: SWRQ_RDF_002
+STATUS: approved
+ASIL: D
+TITLE: 융합 거리 범위 검사
+STATEMENT: 융합 거리가 0 m 이하이거나 250 m를 넘으면 고장으로 판정한다.
+```
+
+소스에서는 함수 바로 위 주석에 적습니다. `src`는 `role=Implementation`, `test`는 `role=Verification`입니다.
+
+```c
+// @relation(SWRQ_RDF_002, scope=function, role=Implementation)
+int check_range(void) { ... }
+```
+
+요구사항은 `.rst`와 `.sdoc`에 따로 적혀 있으므로 바꿀 때 둘 다 고쳐야 합니다. 한쪽만 고치면 화면의 "sphinx-needs와 비교"에 나옵니다.
+
+sphinx-needs와 결과가 다른 경우는 두 가지입니다.
+
+- StrictDoc에는 요구사항의 지문이 없어 "재확인 필요"를 찾지 못합니다.
+- 없는 요구사항을 가리키는 `@relation`은 빌드를 실패시킵니다. 그래서 `SWRQ_GWF_099`를 가리키는 샘플 테스트에는 `@relation`을 달지 않았고, StrictDoc 쪽에서는 "요구사항 없는 테스트"로 나옵니다.
+
 ## 빌드
 
 Python 3.13 이상이 필요합니다.
@@ -73,6 +107,11 @@ pip install -r monorepo/requirements-docs.txt
 python3 scripts/collect_owners.py
 sphinx-build -W --keep-going -b html monorepo site/docs
 python3 scripts/collect_trace.py
+
+python3 -m venv .venv-strictdoc
+.venv-strictdoc/bin/pip install -r monorepo/requirements-strictdoc.txt
+.venv-strictdoc/bin/strictdoc export monorepo --config monorepo/strictdoc_config.py --formats html --output-dir site/sdoc
+python3 scripts/collect_sdoc.py
 ```
 
 `main`에 반영하면 GitHub Actions가 같은 순서로 빌드하고, 열려 있는 화면은 3분 안에 새 결과를 읽습니다. 문법 오류, 겹친 ID, 사유 없는 예외 승인은 빌드를 실패시킵니다. 누락 자체는 빌드를 막지 않습니다.

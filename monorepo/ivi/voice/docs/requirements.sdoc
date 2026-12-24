@@ -1,0 +1,36 @@
+[DOCUMENT]
+TITLE: 음성 비서
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //ivi/voice 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_VOI_001
+STATUS: approved
+ASIL: QM
+TITLE: 호출어
+STATEMENT: 호출어를 한국어, 영어, 독일어로 인식한다.
+
+[REQUIREMENT]
+UID: SWRQ_VOI_002
+STATUS: approved
+ASIL: QM
+TITLE: 음성 차단
+STATEMENT: 호출어를 듣기 전에는 음성을 저장하지 않는다.
+
+[REQUIREMENT]
+UID: SWRQ_VOI_003
+STATUS: approved
+ASIL: QM
+TITLE: 오프라인 명령
+STATEMENT: 네트워크가 없으면 차량 제어 명령만 처리한다.
+
+[REQUIREMENT]
+UID: SWRQ_VOI_004
+STATUS: approved
+ASIL: QM
+TITLE: 응답 시간
+STATEMENT: 인식 결과를 1.5초 안에 보여준다.

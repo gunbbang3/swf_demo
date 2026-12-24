@@ -4,4 +4,5 @@
 int check_child_lock(void);
 
 // @test 어린이 잠금, TEST_DOR_003, SWRQ_DOR_003[fp.startswith('7e0b3981')]
+// @relation(SWRQ_DOR_003, scope=function, role=Verification)
 void test_check_child_lock(void) { assert(check_child_lock() == 0); }

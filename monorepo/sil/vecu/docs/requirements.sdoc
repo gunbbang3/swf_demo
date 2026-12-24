@@ -1,0 +1,49 @@
+[DOCUMENT]
+TITLE: vECU SIL 환경
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //sil/vecu 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_VEC_001
+STATUS: approved
+ASIL: QM
+TITLE: 태스크 주기
+STATEMENT: 실제 ECU와 같은 주기로 태스크를 실행한다.
+
+[REQUIREMENT]
+UID: SWRQ_VEC_002
+STATUS: approved
+ASIL: QM
+TITLE: 기록 재생
+STATEMENT: CAN 기록 파일을 시간에 맞춰 재생한다.
+
+[REQUIREMENT]
+UID: SWRQ_VEC_003
+STATUS: approved
+ASIL: QM
+TITLE: 결과 재현
+STATEMENT: 같은 입력이면 항상 같은 결과를 낸다.
+
+[REQUIREMENT]
+UID: SWRQ_VEC_004
+STATUS: approved
+ASIL: QM
+TITLE: 고장 주입
+STATEMENT: 고장을 주입하는 명령을 제공한다.
+
+[ACTION]
+UID: ACT_VEC_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: lim.th
+DUE: 2027-01-08
+TICKET: SWD-11043
+TITLE: 결과 재현: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_VEC_003
+  ROLE: Resolves

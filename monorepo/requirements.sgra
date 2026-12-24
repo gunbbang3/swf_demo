@@ -1,0 +1,59 @@
+[GRAMMAR]
+ELEMENTS:
+- TAG: TEXT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(draft, approved, obsolete)
+    REQUIRED: True
+  - TITLE: ASIL
+    TYPE: SingleChoice(QM, TCL, A, B, C, D)
+    REQUIRED: True
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: File
+- TAG: ACTION
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATUS
+    TYPE: SingleChoice(open, waived)
+    REQUIRED: True
+  - TITLE: GAP
+    TYPE: SingleChoice(missing_impl, missing_test, broken_link, no_requirement)
+    REQUIRED: True
+  - TITLE: ASSIGNEE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DUE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TICKET
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+  RELATIONS:
+  - TYPE: Parent
+    ROLE: Resolves
+    REVERSE_ROLE: Resolved by

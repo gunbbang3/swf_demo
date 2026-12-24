@@ -1,0 +1,56 @@
+[DOCUMENT]
+TITLE: 내비게이션
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //ivi/navigation 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_NAV_001
+STATUS: approved
+ASIL: QM
+TITLE: 재탐색
+STATEMENT: 경로를 벗어나면 3초 안에 다시 탐색한다.
+
+[REQUIREMENT]
+UID: SWRQ_NAV_002
+STATUS: approved
+ASIL: QM
+TITLE: 위치 추정
+STATEMENT: 터널에서는 차속으로 위치를 추정한다.
+
+[REQUIREMENT]
+UID: SWRQ_NAV_003
+STATUS: approved
+ASIL: QM
+TITLE: 지도 갱신
+STATEMENT: 지도 데이터는 백그라운드에서 갱신한다.
+
+[REQUIREMENT]
+UID: SWRQ_NAV_004
+STATUS: approved
+ASIL: QM
+TITLE: 평균 속도 대체
+STATEMENT: 교통 정보가 없으면 저장된 평균 속도를 쓴다.
+
+[REQUIREMENT]
+UID: SWRQ_NAV_005
+STATUS: approved
+ASIL: QM
+TITLE: 기록 삭제
+STATEMENT: 목적지 기록은 사용자가 지울 수 있다.
+
+[ACTION]
+UID: ACT_NAV_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: seo.hn
+DUE: 2026-12-16
+TICKET: SWD-10212
+TITLE: 평균 속도 대체: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_NAV_004
+  ROLE: Resolves

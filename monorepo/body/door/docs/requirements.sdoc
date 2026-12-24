@@ -1,0 +1,64 @@
+[DOCUMENT]
+TITLE: 도어 모듈
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //body/door 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_001
+STATUS: approved
+ASIL: A
+TITLE: 자동 잠금
+STATEMENT: 주행 속도 5 km/h를 넘으면 문을 자동으로 잠근다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_002
+STATUS: approved
+ASIL: A
+TITLE: 충돌 시 해제
+STATEMENT: 충돌 신호를 받으면 200 ms 안에 모든 문의 잠금을 푼다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_003
+STATUS: approved
+ASIL: A
+TITLE: 어린이 잠금
+STATEMENT: 어린이 잠금이 켜지면 뒷문 안쪽 손잡이를 무시한다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_004
+STATUS: approved
+ASIL: QM
+TITLE: 대기 전류
+STATEMENT: 도어 모듈은 대기 상태에서 0.3 mA 이하를 쓴다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_005
+STATUS: approved
+ASIL: A
+TITLE: 모터 보호
+STATEMENT: 잠금 모터가 1초 넘게 돌면 전원을 끊는다.
+
+[REQUIREMENT]
+UID: SWRQ_DOR_006
+STATUS: approved
+ASIL: QM
+TITLE: 상태 송신
+STATEMENT: 문 열림 상태를 CAN으로 100 ms마다 보낸다.
+
+[ACTION]
+UID: ACT_DOR_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: jung.wj
+DUE: 2026-12-28
+TICKET: SWD-10803
+TITLE: 대기 전류: 단위검증 누락
+STATEMENT: 전류 측정 환경 준비 중.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_DOR_004
+  ROLE: Resolves

@@ -1,0 +1,75 @@
+[DOCUMENT]
+TITLE: 운전자 모니터링
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //adas/dms 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_001
+STATUS: approved
+ASIL: B
+TITLE: 졸음 판정
+STATEMENT: 눈 감김 비율로 졸음 단계를 1초마다 판정한다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_002
+STATUS: approved
+ASIL: B
+TITLE: 시선 이탈
+STATEMENT: 시선이 2초 넘게 전방을 벗어나면 주의 경고를 요청한다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_003
+STATUS: approved
+ASIL: B
+TITLE: 카메라 가림
+STATEMENT: 카메라가 가려지면 5초 안에 기능 제한을 알린다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_004
+STATUS: approved
+ASIL: B
+TITLE: 머리 방향 판정
+STATEMENT: 선글라스 착용 시 시선 대신 머리 방향으로 판정한다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_005
+STATUS: approved
+ASIL: QM
+TITLE: 영상 외부 전송 금지
+STATEMENT: 운전자 영상은 차량 밖으로 보내지 않는다.
+
+[REQUIREMENT]
+UID: SWRQ_DMS_006
+STATUS: approved
+ASIL: QM
+TITLE: 이벤트 보관
+STATEMENT: 경고 단계와 근거 값을 30초 동안 보관한다.
+
+[ACTION]
+UID: ACT_DMS_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: lee.sy
+DUE: 2026-12-29
+TICKET: SWD-10674
+TITLE: 머리 방향 판정: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_DMS_004
+  ROLE: Resolves
+
+[ACTION]
+UID: ACT_DMS_003
+STATUS: waived
+GAP: missing_test
+ASSIGNEE: han.yj
+TITLE: 영상 외부 전송 금지: 단위검증 누락
+STATEMENT: 네트워크 구성 검토로 확인.
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_DMS_005
+  ROLE: Resolves

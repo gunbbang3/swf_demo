@@ -1,7 +1,8 @@
 // 이슈, 일정, 품질 데이터를 화면이 열려 있는 동안 원본에서 직접 읽는다. 어디서 읽을지는 data/source.json이 정한다.
 //   github  공개 저장소의 issue/, schedule/, quality/ 폴더. 브라우저가 GitHub를 직접 조회한다.
 //   api     server/server.mjs의 /api/issues. 서버가 Jira를 조회한다.
-// 추적성은 sphinx-needs 빌드가 필요하므로 어느 쪽이든 빌드 결과인 data/trace.json을 읽는다.
+// 추적성은 문서 빌드가 필요하므로 어느 쪽이든 빌드 결과를 읽는다.
+//   data/trace.json  sphinx-needs,  data/sdoc.json  StrictDoc
 import { buildModel, isTicketPath } from "./tickets.js";
 import { isQualityPath } from "./quality.js";
 import { SCHEDULE_PATH, withSchedule } from "./schedule.js";
@@ -92,23 +93,25 @@ function api(src) {
   };
 }
 
-/** 추적성 빌드 결과. 새로 빌드됐을 때만 돌려준다. 아직 빌드하지 않았으면 null이다. */
-function traceSource() {
-  let last = "";
-  return async () => {
-    const r = await fetch("data/trace.json", { cache: "no-cache" }).catch(() => null);
+const BUILDS = { trace: "추적성", sdoc: "추적성 (StrictDoc)" };
+
+/** 추적성 빌드 결과 가운데 새로 빌드된 것만 돌려준다. 아직 빌드하지 않은 것은 빠진다. */
+function buildSource() {
+  const last = {};
+  return async () => Object.fromEntries((await Promise.all(Object.keys(BUILDS).map(async k => {
+    const r = await fetch(`data/${k}.json`, { cache: "no-cache" }).catch(() => null);
     const t = r?.ok ? await r.json() : null;
-    if (!t || t.generated === last) return null;
-    last = t.generated;
-    return t;
-  };
+    if (!t || t.generated === last[k]) return null;
+    last[k] = t.generated;
+    return [k, t];
+  }))).filter(Boolean));
 }
 
 /** onData(result): 데이터가 왔을 때, onStatus({state, at, error}): 조회 상태가 바뀔 때 */
 export async function connect(onData, onStatus) {
   const src = await get("data/source.json", { cache: "no-cache" }).then(r => r.json());
   const s = src.type === "api" ? api(src) : github(src);
-  const readTrace = traceSource();
+  const readBuilds = buildSource();
   let busy = false, at = 0, notBefore = 0, now = null;
   const show = r => onData(now = { ...now, ...r });
   const check = async (force, first) => {
@@ -116,8 +119,8 @@ export async function connect(onData, onStatus) {
     busy = true;
     onStatus({ state: "checking" });
     try {
-      const t = await readTrace();
-      if (t) show({ trace: t, changed: first ? [] : ["추적성"] });
+      const b = await readBuilds();
+      if (Object.keys(b).length) show({ ...b, changed: first ? [] : Object.keys(b).map(k => BUILDS[k]) });
       const r = await s.refresh();
       at = Date.now();
       notBefore = 0;
@@ -130,8 +133,8 @@ export async function connect(onData, onStatus) {
       busy = false;
     }
   };
-  const [r0, t0] = await Promise.all([s.first(), readTrace()]);
-  show({ ...r0, trace: t0 });
+  const [r0, b0] = await Promise.all([s.first(), readBuilds()]);
+  show({ ...r0, ...b0 });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - at > Math.min(s.every, 60e3)) check(); });
   setInterval(() => check(), s.every);
   await check(true, true);

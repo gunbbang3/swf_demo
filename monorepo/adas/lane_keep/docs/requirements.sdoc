@@ -1,0 +1,77 @@
+[DOCUMENT]
+TITLE: 차선 유지 보조
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //adas/lane_keep 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_001
+STATUS: approved
+ASIL: D
+TITLE: 이탈 거리
+STATEMENT: 차로 중앙에서 벗어난 거리를 20 ms마다 계산한다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_002
+STATUS: approved
+ASIL: D
+TITLE: 토크 제한
+STATEMENT: 조향 보조 토크를 3 Nm 이하로 제한한다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_003
+STATUS: approved
+ASIL: D
+TITLE: 운전자 개입
+STATEMENT: 운전자가 조향하면 100 ms 안에 보조를 멈춘다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_004
+STATUS: approved
+ASIL: D
+TITLE: 신뢰도 저하
+STATEMENT: 차선 인식 신뢰도가 기준보다 낮으면 보조를 해제한다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_005
+STATUS: approved
+ASIL: D
+TITLE: 곡률 조건
+STATEMENT: 곡률 반경 250 m 미만에서는 보조를 시작하지 않는다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_006
+STATUS: approved
+ASIL: D
+TITLE: 토크 감시
+STATEMENT: 토크 명령과 측정값이 0.5 Nm 넘게 다르면 고장으로 판정한다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_007
+STATUS: approved
+ASIL: B
+TITLE: 상태 알림
+STATEMENT: 보조 상태가 바뀌면 계기판에 알린다.
+
+[REQUIREMENT]
+UID: SWRQ_LKA_008
+STATUS: approved
+ASIL: D
+TITLE: 입력 순번 검사
+STATEMENT: 센서 입력의 순번이 건너뛰면 해당 입력을 버린다.
+
+[ACTION]
+UID: ACT_LKA_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: choi.mk
+DUE: 2026-12-19
+TICKET: SWD-10606
+TITLE: 입력 순번 검사: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_LKA_008
+  ROLE: Resolves

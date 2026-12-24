@@ -1,0 +1,43 @@
+[DOCUMENT]
+TITLE: 선루프
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //body/sunroof 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_SRF_001
+STATUS: approved
+ASIL: B
+TITLE: 끼임 감지
+STATEMENT: 닫히는 중 100 N이 넘는 힘을 감지하면 멈추고 다시 연다.
+
+[REQUIREMENT]
+UID: SWRQ_SRF_002
+STATUS: approved
+ASIL: B
+TITLE: 반전 이동
+STATEMENT: 다시 열 때 200 mm 이상 움직인다.
+
+[REQUIREMENT]
+UID: SWRQ_SRF_003
+STATUS: approved
+ASIL: B
+TITLE: 전원 조건
+STATEMENT: 시동을 끄면 10분 뒤 동작을 막는다.
+
+[REQUIREMENT]
+UID: SWRQ_SRF_004
+STATUS: approved
+ASIL: QM
+TITLE: 우천 닫힘
+STATEMENT: 비가 감지되면 자동으로 닫는다.
+
+[REQUIREMENT]
+UID: SWRQ_SRF_005
+STATUS: approved
+ASIL: B
+TITLE: 위치 센서 고장
+STATEMENT: 위치 센서가 고장이면 원터치 닫힘을 막는다.

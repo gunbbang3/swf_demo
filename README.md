@@ -15,8 +15,9 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 | `server/` | Jira를 실시간 조회하는 서버. 사내에 둘 때 사용 |
 | `scripts/collect_owners.py` | `monorepo/**/OWNERS` → `site/data/catalog.json` |
 | `quality/` | 모듈별 정적분석·단위테스트·커버리지 Markdown(샘플)과 게이트 기준. 형식은 [quality/README.md](quality/README.md) |
-| `monorepo/*/*/docs/`, `src/`, `test/` | sphinx-needs 요구사항 문서와 추적성 표식이 있는 샘플 소스. 형식은 [traceability/README.md](traceability/README.md) |
+| `monorepo/*/*/docs/`, `src/`, `test/` | sphinx-needs와 StrictDoc 요구사항 문서, 추적성 표식이 있는 샘플 소스. 형식은 [traceability/README.md](traceability/README.md) |
 | `scripts/collect_trace.py` | sphinx-needs 빌드 결과 → `site/data/trace.json` |
+| `scripts/collect_sdoc.py` | StrictDoc 빌드 결과 → `site/data/sdoc.json` |
 | `scripts/import_quality.py` | SARIF·JUnit·LCOV 리포트를 `quality/`의 Markdown으로 변환 |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |
 | `site/data/metrics.json` | DORA·OKR 수치 (샘플. Buildkite 연동 전) |
@@ -35,7 +36,7 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 - 화면은 먼저 배포 때 묶은 티켓으로 그린 뒤, 바뀐 티켓만 받아 다시 계산합니다.
 - 조회에 실패하면 마지막 데이터를 보여주고 화면에 그 사실을 표시합니다. 로그인 없는 GitHub 조회는 IP마다 시간당 60회까지입니다.
 - 일정과 품질 데이터는 Jira를 연결해도 저장소의 파일에서 읽습니다.
-- 추적성은 sphinx-needs 빌드가 필요해 배포할 때 갱신됩니다. 열려 있는 화면은 새 빌드 결과를 3분마다 확인합니다.
+- 추적성은 sphinx-needs와 StrictDoc 빌드가 필요해 배포할 때 갱신됩니다. 열려 있는 화면은 새 빌드 결과를 3분마다 확인합니다.
 - OWNERS와 DORA·OKR은 배포할 때 갱신됩니다.
 
 ## 제품 라인업
@@ -50,7 +51,7 @@ node server/server.mjs      # http://127.0.0.1:8080, issue/ 폴더를 읽음
 
 파일을 고치면 30초 안에 열린 화면에 반영됩니다. Node 20 이상이 필요하고 설치할 패키지는 없습니다.
 
-추적성 화면은 sphinx-needs 문서를 먼저 빌드해야 나옵니다. 방법은 [traceability/README.md](traceability/README.md)의 "빌드"에 있습니다.
+추적성 화면은 sphinx-needs와 StrictDoc 문서를 먼저 빌드해야 나옵니다. 방법은 [traceability/README.md](traceability/README.md)의 "빌드"에 있습니다.
 
 ## 실제 Jira 연결
 

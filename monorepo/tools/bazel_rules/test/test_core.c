@@ -4,4 +4,5 @@
 int register_toolchain(void);
 
 // @test 재현 빌드, TEST_BZL_001, SWRQ_BZL_001[fp.startswith('22ade3f0')]
+// @relation(SWRQ_BZL_001, scope=function, role=Verification)
 void test_register_toolchain(void) { assert(register_toolchain() == 0); }

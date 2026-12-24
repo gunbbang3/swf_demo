@@ -4,3 +4,6 @@ site/data/tickets.json
 site/data/trace.json
 site/docs/
 monorepo/_build/
+site/data/sdoc.json
+site/sdoc/
+.venv-strictdoc/

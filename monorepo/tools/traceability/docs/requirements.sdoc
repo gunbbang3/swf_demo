@@ -1,0 +1,49 @@
+[DOCUMENT]
+TITLE: 추적성 검사
+
+[GRAMMAR]
+IMPORT_FROM_FILE: @swreq
+
+[TEXT]
+STATEMENT: //tools/traceability 모듈의 SW 요구사항(SWE.1)입니다.
+
+[REQUIREMENT]
+UID: SWRQ_TRC_001
+STATUS: approved
+ASIL: TCL
+TITLE: 태그 수집
+STATEMENT: 코드와 테스트의 요구사항 태그를 모두 수집한다.
+
+[REQUIREMENT]
+UID: SWRQ_TRC_002
+STATUS: approved
+ASIL: TCL
+TITLE: 링크 검사
+STATEMENT: 없는 요구사항을 가리키는 태그를 오류로 보고한다.
+
+[REQUIREMENT]
+UID: SWRQ_TRC_003
+STATUS: approved
+ASIL: TCL
+TITLE: 변경 알림
+STATEMENT: 요구사항이 바뀌면 연결된 코드와 테스트를 알린다.
+
+[REQUIREMENT]
+UID: SWRQ_TRC_004
+STATUS: approved
+ASIL: QM
+TITLE: 리뷰 댓글
+STATEMENT: 검사 결과를 리뷰에 댓글로 남긴다.
+
+[ACTION]
+UID: ACT_TRC_001
+STATUS: open
+GAP: missing_test
+ASSIGNEE: song.ej
+DUE: 2026-12-29
+TICKET: SWD-10993
+TITLE: 변경 알림: 단위검증 누락
+RELATIONS:
+- TYPE: Parent
+  VALUE: SWRQ_TRC_003
+  ROLE: Resolves
