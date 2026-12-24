@@ -21,7 +21,8 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 | `scripts/collect_sdoc.py` | StrictDoc 빌드 결과 → `site/data/sdoc.json` |
 | `scripts/import_quality.py` | SARIF·JUnit·LCOV 리포트를 `quality/`의 Markdown으로 변환 |
 | `monorepo/` | 샘플 모노레포. 디렉토리별 OWNERS 파일과 Bazel 패키지 |
-| `site/data/metrics.json` | DORA·OKR 수치 (샘플. Buildkite 연동 전) |
+| `metrics/` | DORA·OKR 정의, 샘플 이벤트, 분기 점검 기록 ([형식](metrics/README.md)) |
+| `scripts/build_metrics.py` | `metrics/`의 정의와 이벤트로 지표를 계산 → `site/data/metrics.json` |
 | `config/jira.json` | Jira 이슈 유형, 링크 이름, 라벨 규칙 |
 | `.github/workflows/dashboard.yml` | `main` 변경 시와 매일 06:00 KST에 수집 후 GitHub Pages 배포 |
 
@@ -38,11 +39,12 @@ issue 폴더의 티켓, 코드베이스의 OWNERS 파일, 품질과 추적성 �
 - 조회에 실패하면 마지막 데이터를 보여주고 화면에 그 사실을 표시합니다. 로그인 없는 GitHub 조회는 IP마다 시간당 60회까지입니다.
 - 일정과 품질 데이터는 Jira를 연결해도 저장소의 파일에서 읽습니다.
 - 추적성은 sphinx-needs와 StrictDoc 빌드가 필요해 배포할 때 갱신됩니다. 열려 있는 화면은 새 빌드 결과를 3분마다 확인합니다.
-- OWNERS와 DORA·OKR은 배포할 때 갱신됩니다.
+- DORA·OKR은 배포할 때 `metrics/`의 이벤트로 다시 계산합니다. 열려 있는 화면은 새 결과를 3분마다 확인합니다.
+- OWNERS는 배포할 때 갱신됩니다.
 
 ## 제품 라인업
 
-상단 탭의 라인업 목록과 이름은 [issue/project.json](issue/project.json)의 `lineups`에서 정합니다. 배포 task는 `lineup` 필드, 모듈은 `OWNERS`의 `# LINEUP:`, DORA 수치는 `site/data/metrics.json`의 라인업 id로 구분합니다. Jira에서는 배포 task에 `lineup:<id>` 라벨을 붙입니다.
+상단 탭의 라인업 목록과 이름은 [issue/project.json](issue/project.json)의 `lineups`에서 정합니다. 배포 task는 `lineup` 필드, 모듈은 `OWNERS`의 `# LINEUP:`, DORA는 `metrics/events/` 이벤트의 `lineup`으로 구분합니다. Jira에서는 배포 task에 `lineup:<id>` 라벨을 붙입니다.
 
 ## 로컬 실행
 
@@ -52,7 +54,7 @@ node server/server.mjs      # http://127.0.0.1:8080, issue/ 폴더를 읽음
 
 파일을 고치면 30초 안에 열린 화면에 반영됩니다. Node 20 이상이 필요하고 설치할 패키지는 없습니다.
 
-추적성 화면은 sphinx-needs와 StrictDoc 문서를 먼저 빌드해야 나옵니다. 방법은 [traceability/README.md](traceability/README.md)의 "빌드"에 있습니다.
+추적성 화면은 sphinx-needs와 StrictDoc 문서를 먼저 빌드해야 나옵니다. 방법은 [traceability/README.md](traceability/README.md)의 "빌드"에 있습니다. 거시 인사이트 화면은 `pip install -r metrics/requirements.txt && python3 scripts/build_metrics.py`를 실행해야 나옵니다.
 
 ## 실제 Jira 연결
 

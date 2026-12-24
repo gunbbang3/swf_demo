@@ -1,0 +1,121 @@
+# SW Factory OKR의 목표와 KR 계산식. 측정값은 적지 않는다.
+#   calc가 이벤트를 쓰면 자동으로 계산하고, kind가 check이면 metrics/checks.yaml의 점검 기록을 쓴다.
+#   baseline은 목표를 정할 때 잰 값이다. 형식 설명은 metrics/README.md에 있다.
+version: v0.8.1
+weeks: 12
+window_days: 28
+
+objectives:
+  - {id: O1, title: "빌드는 빠르고, 언제 다시 돌려도 같은 결과를 낸다", phase: Phase 0–1 집중}
+  - {id: O2, title: 구성과 통합의 병목을 없앤다, phase: Phase 0–1 집중}
+  - {id: O3, title: "모든 변경은 프로세스를 따르고, 끝까지 추적된다", phase: Phase 0–1 집중}
+  - {id: O4, title: 결함은 HIL 이전에 잡힌다, phase: 건강 지표 → Phase 2 승격}
+
+krs:
+  - id: O1 KR1
+    title: Buildkite pre-submit 결과 회신
+    unit: 분 · p90
+    baseline: 41
+    target: {le: 15}
+    owner: song.ej
+    source: Buildkite 빌드 메타데이터
+    calc: {kind: percentile, event: build, where: {pipeline: pre-submit}, value: minutes, percentile: 90}
+  - id: O1 KR2
+    title: Nightly ECU 통합 + incremental smoke test
+    unit: 시간 · p90
+    baseline: 7.5
+    target: {le: 4}
+    owner: song.ej
+    source: Buildkite 예약 빌드
+    calc: {kind: percentile, event: build, where: {pipeline: nightly}, value: hours, percentile: 90}
+  - id: O1 KR3
+    title: trunk green 비율
+    unit: "%"
+    baseline: 78
+    target: {ge: 95}
+    owner: song.ej
+    source: Buildkite nightly 결과
+    calc: {kind: ratio, event: build, where: {pipeline: nightly}, ok: {result: pass}}
+  - id: O1 KR4
+    title: 동일 CL 재빌드 bit-identical 타깃 비율
+    unit: "%"
+    baseline: 61
+    target: {ge: 95}
+    owner: song.ej
+    source: 주간 재현성 잡
+    calc: {kind: share, event: rebuild, part: identical, total: targets}
+
+  - id: O2 KR1
+    title: 구성 데이터의 as-code 관리 비율
+    unit: "%"
+    baseline: 30
+    target: {ge: 70}
+    owner: song.ej
+    source: 구성 산출물 인벤토리
+    calc: {kind: check}
+  - id: O2 KR2
+    title: 인터페이스 변경 → 통합 반영 리드타임
+    unit: 일 · p90
+    baseline: 9
+    target: {le: 2}
+    owner: song.ej
+    source: 인터페이스 submit → 통합 빌드 green
+    calc: {kind: elapsed, from: submit, where: {interface: true}, to: integrated, key: cl, percentile: 90, unit: days}
+  - id: O2 KR3
+    title: 릴리스 파이프라인 수동 단계
+    unit: 개
+    baseline: 14
+    target: {le: 0}
+    owner: song.ej
+    source: 릴리스 절차 인벤토리
+    calc: {kind: check}
+
+  - id: O3 KR1
+    title: 추적 링크 누락 CL submit 차단
+    unit: "%"
+    baseline: 40
+    target: {ge: 100}
+    owner: song.ej
+    source: submit trigger 로그 · trunk 스캔
+    calc: {kind: share, event: trace_scan, part: blocked, total: missing}
+  - id: O3 KR2
+    title: 릴리스별 CycloneDX SBOM · 매니페스트 첨부
+    unit: "%"
+    baseline: 20
+    target: {ge: 100}
+    owner: song.ej
+    source: 아티팩트 저장소 점검
+    calc: {kind: ratio, event: release, where: {state: approved}, ok: {sbom: true, manifest: true}}
+  - id: O3 KR3
+    title: 안전 증거 도구 TCL 분류 · 자격 확보
+    unit: "%"
+    baseline: 10
+    target: {ge: 100}
+    owner: song.ej
+    source: 분기 안전 리뷰
+    calc: {kind: check}
+
+  - id: O4 KR1
+    title: MISRA 정적분석 + 유닛테스트 자동 실행 CL
+    unit: "%"
+    baseline: 55
+    target: {ge: 100}
+    owner: song.ej
+    source: Buildkite · Perforce trigger 로그
+    calc: {kind: ratio, event: build, where: {pipeline: pre-submit}, ok: {misra: true, unit: true}}
+  - id: O4 KR2
+    title: 신규 · 변경 코드 구조적 커버리지
+    unit: "%"
+    baseline: 58
+    target: {ge: 90}
+    owner: song.ej
+    source: 커버리지 도구 리포트
+    calc: {kind: share, event: build, where: {pipeline: pre-submit}, part: covered, total: coverable}
+  - id: O4 KR3
+    title: bazel test로 CI에서 도는 테스트 비율
+    unit: "%"
+    baseline: 45
+    target: {ge: 95}
+    owner: song.ej
+    source: bazel query · 테스트 인벤토리
+    calc: {kind: share, event: test_inventory, part: bazel, total: tests}

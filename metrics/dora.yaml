@@ -1,0 +1,45 @@
+# DORA 지표 정의. 값은 적지 않는다. scripts/build_metrics.py가 metrics/events/의 이벤트로 계산한다.
+# 형식 설명은 metrics/README.md에 있다.
+
+# 무엇을 "배포"로 셀지 정한다. state를 candidate로 바꾸면 매일 밤 만드는 릴리스 후보를 배포로 센다.
+deployment:
+  name: 승인된 릴리스
+  event: release
+  where: {state: approved}
+
+weeks: 12           # 추이 그래프의 길이
+window_days: 28     # 각 점은 그날까지 28일을 모아 계산한다
+
+metrics:
+  freq:
+    label: 배포 빈도
+    unit: 회/주
+    better: up
+    def: 주간 배포 횟수
+    kr: O1 KR2
+    owner: song.ej
+    calc: {kind: per_week, of: deployment}
+  lead:
+    label: 변경 리드타임
+    unit: 시간
+    better: down
+    def: CL submit부터 그 CL이 처음 포함된 배포까지의 중앙값
+    kr: O1 KR1 · O2 KR2
+    owner: song.ej
+    calc: {kind: lead_time, percentile: 50, unit: hours}
+  cfr:
+    label: 변경 실패율
+    unit: "%"
+    better: down
+    def: 배포 가운데 장애로 back-out이나 핫픽스가 필요했던 비율
+    kr: O1 KR3 · O4
+    owner: song.ej
+    calc: {kind: failure_rate}
+  mttr:
+    label: 복구 시간
+    unit: 시간
+    better: down
+    def: 배포한 릴리스의 장애 발생부터 복구까지의 중앙값
+    kr: O1 KR3
+    owner: song.ej
+    calc: {kind: elapsed, from: incident_opened, to: incident_resolved, key: incident, of: deployment, percentile: 50, unit: hours}

@@ -93,9 +93,9 @@ function api(src) {
   };
 }
 
-const BUILDS = { trace: "추적성", sdoc: "추적성 (StrictDoc)" };
+const BUILDS = { trace: "추적성", sdoc: "추적성 (StrictDoc)", metrics: "DORA·OKR" };
 
-/** 추적성 빌드 결과 가운데 새로 빌드된 것만 돌려준다. 아직 빌드하지 않은 것은 빠진다. */
+/** 배포할 때 만드는 추적성과 지표 결과 가운데 새로 빌드된 것만 돌려준다. 아직 빌드하지 않은 것은 빠진다. */
 function buildSource() {
   const last = {};
   return async () => Object.fromEntries((await Promise.all(Object.keys(BUILDS).map(async k => {

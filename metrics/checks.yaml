@@ -1,0 +1,10 @@
+# 자동으로 모으기 어려운 KR의 점검 기록. 새 점검은 아래에 추가하고 지난 기록은 고치지 않는다.
+# 근거(evidence)는 점검 결과를 확인할 수 있는 링크나 문서 이름이다. 지금 값은 모두 샘플이다.
+- {kr: O2 KR1, date: 2026-09-28, value: 36, by: song.ej, evidence: 샘플 구성 인벤토리 2026-09}
+- {kr: O2 KR1, date: 2026-10-30, value: 45, by: song.ej, evidence: 샘플 구성 인벤토리 2026-10}
+- {kr: O2 KR1, date: 2026-12-11, value: 52, by: song.ej, evidence: 샘플 구성 인벤토리 2026-12}
+- {kr: O2 KR3, date: 2026-09-28, value: 12, by: song.ej, evidence: 샘플 릴리스 절차서 2026-09}
+- {kr: O2 KR3, date: 2026-10-30, value: 9, by: song.ej, evidence: 샘플 릴리스 절차서 2026-10}
+- {kr: O2 KR3, date: 2026-12-11, value: 6, by: song.ej, evidence: 샘플 릴리스 절차서 2026-12}
+- {kr: O3 KR3, date: 2026-09-28, value: 41, by: song.ej, evidence: 샘플 분기 안전 리뷰 Q3}
+- {kr: O3 KR3, date: 2026-12-11, value: 68, by: song.ej, evidence: 샘플 분기 안전 리뷰 Q4}

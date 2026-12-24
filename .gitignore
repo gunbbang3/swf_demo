@@ -7,3 +7,4 @@ monorepo/_build/
 site/data/sdoc.json
 site/sdoc/
 .venv-strictdoc/
+site/data/metrics.json

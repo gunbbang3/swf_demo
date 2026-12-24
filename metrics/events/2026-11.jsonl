@@ -1,0 +1,231 @@
+{"id": "E00518", "type": "rebuild", "at": "2026-11-01T06:00+09:00", "targets": 4404, "identical": 3580}
+{"id": "E00519", "type": "build", "at": "2026-11-01T06:36+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50523, "hours": 4.6}
+{"id": "E00520", "type": "build", "at": "2026-11-01T06:54+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50526, "hours": 4.9}
+{"id": "E00521", "type": "release", "at": "2026-11-01T06:56+09:00", "release": "A-20261101", "state": "candidate", "lineup": "lineup-a", "cl": 50523}
+{"id": "E00522", "type": "test_inventory", "at": "2026-11-01T07:00+09:00", "tests": 5608, "bazel": 4082}
+{"id": "E00523", "type": "release", "at": "2026-11-01T07:14+09:00", "release": "B-20261101", "state": "candidate", "lineup": "lineup-b", "cl": 50526}
+{"id": "E00524", "type": "trace_scan", "at": "2026-11-01T08:00+09:00", "missing": 14, "blocked": 12}
+{"id": "E00525", "type": "integrated", "at": "2026-11-01T16:35+09:00", "lineup": "lineup-a", "cl": 50482}
+{"id": "E00526", "type": "build", "at": "2026-11-02T06:54+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50523, "hours": 4.9}
+{"id": "E00527", "type": "build", "at": "2026-11-02T07:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50526, "hours": 5.3}
+{"id": "E00528", "type": "release", "at": "2026-11-02T07:38+09:00", "release": "B-20261102", "state": "candidate", "lineup": "lineup-b", "cl": 50526}
+{"id": "E00529", "type": "build", "at": "2026-11-02T09:28+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50533, "minutes": 14, "misra": true, "unit": true, "covered": 189, "coverable": 289}
+{"id": "E00530", "type": "submit", "at": "2026-11-02T10:59+09:00", "lineup": "lineup-a", "cl": 50533}
+{"id": "E00531", "type": "build", "at": "2026-11-03T06:54+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50533, "hours": 4.9}
+{"id": "E00532", "type": "build", "at": "2026-11-03T06:54+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-b", "cl": 50526, "hours": 4.9}
+{"id": "E00533", "type": "release", "at": "2026-11-03T07:14+09:00", "release": "A-20261103", "state": "candidate", "lineup": "lineup-a", "cl": 50533}
+{"id": "E00534", "type": "build", "at": "2026-11-03T13:18+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50538, "minutes": 29, "misra": true, "unit": true, "covered": 120, "coverable": 178}
+{"id": "E00535", "type": "submit", "at": "2026-11-03T14:38+09:00", "lineup": "lineup-b", "cl": 50538}
+{"id": "E00536", "type": "build", "at": "2026-11-03T17:43+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50542, "minutes": 39, "misra": true, "unit": true, "covered": 210, "coverable": 261}
+{"id": "E00537", "type": "submit", "at": "2026-11-03T18:52+09:00", "lineup": "lineup-a", "cl": 50542}
+{"id": "E00538", "type": "release", "at": "2026-11-03T22:38+09:00", "release": "B-20261102", "state": "approved", "lineup": "lineup-b", "cl": 50526, "sbom": true, "manifest": true}
+{"id": "E00539", "type": "build", "at": "2026-11-04T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50542, "hours": 4.5}
+{"id": "E00540", "type": "release", "at": "2026-11-04T06:50+09:00", "release": "A-20261104", "state": "candidate", "lineup": "lineup-a", "cl": 50542}
+{"id": "E00541", "type": "build", "at": "2026-11-04T07:00+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50538, "hours": 5.0}
+{"id": "E00542", "type": "release", "at": "2026-11-04T07:20+09:00", "release": "B-20261104", "state": "candidate", "lineup": "lineup-b", "cl": 50538}
+{"id": "E00543", "type": "build", "at": "2026-11-04T07:36+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50546, "minutes": 15, "misra": true, "unit": true, "covered": 108, "coverable": 148}
+{"id": "E00544", "type": "release", "at": "2026-11-04T08:14+09:00", "release": "A-20261103", "state": "approved", "lineup": "lineup-a", "cl": 50533, "sbom": true, "manifest": false}
+{"id": "E00545", "type": "build", "at": "2026-11-04T08:42+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50551, "minutes": 15, "misra": true, "unit": true, "covered": 183, "coverable": 235}
+{"id": "E00546", "type": "submit", "at": "2026-11-04T09:01+09:00", "lineup": "lineup-a", "cl": 50546}
+{"id": "E00547", "type": "submit", "at": "2026-11-04T09:46+09:00", "lineup": "lineup-b", "cl": 50551}
+{"id": "E00548", "type": "integrated", "at": "2026-11-04T12:48+09:00", "lineup": "lineup-a", "cl": 50523}
+{"id": "E00549", "type": "build", "at": "2026-11-05T07:06+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50551, "hours": 5.1}
+{"id": "E00550", "type": "build", "at": "2026-11-05T07:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50546, "hours": 5.3}
+{"id": "E00551", "type": "release", "at": "2026-11-05T07:26+09:00", "release": "B-20261105", "state": "candidate", "lineup": "lineup-b", "cl": 50551}
+{"id": "E00552", "type": "release", "at": "2026-11-05T07:38+09:00", "release": "A-20261105", "state": "candidate", "lineup": "lineup-a", "cl": 50546}
+{"id": "E00553", "type": "build", "at": "2026-11-05T10:19+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50556, "minutes": 14, "misra": true, "unit": true, "covered": 109, "coverable": 147}
+{"id": "E00554", "type": "submit", "at": "2026-11-05T11:09+09:00", "lineup": "lineup-b", "cl": 50556, "interface": true}
+{"id": "E00555", "type": "build", "at": "2026-11-05T11:46+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50558, "minutes": 19, "misra": true, "unit": true, "covered": 163, "coverable": 203}
+{"id": "E00556", "type": "submit", "at": "2026-11-05T13:03+09:00", "lineup": "lineup-a", "cl": 50558, "interface": true}
+{"id": "E00557", "type": "build", "at": "2026-11-06T07:00+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50558, "hours": 5.0}
+{"id": "E00558", "type": "build", "at": "2026-11-06T07:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50556, "hours": 5.3}
+{"id": "E00559", "type": "release", "at": "2026-11-06T07:38+09:00", "release": "B-20261106", "state": "candidate", "lineup": "lineup-b", "cl": 50556}
+{"id": "E00560", "type": "build", "at": "2026-11-06T16:21+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50561, "minutes": 23, "misra": true, "unit": true, "covered": 65, "coverable": 90}
+{"id": "E00561", "type": "build", "at": "2026-11-06T16:55+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50564, "minutes": 10, "misra": true, "unit": true, "covered": 65, "coverable": 87}
+{"id": "E00562", "type": "submit", "at": "2026-11-06T18:09+09:00", "lineup": "lineup-a", "cl": 50561}
+{"id": "E00563", "type": "submit", "at": "2026-11-06T18:09+09:00", "lineup": "lineup-b", "cl": 50564}
+{"id": "E00564", "type": "build", "at": "2026-11-07T06:48+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50564, "hours": 4.8}
+{"id": "E00565", "type": "build", "at": "2026-11-07T07:00+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50561, "hours": 5.0}
+{"id": "E00566", "type": "release", "at": "2026-11-07T07:08+09:00", "release": "B-20261107", "state": "candidate", "lineup": "lineup-b", "cl": 50564}
+{"id": "E00567", "type": "integrated", "at": "2026-11-07T11:09+09:00", "lineup": "lineup-b", "cl": 50556}
+{"id": "E00568", "type": "rebuild", "at": "2026-11-08T06:00+09:00", "targets": 4425, "identical": 3640}
+{"id": "E00569", "type": "build", "at": "2026-11-08T06:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50561, "hours": 4.7}
+{"id": "E00570", "type": "test_inventory", "at": "2026-11-08T07:00+09:00", "tests": 5650, "bazel": 4187}
+{"id": "E00571", "type": "release", "at": "2026-11-08T07:02+09:00", "release": "A-20261108", "state": "candidate", "lineup": "lineup-a", "cl": 50561}
+{"id": "E00572", "type": "build", "at": "2026-11-08T07:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50564, "hours": 5.2}
+{"id": "E00573", "type": "release", "at": "2026-11-08T07:32+09:00", "release": "B-20261108", "state": "candidate", "lineup": "lineup-b", "cl": 50564}
+{"id": "E00574", "type": "trace_scan", "at": "2026-11-08T08:00+09:00", "missing": 15, "blocked": 15}
+{"id": "E00575", "type": "build", "at": "2026-11-09T07:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50564, "hours": 5.2}
+{"id": "E00576", "type": "release", "at": "2026-11-09T07:32+09:00", "release": "B-20261109", "state": "candidate", "lineup": "lineup-b", "cl": 50564}
+{"id": "E00577", "type": "build", "at": "2026-11-09T07:48+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50561, "hours": 5.8}
+{"id": "E00578", "type": "release", "at": "2026-11-09T08:08+09:00", "release": "A-20261109", "state": "candidate", "lineup": "lineup-a", "cl": 50561}
+{"id": "E00579", "type": "build", "at": "2026-11-09T12:12+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50573, "minutes": 22, "misra": true, "unit": true, "covered": 154, "coverable": 209}
+{"id": "E00580", "type": "build", "at": "2026-11-09T12:32+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50570, "minutes": 24, "misra": true, "unit": false, "covered": 128, "coverable": 194}
+{"id": "E00581", "type": "submit", "at": "2026-11-09T13:20+09:00", "lineup": "lineup-a", "cl": 50570, "interface": true}
+{"id": "E00582", "type": "submit", "at": "2026-11-09T14:04+09:00", "lineup": "lineup-b", "cl": 50573}
+{"id": "E00583", "type": "integrated", "at": "2026-11-10T04:03+09:00", "lineup": "lineup-a", "cl": 50558}
+{"id": "E00584", "type": "build", "at": "2026-11-10T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50570, "hours": 4.3}
+{"id": "E00585", "type": "release", "at": "2026-11-10T06:38+09:00", "release": "A-20261110", "state": "candidate", "lineup": "lineup-a", "cl": 50570}
+{"id": "E00586", "type": "build", "at": "2026-11-10T07:06+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50573, "hours": 5.1}
+{"id": "E00587", "type": "release", "at": "2026-11-10T07:26+09:00", "release": "B-20261110", "state": "candidate", "lineup": "lineup-b", "cl": 50573}
+{"id": "E00588", "type": "build", "at": "2026-11-10T12:12+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50578, "minutes": 34, "misra": true, "unit": true, "covered": 195, "coverable": 248}
+{"id": "E00589", "type": "submit", "at": "2026-11-10T13:54+09:00", "lineup": "lineup-a", "cl": 50578}
+{"id": "E00590", "type": "build", "at": "2026-11-10T17:12+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50584, "minutes": 31, "misra": true, "unit": true, "covered": 177, "coverable": 247}
+{"id": "E00591", "type": "submit", "at": "2026-11-10T17:56+09:00", "lineup": "lineup-b", "cl": 50584}
+{"id": "E00592", "type": "release", "at": "2026-11-11T02:38+09:00", "release": "A-20261110", "state": "approved", "lineup": "lineup-a", "cl": 50570, "sbom": true, "manifest": true}
+{"id": "E00593", "type": "build", "at": "2026-11-11T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50584, "hours": 4.3}
+{"id": "E00594", "type": "release", "at": "2026-11-11T06:38+09:00", "release": "B-20261111", "state": "candidate", "lineup": "lineup-b", "cl": 50584}
+{"id": "E00595", "type": "build", "at": "2026-11-11T07:06+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50578, "hours": 5.1}
+{"id": "E00596", "type": "release", "at": "2026-11-11T07:26+09:00", "release": "A-20261111", "state": "candidate", "lineup": "lineup-a", "cl": 50578}
+{"id": "E00597", "type": "build", "at": "2026-11-11T08:16+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50593, "minutes": 23, "misra": true, "unit": true, "covered": 146, "coverable": 191}
+{"id": "E00598", "type": "build", "at": "2026-11-11T09:06+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50597, "minutes": 15, "misra": true, "unit": true, "covered": 118, "coverable": 153}
+{"id": "E00599", "type": "submit", "at": "2026-11-11T09:56+09:00", "lineup": "lineup-b", "cl": 50593}
+{"id": "E00600", "type": "build", "at": "2026-11-11T10:15+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50599, "minutes": 33, "misra": true, "unit": true, "covered": 153, "coverable": 224}
+{"id": "E00601", "type": "submit", "at": "2026-11-11T10:19+09:00", "lineup": "lineup-a", "cl": 50597}
+{"id": "E00602", "type": "submit", "at": "2026-11-11T11:30+09:00", "lineup": "lineup-a", "cl": 50599}
+{"id": "E00603", "type": "build", "at": "2026-11-12T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50593, "hours": 4.5}
+{"id": "E00604", "type": "release", "at": "2026-11-12T06:50+09:00", "release": "B-20261112", "state": "candidate", "lineup": "lineup-b", "cl": 50593}
+{"id": "E00605", "type": "build", "at": "2026-11-12T07:00+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50599, "hours": 5.0}
+{"id": "E00606", "type": "release", "at": "2026-11-12T07:20+09:00", "release": "A-20261112", "state": "candidate", "lineup": "lineup-a", "cl": 50599}
+{"id": "E00607", "type": "build", "at": "2026-11-12T09:30+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50601, "minutes": 24, "misra": true, "unit": true, "covered": 108, "coverable": 129}
+{"id": "E00608", "type": "submit", "at": "2026-11-12T10:57+09:00", "lineup": "lineup-b", "cl": 50601}
+{"id": "E00609", "type": "build", "at": "2026-11-12T13:45+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50607, "minutes": 16, "misra": true, "unit": true, "covered": 130, "coverable": 174}
+{"id": "E00610", "type": "submit", "at": "2026-11-12T14:17+09:00", "lineup": "lineup-a", "cl": 50607}
+{"id": "E00611", "type": "build", "at": "2026-11-13T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50607, "hours": 4.5}
+{"id": "E00612", "type": "build", "at": "2026-11-13T06:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50601, "hours": 4.7}
+{"id": "E00613", "type": "release", "at": "2026-11-13T06:50+09:00", "release": "A-20261113", "state": "candidate", "lineup": "lineup-a", "cl": 50607}
+{"id": "E00614", "type": "release", "at": "2026-11-13T07:02+09:00", "release": "B-20261113", "state": "candidate", "lineup": "lineup-b", "cl": 50601}
+{"id": "E00615", "type": "build", "at": "2026-11-13T11:46+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50614, "minutes": 19, "misra": true, "unit": true, "covered": 30, "coverable": 47}
+{"id": "E00616", "type": "submit", "at": "2026-11-13T12:47+09:00", "lineup": "lineup-a", "cl": 50614}
+{"id": "E00617", "type": "build", "at": "2026-11-13T16:07+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50618, "minutes": 25, "misra": true, "unit": true, "covered": 109, "coverable": 139}
+{"id": "E00618", "type": "submit", "at": "2026-11-13T17:01+09:00", "lineup": "lineup-b", "cl": 50618, "interface": true}
+{"id": "E00619", "type": "release", "at": "2026-11-13T17:50+09:00", "release": "B-20261112", "state": "approved", "lineup": "lineup-b", "cl": 50593, "sbom": true, "manifest": true}
+{"id": "E00620", "type": "integrated", "at": "2026-11-14T00:20+09:00", "lineup": "lineup-a", "cl": 50570}
+{"id": "E00621", "type": "build", "at": "2026-11-14T06:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50614, "hours": 4.7}
+{"id": "E00622", "type": "build", "at": "2026-11-14T06:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50618, "hours": 4.7}
+{"id": "E00623", "type": "release", "at": "2026-11-14T07:02+09:00", "release": "A-20261114", "state": "candidate", "lineup": "lineup-a", "cl": 50614}
+{"id": "E00624", "type": "release", "at": "2026-11-14T07:02+09:00", "release": "B-20261114", "state": "candidate", "lineup": "lineup-b", "cl": 50618}
+{"id": "E00625", "type": "rebuild", "at": "2026-11-15T06:00+09:00", "targets": 4446, "identical": 3700}
+{"id": "E00626", "type": "build", "at": "2026-11-15T06:24+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50614, "hours": 4.4}
+{"id": "E00627", "type": "build", "at": "2026-11-15T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50618, "hours": 4.5}
+{"id": "E00628", "type": "release", "at": "2026-11-15T06:50+09:00", "release": "B-20261115", "state": "candidate", "lineup": "lineup-b", "cl": 50618}
+{"id": "E00629", "type": "test_inventory", "at": "2026-11-15T07:00+09:00", "tests": 5692, "bazel": 4293}
+{"id": "E00630", "type": "trace_scan", "at": "2026-11-15T08:00+09:00", "missing": 15, "blocked": 14}
+{"id": "E00631", "type": "build", "at": "2026-11-16T06:36+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50618, "hours": 4.6}
+{"id": "E00632", "type": "release", "at": "2026-11-16T06:56+09:00", "release": "B-20261116", "state": "candidate", "lineup": "lineup-b", "cl": 50618}
+{"id": "E00633", "type": "build", "at": "2026-11-16T07:06+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50614, "hours": 5.1}
+{"id": "E00634", "type": "release", "at": "2026-11-16T07:26+09:00", "release": "A-20261116", "state": "candidate", "lineup": "lineup-a", "cl": 50614}
+{"id": "E00635", "type": "build", "at": "2026-11-16T16:59+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50624, "minutes": 15, "misra": true, "unit": true, "covered": 226, "coverable": 297}
+{"id": "E00636", "type": "submit", "at": "2026-11-16T18:28+09:00", "lineup": "lineup-a", "cl": 50624, "interface": true}
+{"id": "E00637", "type": "build", "at": "2026-11-17T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50618, "hours": 4.3}
+{"id": "E00638", "type": "release", "at": "2026-11-17T06:38+09:00", "release": "B-20261117", "state": "candidate", "lineup": "lineup-b", "cl": 50618}
+{"id": "E00639", "type": "build", "at": "2026-11-17T07:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50624, "hours": 5.2}
+{"id": "E00640", "type": "release", "at": "2026-11-17T07:32+09:00", "release": "A-20261117", "state": "candidate", "lineup": "lineup-a", "cl": 50624}
+{"id": "E00641", "type": "build", "at": "2026-11-17T08:20+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50632, "minutes": 17, "misra": true, "unit": true, "covered": 94, "coverable": 128}
+{"id": "E00642", "type": "submit", "at": "2026-11-17T10:07+09:00", "lineup": "lineup-a", "cl": 50632, "interface": true}
+{"id": "E00643", "type": "build", "at": "2026-11-17T15:50+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50634, "minutes": 13, "misra": true, "unit": true, "covered": 52, "coverable": 68}
+{"id": "E00644", "type": "submit", "at": "2026-11-17T16:42+09:00", "lineup": "lineup-b", "cl": 50634}
+{"id": "E00645", "type": "release", "at": "2026-11-18T01:32+09:00", "release": "A-20261117", "state": "approved", "lineup": "lineup-a", "cl": 50624, "sbom": true, "manifest": true}
+{"id": "E00646", "type": "integrated", "at": "2026-11-18T06:01+09:00", "lineup": "lineup-b", "cl": 50618}
+{"id": "E00647", "type": "build", "at": "2026-11-18T06:42+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-b", "cl": 50634, "hours": 4.7}
+{"id": "E00648", "type": "build", "at": "2026-11-18T06:54+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50632, "hours": 4.9}
+{"id": "E00649", "type": "build", "at": "2026-11-18T12:19+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50637, "minutes": 17, "misra": true, "unit": true, "covered": 180, "coverable": 245}
+{"id": "E00650", "type": "submit", "at": "2026-11-18T12:54+09:00", "lineup": "lineup-b", "cl": 50637}
+{"id": "E00651", "type": "incident_opened", "at": "2026-11-18T13:32+09:00", "incident": "INC-004", "release": "A-20261117", "lineup": "lineup-a"}
+{"id": "E00652", "type": "build", "at": "2026-11-18T17:17+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50644, "minutes": 17, "misra": true, "unit": true, "covered": 185, "coverable": 259}
+{"id": "E00653", "type": "submit", "at": "2026-11-18T17:58+09:00", "lineup": "lineup-a", "cl": 50644, "interface": true}
+{"id": "E00654", "type": "incident_resolved", "at": "2026-11-18T18:34+09:00", "incident": "INC-004", "action": "back-out", "lineup": "lineup-a"}
+{"id": "E00655", "type": "integrated", "at": "2026-11-19T02:28+09:00", "lineup": "lineup-a", "cl": 50624}
+{"id": "E00656", "type": "build", "at": "2026-11-19T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50637, "hours": 4.3}
+{"id": "E00657", "type": "release", "at": "2026-11-19T06:38+09:00", "release": "B-20261119", "state": "candidate", "lineup": "lineup-b", "cl": 50637}
+{"id": "E00658", "type": "build", "at": "2026-11-19T07:00+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50644, "hours": 5.0}
+{"id": "E00659", "type": "release", "at": "2026-11-19T07:20+09:00", "release": "A-20261119", "state": "candidate", "lineup": "lineup-a", "cl": 50644}
+{"id": "E00660", "type": "build", "at": "2026-11-19T12:44+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50652, "minutes": 18, "misra": true, "unit": true, "covered": 217, "coverable": 297}
+{"id": "E00661", "type": "submit", "at": "2026-11-19T13:27+09:00", "lineup": "lineup-a", "cl": 50652}
+{"id": "E00662", "type": "build", "at": "2026-11-19T15:41+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50653, "minutes": 24, "misra": true, "unit": true, "covered": 29, "coverable": 40}
+{"id": "E00663", "type": "submit", "at": "2026-11-19T16:59+09:00", "lineup": "lineup-a", "cl": 50653}
+{"id": "E00664", "type": "build", "at": "2026-11-20T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50637, "hours": 4.5}
+{"id": "E00665", "type": "release", "at": "2026-11-20T06:50+09:00", "release": "B-20261120", "state": "candidate", "lineup": "lineup-b", "cl": 50637}
+{"id": "E00666", "type": "build", "at": "2026-11-20T07:00+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50653, "hours": 5.0}
+{"id": "E00667", "type": "release", "at": "2026-11-20T07:20+09:00", "release": "A-20261120", "state": "candidate", "lineup": "lineup-a", "cl": 50653}
+{"id": "E00668", "type": "build", "at": "2026-11-20T10:13+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50657, "minutes": 12, "misra": true, "unit": true, "covered": 192, "coverable": 269}
+{"id": "E00669", "type": "build", "at": "2026-11-20T10:52+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50659, "minutes": 12, "misra": true, "unit": true, "covered": 96, "coverable": 141}
+{"id": "E00670", "type": "submit", "at": "2026-11-20T11:14+09:00", "lineup": "lineup-b", "cl": 50657}
+{"id": "E00671", "type": "submit", "at": "2026-11-20T12:27+09:00", "lineup": "lineup-a", "cl": 50659}
+{"id": "E00672", "type": "build", "at": "2026-11-20T16:19+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50661, "minutes": 17, "misra": true, "unit": true, "covered": 177, "coverable": 231}
+{"id": "E00673", "type": "submit", "at": "2026-11-20T17:50+09:00", "lineup": "lineup-a", "cl": 50661}
+{"id": "E00674", "type": "integrated", "at": "2026-11-20T21:07+09:00", "lineup": "lineup-a", "cl": 50632}
+{"id": "E00675", "type": "build", "at": "2026-11-21T05:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50661, "hours": 3.7}
+{"id": "E00676", "type": "release", "at": "2026-11-21T06:02+09:00", "release": "A-20261121", "state": "candidate", "lineup": "lineup-a", "cl": 50661}
+{"id": "E00677", "type": "build", "at": "2026-11-21T07:00+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50657, "hours": 5.0}
+{"id": "E00678", "type": "release", "at": "2026-11-21T07:20+09:00", "release": "B-20261121", "state": "candidate", "lineup": "lineup-b", "cl": 50657}
+{"id": "E00679", "type": "integrated", "at": "2026-11-21T11:58+09:00", "lineup": "lineup-a", "cl": 50644}
+{"id": "E00680", "type": "rebuild", "at": "2026-11-22T06:00+09:00", "targets": 4467, "identical": 3760}
+{"id": "E00681", "type": "build", "at": "2026-11-22T06:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50661, "hours": 4.2}
+{"id": "E00682", "type": "build", "at": "2026-11-22T06:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50657, "hours": 4.2}
+{"id": "E00683", "type": "release", "at": "2026-11-22T06:32+09:00", "release": "A-20261122", "state": "candidate", "lineup": "lineup-a", "cl": 50661}
+{"id": "E00684", "type": "release", "at": "2026-11-22T06:32+09:00", "release": "B-20261122", "state": "candidate", "lineup": "lineup-b", "cl": 50657}
+{"id": "E00685", "type": "test_inventory", "at": "2026-11-22T07:00+09:00", "tests": 5734, "bazel": 4400}
+{"id": "E00686", "type": "trace_scan", "at": "2026-11-22T08:00+09:00", "missing": 14, "blocked": 13}
+{"id": "E00687", "type": "build", "at": "2026-11-23T06:48+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50657, "hours": 4.8}
+{"id": "E00688", "type": "build", "at": "2026-11-23T07:06+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-a", "cl": 50661, "hours": 5.1}
+{"id": "E00689", "type": "release", "at": "2026-11-23T07:08+09:00", "release": "B-20261123", "state": "candidate", "lineup": "lineup-b", "cl": 50657}
+{"id": "E00690", "type": "build", "at": "2026-11-23T08:56+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50662, "minutes": 14, "misra": true, "unit": true, "covered": 30, "coverable": 40}
+{"id": "E00691", "type": "submit", "at": "2026-11-23T10:26+09:00", "lineup": "lineup-a", "cl": 50662}
+{"id": "E00692", "type": "build", "at": "2026-11-23T17:15+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50663, "minutes": 15, "misra": true, "unit": true, "covered": 204, "coverable": 293}
+{"id": "E00693", "type": "submit", "at": "2026-11-23T17:42+09:00", "lineup": "lineup-a", "cl": 50663}
+{"id": "E00694", "type": "build", "at": "2026-11-24T06:36+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50657, "hours": 4.6}
+{"id": "E00695", "type": "build", "at": "2026-11-24T06:48+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50663, "hours": 4.8}
+{"id": "E00696", "type": "release", "at": "2026-11-24T06:56+09:00", "release": "B-20261124", "state": "candidate", "lineup": "lineup-b", "cl": 50657}
+{"id": "E00697", "type": "release", "at": "2026-11-24T07:08+09:00", "release": "A-20261124", "state": "candidate", "lineup": "lineup-a", "cl": 50663}
+{"id": "E00698", "type": "build", "at": "2026-11-24T11:38+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50664, "minutes": 24, "misra": true, "unit": false, "covered": 51, "coverable": 65}
+{"id": "E00699", "type": "submit", "at": "2026-11-24T12:49+09:00", "lineup": "lineup-a", "cl": 50664}
+{"id": "E00700", "type": "build", "at": "2026-11-24T14:57+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50665, "minutes": 23, "misra": true, "unit": true, "covered": 64, "coverable": 91}
+{"id": "E00701", "type": "submit", "at": "2026-11-24T16:44+09:00", "lineup": "lineup-b", "cl": 50665}
+{"id": "E00702", "type": "release", "at": "2026-11-25T02:08+09:00", "release": "A-20261124", "state": "approved", "lineup": "lineup-a", "cl": 50663, "sbom": true, "manifest": true}
+{"id": "E00703", "type": "release", "at": "2026-11-25T02:08+09:00", "release": "B-20261123", "state": "approved", "lineup": "lineup-b", "cl": 50657, "sbom": true, "manifest": true}
+{"id": "E00704", "type": "build", "at": "2026-11-25T06:36+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50665, "hours": 4.6}
+{"id": "E00705", "type": "build", "at": "2026-11-25T06:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50664, "hours": 4.7}
+{"id": "E00706", "type": "release", "at": "2026-11-25T06:56+09:00", "release": "B-20261125", "state": "candidate", "lineup": "lineup-b", "cl": 50665}
+{"id": "E00707", "type": "release", "at": "2026-11-25T07:02+09:00", "release": "A-20261125", "state": "candidate", "lineup": "lineup-a", "cl": 50664}
+{"id": "E00708", "type": "build", "at": "2026-11-25T09:46+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50673, "minutes": 35, "misra": true, "unit": true, "covered": 110, "coverable": 143}
+{"id": "E00709", "type": "submit", "at": "2026-11-25T10:41+09:00", "lineup": "lineup-b", "cl": 50673}
+{"id": "E00710", "type": "build", "at": "2026-11-25T14:39+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50682, "minutes": 16, "misra": true, "unit": true, "covered": 114, "coverable": 155}
+{"id": "E00711", "type": "submit", "at": "2026-11-25T16:00+09:00", "lineup": "lineup-a", "cl": 50682}
+{"id": "E00712", "type": "build", "at": "2026-11-26T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50673, "hours": 4.3}
+{"id": "E00713", "type": "build", "at": "2026-11-26T06:24+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50682, "hours": 4.4}
+{"id": "E00714", "type": "release", "at": "2026-11-26T06:38+09:00", "release": "B-20261126", "state": "candidate", "lineup": "lineup-b", "cl": 50673}
+{"id": "E00715", "type": "release", "at": "2026-11-26T06:44+09:00", "release": "A-20261126", "state": "candidate", "lineup": "lineup-a", "cl": 50682}
+{"id": "E00716", "type": "build", "at": "2026-11-26T14:17+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50688, "minutes": 12, "misra": true, "unit": true, "covered": 208, "coverable": 262}
+{"id": "E00717", "type": "submit", "at": "2026-11-26T15:24+09:00", "lineup": "lineup-a", "cl": 50688, "interface": true}
+{"id": "E00718", "type": "build", "at": "2026-11-26T17:25+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50696, "minutes": 21, "misra": true, "unit": true, "covered": 208, "coverable": 267}
+{"id": "E00719", "type": "submit", "at": "2026-11-26T18:15+09:00", "lineup": "lineup-b", "cl": 50696}
+{"id": "E00720", "type": "build", "at": "2026-11-27T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50688, "hours": 4.3}
+{"id": "E00721", "type": "build", "at": "2026-11-27T06:18+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50696, "hours": 4.3}
+{"id": "E00722", "type": "release", "at": "2026-11-27T06:38+09:00", "release": "A-20261127", "state": "candidate", "lineup": "lineup-a", "cl": 50688}
+{"id": "E00723", "type": "release", "at": "2026-11-27T06:38+09:00", "release": "B-20261127", "state": "candidate", "lineup": "lineup-b", "cl": 50696}
+{"id": "E00724", "type": "build", "at": "2026-11-27T08:48+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50697, "minutes": 11, "misra": true, "unit": true, "covered": 91, "coverable": 111}
+{"id": "E00725", "type": "submit", "at": "2026-11-27T10:25+09:00", "lineup": "lineup-b", "cl": 50697}
+{"id": "E00726", "type": "build", "at": "2026-11-27T13:04+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50705, "minutes": 18, "misra": true, "unit": true, "covered": 53, "coverable": 64}
+{"id": "E00727", "type": "build", "at": "2026-11-27T13:08+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50704, "minutes": 19, "misra": true, "unit": true, "covered": 83, "coverable": 99}
+{"id": "E00728", "type": "submit", "at": "2026-11-27T14:27+09:00", "lineup": "lineup-a", "cl": 50704}
+{"id": "E00729", "type": "submit", "at": "2026-11-27T14:34+09:00", "lineup": "lineup-a", "cl": 50705}
+{"id": "E00730", "type": "build", "at": "2026-11-28T06:24+09:00", "pipeline": "nightly", "result": "fail", "lineup": "lineup-b", "cl": 50697, "hours": 4.4}
+{"id": "E00731", "type": "build", "at": "2026-11-28T06:54+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50705, "hours": 4.9}
+{"id": "E00732", "type": "release", "at": "2026-11-28T07:14+09:00", "release": "A-20261128", "state": "candidate", "lineup": "lineup-a", "cl": 50705}
+{"id": "E00733", "type": "integrated", "at": "2026-11-29T02:24+09:00", "lineup": "lineup-a", "cl": 50688}
+{"id": "E00734", "type": "build", "at": "2026-11-29T05:42+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50705, "hours": 3.7}
+{"id": "E00735", "type": "rebuild", "at": "2026-11-29T06:00+09:00", "targets": 4488, "identical": 3821}
+{"id": "E00736", "type": "release", "at": "2026-11-29T06:02+09:00", "release": "A-20261129", "state": "candidate", "lineup": "lineup-a", "cl": 50705}
+{"id": "E00737", "type": "build", "at": "2026-11-29T06:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50697, "hours": 4.2}
+{"id": "E00738", "type": "release", "at": "2026-11-29T06:32+09:00", "release": "B-20261129", "state": "candidate", "lineup": "lineup-b", "cl": 50697}
+{"id": "E00739", "type": "test_inventory", "at": "2026-11-29T07:00+09:00", "tests": 5776, "bazel": 4508}
+{"id": "E00740", "type": "trace_scan", "at": "2026-11-29T08:00+09:00", "missing": 9, "blocked": 8}
+{"id": "E00741", "type": "build", "at": "2026-11-30T06:12+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-b", "cl": 50697, "hours": 4.2}
+{"id": "E00742", "type": "build", "at": "2026-11-30T06:30+09:00", "pipeline": "nightly", "result": "pass", "lineup": "lineup-a", "cl": 50705, "hours": 4.5}
+{"id": "E00743", "type": "release", "at": "2026-11-30T06:32+09:00", "release": "B-20261130", "state": "candidate", "lineup": "lineup-b", "cl": 50697}
+{"id": "E00744", "type": "release", "at": "2026-11-30T06:50+09:00", "release": "A-20261130", "state": "candidate", "lineup": "lineup-a", "cl": 50705}
+{"id": "E00745", "type": "build", "at": "2026-11-30T11:38+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-b", "cl": 50706, "minutes": 21, "misra": true, "unit": true, "covered": 183, "coverable": 233}
+{"id": "E00746", "type": "submit", "at": "2026-11-30T13:13+09:00", "lineup": "lineup-b", "cl": 50706, "interface": true}
+{"id": "E00747", "type": "build", "at": "2026-11-30T15:07+09:00", "pipeline": "pre-submit", "result": "pass", "lineup": "lineup-a", "cl": 50710, "minutes": 13, "misra": true, "unit": true, "covered": 87, "coverable": 134}
+{"id": "E00748", "type": "submit", "at": "2026-11-30T16:47+09:00", "lineup": "lineup-a", "cl": 50710}
